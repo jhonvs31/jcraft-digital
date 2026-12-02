@@ -1,0 +1,157 @@
+---
+// Anuncios gratis con tu marca (estilo Holo): el visitante deja su web o Instagram y recibe su Brand DNA + 4 anuncios.
+// La solicitud entra por la función «anuncios-gratis» de Supabase. La generación la hace JCraft (Claude + revisión de Jhon), no es instantánea.
+import { seo } from '../data/site';
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Title from '../components/Title.astro';
+import { u } from '../lib/url';
+
+const pasos = [
+  { n: '01', t: 'Pega tu enlace', d: 'Tu página web o tu Instagram. No necesitas logo, fotos ni textos aparte.' },
+  { n: '02', t: 'Leemos tu marca', d: 'Sacamos tu Brand DNA: colores, tipografías, tono, a quién le vendes y qué lo hace comprar.' },
+  { n: '03', t: 'Diseñamos tus anuncios', d: '4 anuncios con tu marca, cada uno con un ángulo distinto: dolor, resultado, prueba social y oferta.' },
+  { n: '04', t: 'Te los enviamos', d: 'En menos de 24 horas hábiles, a tu WhatsApp o correo, en una página privada con contraseña.' },
+];
+const faqs = [
+  { q: '¿De verdad es gratis?', a: 'Sí. No pedimos tarjeta ni te comprometes a nada. Es nuestra forma de mostrarte cómo trabajamos.' },
+  { q: '¿Puedo usar los anuncios?', a: 'Son muestras con marca de agua para que veas el estilo. Si te gustan, los dejamos listos para publicar dentro de un plan de redes o pauta.' },
+  { q: '¿Por qué no salen al instante?', a: 'Porque los revisa una persona antes de enviarlos. Usamos inteligencia artificial para ir rápido, pero nada sale sin el visto bueno de nuestro equipo.' },
+  { q: '¿Qué hacen con mis datos?', a: 'Usamos tu enlace solo para preparar los anuncios y tu contacto para enviártelos. No vendemos tus datos. Más detalles en la política de privacidad.' },
+];
+const objetivos = ['Vender más', 'Conseguir clientes nuevos', 'Que me conozcan', 'Lanzar algo nuevo', 'Una promoción'];
+---
+<Base title={seo.anuncios.titulo} description={seo.anuncios.descripcion} page="anuncios-gratis.html" crumbs={[{ name: 'Anuncios gratis', page: 'anuncios-gratis.html' }]}>
+  <PageHero crumb="Anuncios gratis" title="Pega tu enlace. Recibe *anuncios con tu marca*" text="Leemos tu web o tu Instagram, sacamos el ADN de tu marca y te diseñamos 4 anuncios listos para mostrar. Gratis y sin compromiso." />
+
+  <section class="bg-deep pb-20">
+    <div class="wrap grid items-start gap-12 lg:grid-cols-[1.1fr_1fr]">
+      <div class="relative" data-reveal>
+        <div class="glow -left-20 -top-20 h-80 w-80"></div>
+        <form id="adsForm" class="glass relative space-y-5 p-8 sm:p-10" novalidate>
+          <div><h2 class="text-3xl">Pide tus anuncios</h2><p class="mt-2 text-white/65">Con la web <em>o</em> el Instagram basta.</p></div>
+          <div class="grid gap-5 sm:grid-cols-2">
+            <label class="block"><span class="mb-2 block text-sm font-bold">Página web</span><input class="field" name="web" type="text" inputmode="url" placeholder="tunegocio.com" autocomplete="url" /></label>
+            <label class="block"><span class="mb-2 block text-sm font-bold">Instagram</span><input class="field" name="instagram" type="text" placeholder="@tunegocio" /></label>
+            <label class="block"><span class="mb-2 block text-sm font-bold">Nombre del negocio *</span><input class="field" name="negocio" type="text" required autocomplete="organization" /></label>
+            <label class="block"><span class="mb-2 block text-sm font-bold">Tu nombre *</span><input class="field" name="nombre" type="text" required autocomplete="name" /></label>
+            <label class="block"><span class="mb-2 block text-sm font-bold">WhatsApp</span><input class="field" name="whatsapp" type="tel" placeholder="+57 300 000 0000" autocomplete="tel" /></label>
+            <label class="block"><span class="mb-2 block text-sm font-bold">Correo</span><input class="field" name="email" type="email" placeholder="tu@correo.com" autocomplete="email" /></label>
+          </div>
+          <label class="block"><span class="mb-2 block text-sm font-bold">¿Qué quieres lograr?</span>
+            <select class="field" name="objetivo"><option value="">Elige una opción</option>{objetivos.map((o) => <option>{o}</option>)}</select></label>
+          <input type="text" name="empresa_web" tabindex="-1" autocomplete="off" class="hidden" aria-hidden="true" />
+          <label class="flex items-start gap-3 text-sm text-white/70"><input type="checkbox" name="acepta" required class="mt-1 h-4 w-4 accent-cyan" /><span>Acepto que JCraft Digital use mi enlace para preparar los anuncios y mi contacto para enviármelos, según la <a href={u('privacidad.html')} class="font-bold text-cyan underline" target="_blank">política de privacidad</a>.</span></label>
+          <p class="hidden rounded-xl bg-red-500/15 p-4 text-sm text-red-200" data-ads-error role="alert"></p>
+          <button type="submit" class="btn btn-primary w-full" data-magnetic>Quiero mis anuncios gratis</button>
+          <div class="hidden text-center" data-ads-done>
+            <p class="text-5xl" aria-hidden="true">🎨</p>
+            <h2 class="mt-4 text-3xl">¡Recibido!</h2>
+            <p class="mt-3 text-white/70">Ya estamos leyendo tu marca. En menos de 24 horas hábiles te enviamos tu Brand DNA y tus 4 anuncios.</p>
+          </div>
+        </form>
+      </div>
+
+      <!-- Muestra: marca ficticia «Café Aurora» para enseñar el estilo de los anuncios -->
+      <div data-reveal>
+        <span class="eyebrow">Así se ven</span>
+        <div class="ad-grid mt-6" aria-label="Ejemplos de anuncios para una marca de café inventada">
+          <article class="ad ad-hero"><small>Café Aurora</small><strong>Tu mañana, pero mejor.</strong><span class="ad-prod" aria-hidden="true">☕</span><b class="ad-cta">Pídelo hoy →</b></article>
+          <article class="ad ad-review"><span class="ad-stars" aria-label="5 estrellas">★★★★★</span><strong>“El único café que no necesita azúcar.”</strong><small>— Ejemplo de reseña</small></article>
+          <article class="ad ad-vs"><strong>Aurora vs. café de bolsa</strong><ul><li><span>✓</span> Tostado esta semana</li><li><span>✓</span> Origen único</li><li><span>✗</span> Meses en bodega</li></ul></article>
+          <article class="ad ad-offer"><small>Solo este fin de semana</small><strong class="ad-big">2x1</strong><b class="ad-cta">En tu primera bolsa</b></article>
+        </div>
+        <p class="mt-4 text-sm text-white/50">Ejemplo con una marca inventada. Los tuyos salen con tus colores, tus fotos y tu tono.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-deep py-20 sm:py-28">
+    <div class="wrap">
+      <span class="eyebrow" data-reveal>Cómo funciona</span>
+      <Title text="De tu enlace a tus anuncios *en 4 pasos*" class="mt-6 max-w-3xl text-5xl sm:text-6xl" />
+      <ol class="mt-14 grid gap-5 md:grid-cols-2 lg:grid-cols-4" data-stagger>
+        {pasos.map((p) => (
+          <li class="glass p-8" data-reveal><span class="num-out text-6xl">{p.n}</span><h3 class="mt-6 text-2xl">{p.t}</h3><p class="mt-3 text-white/65">{p.d}</p></li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="bg-deep pb-24">
+    <div class="wrap max-w-4xl">
+      <Title text="Preguntas *frecuentes*" class="text-4xl sm:text-5xl" />
+      <div class="mt-10 space-y-4">
+        {faqs.map((f) => (
+          <details class="faq glass p-6" data-reveal><summary class="flex cursor-pointer items-center justify-between gap-4 text-lg font-bold">{f.q}<span class="faq-plus" aria-hidden="true">+</span></summary><p class="mt-4 text-white/70">{f.a}</p></details>
+        ))}
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .ad-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+  .ad { position: relative; aspect-ratio: 4 / 5; border-radius: 18px; padding: 18px; overflow: hidden; display: flex; flex-direction: column; gap: 8px; box-shadow: 0 30px 60px -30px rgba(0,0,0,.6); font-family: var(--font-display); }
+  .ad::after { content: 'JCRAFT'; position: absolute; right: 10px; bottom: 8px; font-size: 9px; letter-spacing: .3em; opacity: .35; }
+  .ad small { font-size: 11px; text-transform: uppercase; letter-spacing: .15em; opacity: .8; }
+  .ad strong { font-size: clamp(16px, 2.2vw, 22px); line-height: 1.05; font-weight: 900; letter-spacing: -.02em; }
+  .ad-cta { margin-top: auto; align-self: flex-start; padding: 8px 14px; border-radius: 999px; font-size: 12px; }
+  .ad-hero { background: #F4E9DA; color: #3B2314; }
+  .ad-hero .ad-prod { font-size: 70px; text-align: center; margin: auto 0; filter: drop-shadow(0 14px 14px rgba(59,35,20,.3)); }
+  .ad-hero .ad-cta { background: #3B2314; color: #F4E9DA; }
+  .ad-review { background: #3B2314; color: #F4E9DA; justify-content: center; }
+  .ad-review .ad-stars { color: #E2A23B; font-size: 18px; letter-spacing: .1em; }
+  .ad-review strong { font-family: var(--font-serif); font-weight: 400; font-style: italic; font-size: clamp(18px, 2.4vw, 24px); }
+  .ad-vs { background: #FFFFFF; color: #3B2314; }
+  .ad-vs ul { margin-top: auto; display: grid; gap: 8px; font-size: 13px; font-weight: 700; }
+  .ad-vs li span { display: inline-grid; place-items: center; width: 20px; height: 20px; border-radius: 99px; margin-right: 6px; background: #E2A23B; color: #fff; font-size: 11px; }
+  .ad-vs li:last-child { opacity: .5; } .ad-vs li:last-child span { background: #999; }
+  .ad-offer { background: #E2A23B; color: #3B2314; }
+  .ad-offer .ad-big { font-size: clamp(64px, 9vw, 96px); margin: auto 0; letter-spacing: -.06em; }
+  .ad-offer .ad-cta { background: #3B2314; color: #fff; }
+</style>
+
+<script>
+  const FN_URL = 'https://jjgepsfiajhommbruzbn.supabase.co/functions/v1/anuncios-gratis';
+  const ERR: Record<string, string> = {
+    presencia: 'Escribe tu página web o tu Instagram.',
+    enlace: 'Revisa el enlace: la web debe verse como tunegocio.com y el Instagram como @tunegocio.',
+    contacto: 'Déjanos tu WhatsApp o tu correo para enviarte los anuncios.',
+    email: 'Revisa tu correo.',
+    datos: 'Completa el nombre del negocio, tu nombre y acepta el uso de datos.',
+    limite: 'Ya recibimos tu solicitud. Te escribimos pronto.',
+  };
+  const form = document.querySelector<HTMLFormElement>('#adsForm');
+  if (form) {
+    const err = form.querySelector<HTMLElement>('[data-ads-error]')!;
+    const done = form.querySelector<HTMLElement>('[data-ads-done]')!;
+    const btn = form.querySelector<HTMLButtonElement>('button[type=submit]')!;
+    const show = (m: string) => { err.textContent = m; err.classList.remove('hidden'); };
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      err.classList.add('hidden');
+      const f = new FormData(form);
+      const v = (k: string) => String(f.get(k) ?? '').trim();
+      const body = { web: v('web'), instagram: v('instagram'), negocio: v('negocio'), nombre: v('nombre'), whatsapp: v('whatsapp'), email: v('email'), objetivo: v('objetivo'), empresa_web: v('empresa_web'), acepta_datos: f.get('acepta') === 'on' };
+      if (!body.web && !body.instagram) return show(ERR.presencia);
+      if (body.negocio.length < 2 || body.nombre.length < 2 || !body.acepta_datos) return show(ERR.datos);
+      if (!body.whatsapp && !body.email) return show(ERR.contacto);
+      btn.disabled = true; btn.textContent = 'Enviando…';
+      try {
+        const r = await fetch(FN_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+        const j = await r.json().catch(() => ({}));
+        if (r.ok) {
+          [...form.children].forEach((c) => { if (c !== done) (c as HTMLElement).classList.add('hidden'); });
+          done.classList.remove('hidden');
+          (window as unknown as { gtag?: (...a: unknown[]) => void }).gtag?.('event', 'generate_lead', { form: 'anuncios_gratis' });
+          return;
+        }
+        show(ERR[j.error] ?? 'No pudimos enviar tu solicitud. Intenta de nuevo o escríbenos por WhatsApp.');
+      } catch {
+        show('No pudimos enviar tu solicitud. Revisa tu conexión e intenta de nuevo.');
+      }
+      btn.disabled = false; btn.textContent = 'Quiero mis anuncios gratis';
+    });
+  }
+</script>

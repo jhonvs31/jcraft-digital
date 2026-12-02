@@ -13,6 +13,7 @@ En JCraft Digital respetamos tu privacidad. Esta política explica qué datos pe
 ## 2. Qué datos recogemos
 
 - **Datos que nos das:** nombre, correo, teléfono o WhatsApp, nombre de tu negocio y lo que nos cuentas de tu proyecto, cuando usas el formulario de contacto o el de diagnóstico digital gratis, nos escribes por WhatsApp o redes, o contratas un servicio.
+- **Anuncios gratis con tu marca:** usamos el enlace de tu web o tu Instagram solo para preparar tu Brand DNA y tus anuncios de muestra, y tu contacto para enviártelos. Cuando te los entregamos, borramos el enlace de nuestra base; solo conservamos tu nombre, el de tu negocio y tu WhatsApp o correo.
 - **Diagnóstico digital gratis:** usamos tu web, tus redes y tus respuestas solo para calcular el informe que ves en pantalla; el informe no se guarda y se borra al cerrar la ventana. Solo conservamos tu nombre, el de tu negocio y tu WhatsApp o correo, para contactarte.
 - **Datos de clientes en el portal:** correo de acceso, la información de tu brief de marca, los archivos que subes a tu galería y tus decisiones sobre las publicaciones (aprobaciones, cambios y fechas).
 - **Datos de navegación:** si aceptas las cookies, datos sobre cómo usas el sitio, como páginas visitadas, tipo de dispositivo, ciudad aproximada y de dónde llegaste (por ejemplo, un anuncio o una búsqueda). No recogemos datos sensibles.
@@ -43,7 +44,7 @@ El portal de clientes y las propuestas privadas no usan cookies de medición ni 
 Solo con proveedores que necesitamos para operar, que tratan los datos por cuenta nuestra:
 
 - **Vercel** (alojamiento del sitio web).
-- **Supabase** (base de datos y archivos del portal de clientes, y contactos del diagnóstico gratis).
+- **Supabase** (base de datos y archivos del portal de clientes, y contactos del diagnóstico gratis y de los anuncios gratis).
 - **Google** (Analytics y Ads, si aceptas las cookies).
 - **Meta** (WhatsApp e Instagram, cuando nos escribes por esos canales).
 - Herramientas de diseño, programación de publicaciones y producción de contenido que usamos para prestar el servicio a nuestros clientes.

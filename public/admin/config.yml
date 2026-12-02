@@ -531,6 +531,14 @@ collections:
             fields:
               - { name: titulo, label: Título, widget: string, maxlength: 70, hint: 'Lo que sale en Google y al compartir la página. Máximo 60 caracteres.' }
               - { name: descripcion, label: Descripción, widget: text, maxlength: 170, hint: 'Entre 140 y 160 caracteres.' }
+          - name: anuncios
+            label: Anuncios gratis
+            widget: object
+            collapsed: true
+            summary: '{{titulo}}'
+            fields:
+              - { name: titulo, label: Título, widget: string, maxlength: 70, hint: 'Lo que sale en Google y al compartir la página. Máximo 60 caracteres.' }
+              - { name: descripcion, label: Descripción, widget: text, maxlength: 170, hint: 'Entre 140 y 160 caracteres.' }
           - name: privacidad
             label: Política de privacidad
             widget: object
