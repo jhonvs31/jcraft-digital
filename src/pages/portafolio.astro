@@ -13,7 +13,7 @@ const chips = (r: string) => r.split('·').map((x) => x.trim()).filter(Boolean);
   <PageHero crumb="Portafolio" title="Nuestro *portafolio*" text="Proyectos reales, resultados reales. Toca cada empresa para ver qué hicimos." />
 
   {claims.show && (
-    <section class="border-y border-white/10 bg-navy">
+    <section class="border-y border-[#E6E9EF] bg-[#fff]">
       <dl class="wrap grid grid-cols-2 gap-8 py-12 lg:grid-cols-4" data-stagger>
         {claims.portfolioStats.map((s) => (
           <div data-reveal><dd class="font-display text-5xl font-black sm:text-6xl"><span data-count={s.value} data-suffix={s.suffix}>{s.value}{s.suffix}</span></dd><dt class="mt-2 text-white/60">{s.label}</dt></div>
@@ -104,7 +104,7 @@ const chips = (r: string) => r.split('·').map((x) => x.trim()).filter(Boolean);
                 </ul>
               ) : (<p class="mt-5 text-navy/75">{p.text}</p>)}
             </div>
-            <aside class="self-start rounded-3xl bg-white p-6 shadow-[0_20px_50px_-30px_rgba(10,47,110,.4)]" data-case-item>
+            <aside class="self-start rounded-3xl bg-[#fff] p-6 shadow-[0_20px_50px_-30px_rgba(10,47,110,.4)]" data-case-item>
               <h3 class="text-sm font-extrabold tracking-[.18em] text-blue uppercase">Servicios</h3>
               <div class="mt-4 flex flex-wrap gap-2">{chips(p.result).map((c) => <span class="rounded-full border-2 border-navy/10 px-3 py-1 text-sm font-bold">{c}</span>)}</div>
               {(p.url || p.ig) && (

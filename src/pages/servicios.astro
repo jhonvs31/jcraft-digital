@@ -41,7 +41,7 @@ const schema = [
           </div>
           <ul class="relative grid content-center gap-3 sm:grid-cols-2">
             {s.items.map((it) => (
-              <li class:list={['flex items-start gap-3 rounded-2xl p-4 font-semibold', i % 2 ? 'bg-white text-navy' : 'bg-white/[.06]']}>
+              <li class:list={['flex items-start gap-3 rounded-2xl p-4 font-semibold', i % 2 ? 'bg-[#fff] text-navy' : 'bg-white/[.06]']}>
                 <span class="mt-0.5 grid h-6 w-6 shrink-0 place-items-center rounded-full bg-cyan text-xs font-black text-navy" aria-hidden="true">✓</span>{it}
               </li>
             ))}

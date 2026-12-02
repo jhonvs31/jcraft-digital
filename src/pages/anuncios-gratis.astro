@@ -113,6 +113,7 @@ const objetivos = ['Vender más', 'Conseguir clientes nuevos', 'Que me conozcan'
 </style>
 
 <script>
+  import { WA_NUMBER } from '../lib/url';
   const FN_URL = 'https://jjgepsfiajhommbruzbn.supabase.co/functions/v1/anuncios-gratis';
   const ERR: Record<string, string> = {
     presencia: 'Escribe tu página web o tu Instagram.',
@@ -137,6 +138,13 @@ const objetivos = ['Vender más', 'Conseguir clientes nuevos', 'Que me conozcan'
       if (!body.web && !body.instagram) return show(ERR.presencia);
       if (body.negocio.length < 2 || body.nombre.length < 2 || !body.acepta_datos) return show(ERR.datos);
       if (!body.whatsapp && !body.email) return show(ERR.contacto);
+      // Si el servidor no responde, la solicitud sale por WhatsApp para no perderla.
+      const porWhatsApp = () => {
+        const msg = `Hola! Quiero mis anuncios gratis con mi marca.\nNegocio: ${body.negocio}\nNombre: ${body.nombre}\nWeb: ${body.web || '—'}\nInstagram: ${body.instagram || '—'}\nObjetivo: ${body.objetivo || '—'}`;
+        window.open(`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener');
+        [...form.children].forEach((c) => { if (c !== done) (c as HTMLElement).classList.add('hidden'); });
+        done.classList.remove('hidden');
+      };
       btn.disabled = true; btn.textContent = 'Enviando…';
       try {
         const r = await fetch(FN_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
@@ -147,9 +155,9 @@ const objetivos = ['Vender más', 'Conseguir clientes nuevos', 'Que me conozcan'
           (window as unknown as { gtag?: (...a: unknown[]) => void }).gtag?.('event', 'generate_lead', { form: 'anuncios_gratis' });
           return;
         }
-        show(ERR[j.error] ?? 'No pudimos enviar tu solicitud. Intenta de nuevo o escríbenos por WhatsApp.');
+        if (ERR[j.error]) show(ERR[j.error]); else return porWhatsApp();
       } catch {
-        show('No pudimos enviar tu solicitud. Revisa tu conexión e intenta de nuevo.');
+        return porWhatsApp();
       }
       btn.disabled = false; btn.textContent = 'Quiero mis anuncios gratis';
     });

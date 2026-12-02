@@ -462,7 +462,7 @@ import '../../styles/portal.css';
         <span class="cav" aria-hidden="true">${esc(initials(c.name))}</span>
         <span class="min-w-0"><span class="block truncate font-bold">${esc(c.name)}</span><span class="crow-sub">${esc(svc)}</span><span class="crow-sub">${briefDates[c.id] ? '✓ Brief listo' : 'Brief pendiente'}</span></span>
         <span class="flex gap-1">${badges}</span></button></li>`;
-    }).join('') : `<li class="rounded-2xl bg-white p-5 text-center text-sm text-ink/60">${clients.length ? 'Ningún cliente coincide con la búsqueda.' : 'Aún no tienes clientes. Crea el primero con «Nuevo cliente».'}</li>`;
+    }).join('') : `<li class="rounded-2xl bg-[#fff] p-5 text-center text-sm text-ink/60">${clients.length ? 'Ningún cliente coincide con la búsqueda.' : 'Aún no tienes clientes. Crea el primero con «Nuevo cliente».'}</li>`;
     $('c-list').querySelectorAll<HTMLButtonElement>('[data-client]').forEach((b) => b.onclick = () => {
       $<HTMLSelectElement>('c-client').value = b.dataset.client!; loadClient();
       if (matchMedia('(max-width: 1279px)').matches) $('c-detail').scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'start' });

@@ -1,8 +1,9 @@
 ---
 import '@fontsource-variable/archivo/wght.css';
+import '@fontsource-variable/plus-jakarta-sans/wght.css';
 import '@fontsource/instrument-serif/400-italic.css';
 import '../styles/global.css';
-import archivoLatin from '@fontsource-variable/archivo/files/archivo-latin-wght-normal.woff2?url';
+import jakartaLatin from '@fontsource-variable/plus-jakarta-sans/files/plus-jakarta-sans-latin-wght-normal.woff2?url';
 import serifLatin from '@fontsource/instrument-serif/files/instrument-serif-latin-400-italic.woff2?url';
 import Nudges from '../components/Nudges.astro';
 import QuizModal from '../components/QuizModal.astro';
@@ -58,7 +59,7 @@ const awLabel = import.meta.env.PUBLIC_GOOGLE_ADS_CONTACT_LABEL || 'PWcUCJyg17Id
     {noindex ? <meta name="robots" content="noindex, follow" /> : <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />}
     {gsc.map((c) => <meta name="google-site-verification" content={c} />)}
     {bing && <meta name="msvalidate.01" content={bing} />}
-    <meta name="theme-color" content="#061D47" />
+    <meta name="theme-color" content="#FFFFFF" />
     <link rel="icon" type="image/svg+xml" href={u('favicon.svg')} />
     <link rel="icon" type="image/png" sizes="32x32" href={u('favicon-32.png')} />
     <link rel="apple-touch-icon" href={u('apple-touch-icon.png')} />
@@ -76,7 +77,7 @@ const awLabel = import.meta.env.PUBLIC_GOOGLE_ADS_CONTACT_LABEL || 'PWcUCJyg17Id
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImage} />
-    <link rel="preload" href={archivoLatin} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={jakartaLatin} as="font" type="font/woff2" crossorigin />
     <link rel="preload" href={serifLatin} as="font" type="font/woff2" crossorigin />
     <!-- Script permitido por su hash en la CSP de vercel.json: si cambias el texto, actualiza el hash. -->
     <script is:inline>document.documentElement.classList.add('js')</script>
