@@ -23,7 +23,7 @@
   :focus-visible { outline: 3px solid var(--color-cyan); outline-offset: 3px; border-radius: 6px; }
   h1, h2, h3, h4 { font-family: var(--font-display); font-weight: 800; letter-spacing: -0.035em; line-height: 1.04; text-wrap: balance; }
   /* Segunda parte del título: cursiva de acento (Pacifico → TT Milks Script) en el azul claro de la marca (tono #009CB5, legible sobre blanco); en bloques oscuros, el cian puro */
-  em.k { font-family: var(--font-serif); font-style: normal; font-weight: 400; font-size: .9em; letter-spacing: 0; line-height: 1.15; color: #009CB5; }
+  em.k { font-family: var(--font-serif); font-style: normal; font-weight: 400; font-size: 1.2em; letter-spacing: 0; line-height: 1; color: #009CB5; }
   :is(.bg-navy, .bg-ink, .bg-blue, .on-dark, .qz) em.k { color: var(--color-cyan); }
 }
 
@@ -438,3 +438,7 @@ body, .bg-deep { --color-white: #0B1730; }
 .hdr-promo { background: linear-gradient(90deg, #00BCD4, #0D47A1); color: #fff; }
 .hdr-promo b { background: #fff; color: #0B1730; }
 .hdr-promo-dot { background: #fff; box-shadow: 0 0 0 4px rgba(255, 255, 255, .25); }
+
+/* La cursiva de acento tiene trazos que suben y bajan más que la letra base: la máscara de la animación por palabra
+   se agranda solo para esas palabras (con margen negativo para no mover el renglón), así no se corta. */
+.w:has(em.k) { padding: .14em .08em .34em !important; margin: -.14em -.08em -.34em; }
