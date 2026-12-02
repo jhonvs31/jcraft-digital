@@ -7,7 +7,7 @@ const { eyebrow, title, text, primary, waText, waLabel = 'WhatsApp' } = Astro.pr
 <section class="relative bg-deep px-5 py-16 sm:px-8 sm:py-24">
   <div class="relative mx-auto max-w-7xl overflow-hidden rounded-[36px] bg-[radial-gradient(800px_360px_at_50%_0%,#D8F4F8_0%,#F5F6F8_70%)] px-6 py-16 text-center sm:px-12 sm:py-24">
     {eyebrow && <span class="eyebrow !bg-[#fff]" data-reveal>{eyebrow}</span>}
-    <Title text={title} class="mx-auto mt-6 max-w-4xl text-4xl sm:text-6xl [&_em.k]:!text-blue" />
+    <Title text={title} class="mx-auto mt-6 max-w-4xl text-4xl sm:text-6xl" />
     <p class="mx-auto mt-6 max-w-2xl text-lg text-ink/70 sm:text-xl" data-reveal>{text}</p>
     <div class="mt-10 flex flex-wrap justify-center gap-4" data-reveal>
       <a href={u('contacto.html')} class="btn btn-primary" data-magnetic>{primary} <span aria-hidden="true">→</span></a>

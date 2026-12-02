@@ -68,7 +68,7 @@ const latest = posts.filter((p) => !p.featured).slice(0, 3);
   <!-- MARQUESINA -->
   <div class="marquee overflow-hidden border-y border-[#E6E9EF] bg-paper py-6" aria-hidden="true">
     <div class="marquee-track flex w-max gap-12 font-display text-3xl font-black whitespace-nowrap sm:text-5xl">
-      {[0, 1].map(() => cards.map((c) => <span class="flex items-center gap-12">{c.short}<em class="k !text-cyan">✦</em></span>))}
+      {[0, 1].map(() => cards.map((c) => <span class="flex items-center gap-12">{c.short}<em class="k !font-sans !not-italic">✦</em></span>))}
     </div>
   </div>
 
