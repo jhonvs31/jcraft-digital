@@ -52,7 +52,7 @@ const mobile = [...nav, { href: 'contacto.html', label: 'Contacto' }];
     {mobile.map((l, i) => (
       <a href={u(l.href)} data-menu-link aria-current={isActive(l.href) ? 'page' : undefined}
         class:list={['flex items-baseline gap-4 py-1 font-display text-5xl font-black tracking-tight transition-colors hover:text-cyan', isActive(l.href) ? 'text-cyan' : 'text-white']}>
-        <span class="font-serif text-xl font-normal text-cyan italic">0{i + 1}</span>{l.label}
+        <span class="font-serif text-xl font-normal text-cyan">0{i + 1}</span>{l.label}
       </a>
     ))}
     <div data-menu-link class="mt-10 flex flex-wrap gap-3">
