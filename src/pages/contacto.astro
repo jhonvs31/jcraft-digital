@@ -1,5 +1,6 @@
 ---
 import { seo } from '../data/site';
+import HomeArt from '../components/HomeArt.astro';
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
 import Title from '../components/Title.astro';
@@ -16,9 +17,9 @@ const channels = [
 
   <section class="bg-deep pb-16">
     <div class="wrap grid gap-5 md:grid-cols-3" data-stagger>
-      {channels.map((c) => (
+      {channels.map((c,i) => (
         <a href={c.href} target={c.ext ? '_blank' : undefined} rel={c.ext ? 'noopener' : undefined} data-reveal data-tilt class="glass group block p-8 transition hover:border-cyan/60">
-          <span class="text-4xl" aria-hidden="true">{c.icon}</span><h2 class="mt-6 text-3xl">{c.title}</h2><p class="mt-2 text-white/65">{c.text}</p>
+          <HomeArt index={14+i} /><h2 class="mt-6 text-3xl">{c.title}</h2><p class="mt-2 text-white/65">{c.text}</p>
           <span class="mt-6 inline-block font-bold text-cyan">{c.cta} →</span>
         </a>
       ))}
@@ -68,7 +69,7 @@ const channels = [
     <div class="wrap">
       <span class="eyebrow" data-reveal>¿Por qué nosotros?</span>
       <Title text="Lo que pasa después *de que nos escribes*" class="mt-6 max-w-4xl text-5xl sm:text-6xl" />
-      <ol class="mt-14 grid gap-6 md:grid-cols-2 lg:grid-cols-4" data-stagger>
+      <ol data-journey class="mt-14 grid gap-6 md:grid-cols-2 lg:grid-cols-4" data-stagger>
         {afterContact.map((s) => (<li data-reveal class="card-paper p-8"><span class="grid h-12 w-12 place-items-center rounded-full bg-navy font-display text-lg font-black text-white">{s.n}</span><h3 class="mt-6 text-2xl">{s.title}</h3><p class="mt-3 text-navy/70">{s.text}</p></li>))}
       </ol>
       {claims.showTestimonials && (

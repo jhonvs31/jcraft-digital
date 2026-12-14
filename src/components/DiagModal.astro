@@ -1,5 +1,5 @@
 ---
-// Diagnóstico digital gratis: formulario corto en 4 pasos (ventana blanca) + aviso discreto flotante.
+// Diagnóstico digital gratis: formulario corto en 4 pasos (ventana blanca).
 // Al final la persona deja su WhatsApp o correo y ve sus resultados al instante: la función «diagnostico» de Supabase
 // revisa su página web y calcula el puntaje con los criterios de los diagnósticos de JCraft. En la base solo queda el contacto.
 import { u } from '../lib/url';
@@ -9,17 +9,6 @@ const maneja = ['Yo mismo', 'Alguien de mi equipo', 'Una agencia o freelance', '
 const frecuencia = ['Casi nunca', '1 vez por semana', '2 o 3 veces por semana', 'Casi todos los días'];
 const marca = ['Sí, todo definido', 'Solo el logo', 'No tengo'];
 ---
-<!-- Aviso flotante: aparece a los pocos segundos; al cerrarlo queda solo la cápsula pequeña -->
-<div class="dg-teaser" data-dg-teaser hidden>
-  <button type="button" class="dg-card" data-diag-open aria-label="Pedir mi diagnóstico digital gratis">
-    <span class="dg-card-ic" aria-hidden="true">🔎</span>
-    <span class="dg-card-txt"><b>Diagnóstico digital gratis</b><span>Descubre tu puntaje en 2 minutos, con resultados al instante.</span></span>
-    <span class="dg-card-go" aria-hidden="true">→</span>
-  </button>
-  <button type="button" class="dg-x" data-dg-dismiss aria-label="Ocultar aviso">✕</button>
-</div>
-<button type="button" class="dg-pill" data-dg-pill data-diag-open hidden><span aria-hidden="true">🔎</span> Diagnóstico gratis</button>
-
 <dialog class="dg-dialog" data-dg-dialog aria-labelledby="dg-title">
   <form class="dg-panel" data-dg-form novalidate data-lenis-prevent>
     <button type="button" class="dg-close" data-dg-close aria-label="Cerrar">✕</button>

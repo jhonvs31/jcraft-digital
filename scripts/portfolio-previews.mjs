@@ -1,4 +1,4 @@
-// Ejecutar desde la raíz con node scripts/home-previews.mjs (requiere FFmpeg con libx264).
+// Ejecutar desde la raíz con node scripts/portfolio-previews.mjs (requiere FFmpeg con libx264).
 import sharp from 'sharp';
 import {execFileSync} from 'node:child_process';
 import {mkdtemp, rm} from 'node:fs/promises';
@@ -6,6 +6,13 @@ import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 
 const cases = {
+  'aspaen': ['post-formacion','post-agenda','post-open-day','post-libertad'],
+  'cedecur': ['web-inicio','web-modelo','web-aliados','web-movil'],
+  'ehrlich-naparstek': ['web-equipo','web-resultados','web-contacto','web-movil'],
+  'hr-unlimited': ['web-servicios','web-nosotros','web-portafolio'],
+  'ibvc-momentum': ['web-inicio','web-sostenibilidad','web-aliados','web-movil'],
+  'siamco': ['web-proyectos','web-servicios','web-aliados'],
+  'ya-me-fui': ['web-inicio','web-destinos','web-servicios','web-movil'],
   'lv-pretensados': ['tablero-marca','post-simbolo','carrusel-razones','reel-obra'],
   'cholados-gourmet': ['post-amparo-arrebato','storie-encuesta','carrusel-nombre-propio','reel-portada'],
   'betania-reserve': ['post-quindio','reel-cosecha','carrusel-taza','storie-ritual'],
@@ -16,12 +23,13 @@ const cases = {
 const tmp = await mkdtemp(join(tmpdir(),'jc-preview-'));
 try {
   for (const [slug,names] of Object.entries(cases)) {
+    if (process.argv.length > 2 && !process.argv.slice(2).includes(slug)) continue;
     const files = names.map(n => 'public/assets/portafolio/'+slug+'/'+n+'.webp');
     const web = names[0].startsWith('web');
     for (let i=0;i<3;i++) {
       const bg = sharp(files[i]).resize(768,432);
       const layers = [];
-      if (web && i===2) {
+      if (web && i===2 && files[3]) {
         layers.push({input:await sharp(files[3]).resize(192,384).png().toBuffer(),left:528,top:24});
       } else if (!web) {
         bg.blur(32).modulate({brightness:.68});

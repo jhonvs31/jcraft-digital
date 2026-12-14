@@ -38,9 +38,10 @@ const schema: object[] = [{
         <h1 class="hero-in mt-6 text-5xl sm:text-6xl lg:text-7xl" style="--d:160ms">{post.title}</h1>
         <p class="hero-in mt-8 flex flex-wrap gap-5 text-sm font-semibold text-white/60" style="--d:260ms"><span>📅 <time datetime={post.iso}>{post.date}</time></span><span>⏱️ {post.readTime} de lectura</span><span>Por JCraft Digital</span></p>
       </div>
+      <div class="wrap"><div data-home-consent></div></div>
     </header>
     <div class="bg-paper pb-16 sm:pb-24">
-      <figure class="wrap relative z-10 -mt-10 max-w-4xl sm:-mt-14">
+      <figure data-curtain class="wrap relative z-10 -mt-10 max-w-4xl sm:-mt-14">
         <img src={u(post.cover)} alt={`Portada del artículo: ${post.title}`} decoding="async" fetchpriority="high" width="1600" height="900" class="aspect-[16/9] w-full rounded-3xl object-cover shadow-[0_40px_80px_-35px_rgba(6,29,71,.75)]" />
       </figure>
       <div class="prose-jc wrap mt-14 max-w-3xl sm:mt-16" set:html={post.body} />

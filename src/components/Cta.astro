@@ -4,6 +4,7 @@ import Title from './Title.astro';
 interface Props { eyebrow?: string; title: string; text: string; primary: string; waText: string; waLabel?: string }
 const { eyebrow, title, text, primary, waText, waLabel = 'WhatsApp' } = Astro.props;
 ---
+<div class="home-contact on-dark">
 <section class="relative bg-deep px-5 py-16 sm:px-8 sm:py-24">
   <div class="relative mx-auto max-w-7xl overflow-hidden rounded-[36px] bg-[radial-gradient(800px_360px_at_50%_0%,#D8F4F8_0%,#F5F6F8_70%)] px-6 py-16 text-center sm:px-12 sm:py-24">
     {eyebrow && <span class="eyebrow !bg-[#fff]" data-reveal>{eyebrow}</span>}
@@ -15,3 +16,4 @@ const { eyebrow, title, text, primary, waText, waLabel = 'WhatsApp' } = Astro.pr
     </div>
   </div>
 </section>
+</div>

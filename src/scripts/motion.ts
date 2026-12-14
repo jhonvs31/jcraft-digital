@@ -3,11 +3,11 @@
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Lenis from 'lenis';
-import './nudges';
 import { WA_NUMBER } from '../lib/url';
 
 gsap.registerPlugin(ScrollTrigger);
-const home = !!document.querySelector('[data-home]');
+const main = document.querySelector('main');
+if (main) new ResizeObserver(() => ScrollTrigger.refresh()).observe(main);
 const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 // ── Cabecera: al bajar se vuelve una cápsula flotante de vidrio con barra de progreso (siempre visible).
@@ -80,7 +80,9 @@ document.querySelectorAll<HTMLElement>('[data-filters]').forEach((group) => {
     });
     moveInd();
     const count = document.querySelector('[data-pf-count]'); if (count) count.textContent = String(shown.length);
-    if (!reduce && group.classList.contains('seg')) gsap.fromTo(shown, { y: 30, opacity: 0, scale: 0.97 }, { y: 0, opacity: 1, scale: 1, duration: 0.6, ease: 'expo.out', stagger: 0.05, overwrite: true });
+    ScrollTrigger.refresh();
+    if (!reduce) gsap.fromTo(shown.filter(el => el.getBoundingClientRect().top < innerHeight),
+      { y: 12, opacity: 0 }, { y: 0, opacity: 1, duration: 0.36, ease: 'power3.out', stagger: 0.045, overwrite: 'auto' });
     ScrollTrigger.refresh();
   }));
   // Indicador que se desliza bajo el botón activo (control segmentado del portafolio)
@@ -142,45 +144,53 @@ if (reduce) {
   const lenis = new Lenis({ lerp: 0.18, wheelMultiplier: 1.15, smoothWheel: true, syncTouch: false });
   lenis.on('scroll', ScrollTrigger.update);
   gsap.ticker.add((t) => lenis.raf(t * 1000)); gsap.ticker.lagSmoothing(0);
-  document.querySelectorAll<HTMLAnchorElement>('a[href^="#"]').forEach((a) => a.addEventListener('click', (e) => {
-    const t = document.querySelector(a.getAttribute('href')!); if (t) { e.preventDefault(); lenis.scrollTo(t as HTMLElement, { offset: -90 }); }
+  document.querySelectorAll<HTMLAnchorElement>('a[href^="#"]:not([href="#"])').forEach((a) => a.addEventListener('click', (e) => {
+    const t = document.getElementById(a.hash.slice(1)); if (t) { e.preventDefault(); lenis.scrollTo(t as HTMLElement, { offset: -90 }); }
   }));
 
   // Titulares: palabras que suben desde una máscara
   document.querySelectorAll<HTMLElement>('[data-split]').forEach((el) => {
-    gsap.fromTo(el.querySelectorAll('.w > span'), { y: 0, yPercent: 105 }, { yPercent: 0, duration: home ? 0.58 : 1.1, ease: 'expo.out',
-      stagger: home ? { amount: el.closest('.home-contact') ? 0.36 : 0.18 } : 0.06,
+    gsap.fromTo(el.querySelectorAll('.w > span'), { y: 0, yPercent: 105 }, { yPercent: 0, duration: 0.58, ease: 'expo.out',
+      stagger: { amount: el.closest('.home-contact') ? 0.36 : 0.18 },
       scrollTrigger: { trigger: el, start: 'top 88%' } });
   });
 
-  // Bloques que aparecen (con escalonado si comparten contenedor [data-stagger])
-  document.querySelectorAll<HTMLElement>('[data-stagger]').forEach((box) => {
-    if (home) return;
-    gsap.to(box.querySelectorAll('[data-reveal]'), { opacity: 1, y: 0, duration: 1, ease: 'expo.out', stagger: 0.09,
-      scrollTrigger: { trigger: box, start: 'top 85%' } });
-  });
+  // Cada tarjeta se anima al entrar, incluso en listas largas de una columna.
   document.querySelectorAll<HTMLElement>('[data-reveal]').forEach((el) => {
-    if (home) {
-      const group = el.closest('[data-stagger]');
-      const delay = group && matchMedia('(min-width: 1024px)').matches
-        ? (Array.from(group.children).indexOf(el) % 3) * 0.065 : 0;
-      gsap.to(el, { opacity: 1, y: 0, delay, duration: 0.44, ease: 'power3.out',
-        scrollTrigger: { trigger: el, start: 'top 98%', once: true } });
-      return;
+    const group = el.closest('[data-stagger]');
+    const delay = group && matchMedia('(min-width: 1024px)').matches
+      ? (Array.from(group.children).indexOf(el) % 3) * 0.065 : 0;
+    gsap.to(el, { opacity: 1, y: 0, delay, duration: 0.44, ease: 'power3.out',
+      scrollTrigger: { trigger: el, start: 'top 98%', once: true } });
+  });
+  const art = new IntersectionObserver(entries => {
+    for (const entry of entries) if (entry.isIntersecting) {
+      entry.target.classList.add('draw');
+      art.unobserve(entry.target);
     }
-    if (el.closest('[data-stagger]')) return;
-    gsap.to(el, { opacity: 1, y: 0, duration: 1, ease: 'expo.out', scrollTrigger: { trigger: el, start: 'top 90%' } });
+  }, {threshold: 0.35});
+  document.querySelectorAll('.home-art:not(.scene *, .process *)').forEach(icon => art.observe(icon));
+  document.querySelectorAll<HTMLElement>('.home-contact section > div').forEach(panel => {
+    gsap.fromTo(panel,{'--light':'0%'},{'--light':'78%',
+      scrollTrigger:{trigger:panel,start:'top 95%',end:'center 55%',scrub:0.4}});
+  });
+  document.querySelectorAll<HTMLElement>('.prose-jc h2, .prose-jc h3').forEach(h => {
+    ScrollTrigger.create({ trigger:h, start:'top 88%', once:true, onEnter:()=>h.classList.add('reading') });
+  });
+  document.querySelectorAll<HTMLElement>('[data-journey]').forEach(row => {
+    gsap.fromTo(row,{'--progress':0},{'--progress':1,ease:'none',
+      scrollTrigger:{trigger:row,start:'top 85%',end:()=>matchMedia('(min-width:1024px)').matches?'top 42%':'bottom 60%',scrub:0.2}});
   });
 
   // Parallax suave de luces y fotos
   document.querySelectorAll<HTMLElement>('[data-parallax]').forEach((el) => {
-    if (home && matchMedia('(max-width: 767px)').matches) return;
+    if (matchMedia('(max-width: 767px)').matches) return;
     gsap.to(el, { y: Number(el.dataset.parallax), ease: 'none', scrollTrigger: { trigger: el.parentElement, start: 'top bottom', end: 'bottom top', scrub: true } });
   });
 
   // Foto del hero: se abre como una cortina
   document.querySelectorAll<HTMLElement>('[data-curtain]').forEach((el) => {
-    gsap.fromTo(el, { clipPath: 'inset(18% 12% 18% 12% round 32px)', scale: 1.08 }, { clipPath: 'inset(0% 0% 0% 0% round 32px)', scale: 1, duration: 1.6, ease: 'expo.out', delay: 0.2 });
+    gsap.fromTo(el, { clipPath: 'inset(18% 12% 18% 12% round 32px)', scale: 1.08 }, { clipPath: 'inset(0% 0% 0% 0% round 32px)', scale: 1, duration: 0.85, ease: 'expo.out', scrollTrigger: { trigger: el, start: 'top 93%', once: true } });
   });
 
   // Contadores al entrar en pantalla
@@ -194,14 +204,14 @@ if (reduce) {
   // Botones magnéticos (solo con ratón)
   if (window.matchMedia('(pointer: fine)').matches) {
     document.querySelectorAll<HTMLElement>('[data-magnetic]').forEach((el) => {
-      const xTo = gsap.quickTo(el, 'x', { duration: home ? 0.21 : 0.5, ease: 'power3' }); const yTo = gsap.quickTo(el, 'y', { duration: home ? 0.21 : 0.5, ease: 'power3' });
-      el.addEventListener('pointermove', (e) => { const r = el.getBoundingClientRect(); xTo((e.clientX - r.left - r.width / 2) * (home ? 0.08 : 0.25)); yTo((e.clientY - r.top - r.height / 2) * (home ? 0.16 : 0.35)); });
+      const xTo = gsap.quickTo(el, 'x', { duration: 0.21, ease: 'power3' }); const yTo = gsap.quickTo(el, 'y', { duration: 0.21, ease: 'power3' });
+      el.addEventListener('pointermove', (e) => { const r = el.getBoundingClientRect(); xTo((e.clientX - r.left - r.width / 2) * 0.08); yTo((e.clientY - r.top - r.height / 2) * 0.16); });
       el.addEventListener('pointerleave', () => { xTo(0); yTo(0); });
     });
     // Tarjetas con inclinación 3D sutil
     document.querySelectorAll<HTMLElement>('[data-tilt]').forEach((el) => {
       el.addEventListener('pointermove', (e) => { const r = el.getBoundingClientRect(); const px = (e.clientX - r.left) / r.width - 0.5; const py = (e.clientY - r.top) / r.height - 0.5;
-        gsap.to(el, { rotateY: px * 8, rotateX: -py * 8, transformPerspective: 900, overwrite: home ? 'auto' : false, duration: 0.5, ease: 'power2.out' }); });
+        gsap.to(el, { rotateY: px * 8, rotateX: -py * 8, transformPerspective: 900, overwrite: 'auto', duration: 0.5, ease: 'power2.out' }); });
       el.addEventListener('pointerleave', () => gsap.to(el, { rotateX: 0, rotateY: 0, duration: 0.8, ease: 'expo.out' }));
     });
   }

@@ -1,5 +1,6 @@
 ---
 import { seo } from '../data/site';
+import HomeArt from '../components/HomeArt.astro';
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
 import Title from '../components/Title.astro';
@@ -31,7 +32,7 @@ const schema = [
         <article id={`servicio-${s.n}`} data-reveal class:list={['relative grid gap-10 overflow-hidden rounded-[32px] p-8 sm:p-12 lg:grid-cols-[1fr_1.1fr]', i % 2 ? 'bg-paper text-navy on-paper' : 'glass']}>
           <div class="glow -right-32 -top-32 h-96 w-96 opacity-50"></div>
           <div class="relative">
-            <div class="flex items-center gap-5"><span class="num-out text-7xl sm:text-8xl">{s.n}</span><span class="text-5xl" aria-hidden="true">{s.icon}</span></div>
+            <div class="flex items-center gap-5"><span class="num-out text-7xl sm:text-8xl">{s.n}</span><HomeArt index={i===4?5:i} /></div>
             <h2 class="mt-8 text-4xl sm:text-5xl">{s.title}</h2>
             <p class:list={['mt-5 max-w-lg text-lg', i % 2 ? 'text-navy/70' : 'text-white/70']}>{s.text}</p>
             <div class="mt-8 flex flex-wrap gap-3">

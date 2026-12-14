@@ -1,0 +1,15 @@
+---
+import { existsSync } from 'node:fs';
+import type { Case } from '../data/site';
+import { u } from '../lib/url';
+const { project } = Astro.props as { project: Case };
+const cover = project.web?.[0]?.src ?? project.posts?.[0]?.src ?? project.mobile ?? 'assets/logo-color.png';
+const preview = 'assets/previews/' + project.slug + '.mp4';
+const available = /^[a-z0-9-]+$/.test(project.slug) && existsSync('public/' + preview);
+---
+<div class="case-preview relative aspect-video overflow-hidden bg-navy">
+  <img src={u(cover)} alt="" loading="lazy" decoding="async" width="1200" height="750" class={`h-full w-full object-cover ${project.web?.[0] ? 'object-top' : 'object-center'} transition-transform duration-700 group-hover:scale-105`} />
+  {available && <video data-src={u(preview)} muted playsinline preload="none" aria-hidden="true"></video>}
+  <span class="absolute top-4 left-4 rounded-full bg-cyan px-3 py-1 text-xs font-extrabold text-navy">{project.tag}</span>
+</div>
+<script>import '../scripts/previews';</script>

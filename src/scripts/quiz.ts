@@ -80,9 +80,9 @@ export function initQuiz(gsap: typeof gsapType, reduce: boolean, root: HTMLEleme
     if (cur === next) return Promise.resolve();
     return new Promise<void>((res) => {
       const go = () => { if (cur) cur.hidden = true; next.hidden = false; (scroller ?? window).scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
-        if (reduce) return res(); gsap.fromTo(next, { opacity: 0, y: 40, filter: 'blur(10px)' }, { opacity: 1, y: 0, filter: 'blur(0px)', duration: 0.6, ease: 'expo.out', clearProps: 'filter', onComplete: res }); };
+        if (reduce) return res(); gsap.fromTo(next, { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.4, ease: 'expo.out', clearProps: 'filter', onComplete: res }); };
       if (!cur || reduce) return go();
-      gsap.to(cur, { opacity: 0, y: -30, filter: 'blur(8px)', duration: 0.35, ease: 'power2.in', onComplete: () => { gsap.set(cur, { clearProps: 'all' }); go(); } });
+      gsap.to(cur, { opacity: 0, y: -12, duration: 0.2, ease: 'power2.in', onComplete: () => { gsap.set(cur, { clearProps: 'all' }); go(); } });
     });
   };
 
@@ -111,8 +111,8 @@ export function initQuiz(gsap: typeof gsapType, reduce: boolean, root: HTMLEleme
       optsEl.appendChild(b);
     });
     if (!reduce) {
-      gsap.fromTo(box.querySelectorAll('[data-qkicker],[data-qtitle],[data-qhint]'), { opacity: 0, x: 40 * dir }, { opacity: 1, x: 0, duration: 0.55, ease: 'expo.out', stagger: 0.05 });
-      gsap.fromTo(optsEl.children, { opacity: 0, y: 30, scale: 0.97 }, { opacity: 1, y: 0, scale: 1, duration: 0.55, ease: 'expo.out', stagger: 0.05, delay: 0.1, clearProps: 'transform,opacity' });
+      gsap.fromTo(box.querySelectorAll('[data-qkicker],[data-qtitle],[data-qhint]'), { opacity: 0, x: 18 * dir }, { opacity: 1, x: 0, duration: 0.36, ease: 'expo.out', stagger: 0.035 });
+      gsap.fromTo(optsEl.children, { opacity: 0, y: 14, scale: 0.99 }, { opacity: 1, y: 0, scale: 1, duration: 0.36, ease: 'expo.out', stagger: 0.035, delay: 0.1, clearProps: 'transform,opacity' });
     }
     $<HTMLElement>('[data-qtitle]').focus({ preventScroll: true });
   };

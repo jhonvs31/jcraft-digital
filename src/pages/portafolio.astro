@@ -1,5 +1,7 @@
 ---
 import { seo } from '../data/site';
+import CasePreview from '../components/CasePreview.astro';
+import HomeArt from '../components/HomeArt.astro';
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
 import Title from '../components/Title.astro';
@@ -46,17 +48,9 @@ const chips = (r: string) => r.split('·').map((x) => x.trim()).filter(Boolean);
       </div>
       <div id="proyectos" class="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3" data-stagger>
         {portfolio.map((p) => {
-          const cover = p.web?.[0]?.src ?? p.posts?.[0]?.src ?? p.mobile ?? 'assets/logo-color.png';
           return (
             <article data-cat={p.cat} data-reveal data-case-card={p.slug} class="card-paper case-card group relative flex flex-col overflow-hidden">
-              <div class="relative h-56 overflow-hidden bg-navy">
-                {cover ? (
-                  <img src={u(cover)} alt="" loading="lazy" decoding="async" width="1200" height="750" class={`h-full w-full object-cover ${p.web?.[0] ? 'object-top' : 'object-center'} transition-transform duration-700 group-hover:scale-105`} />
-                ) : (
-                  <div class="grid h-full place-items-center text-7xl"><div class="glow h-72 w-72 opacity-70 transition-transform duration-700 group-hover:scale-125"></div><span class="relative" aria-hidden="true">{p.emoji}</span></div>
-                )}
-                <span class="absolute top-4 left-4 rounded-full bg-cyan px-3 py-1 text-xs font-extrabold text-navy">{p.tag}</span>
-              </div>
+              <CasePreview project={p} />
               <div class="flex flex-1 flex-col p-7">
                 <h2 class="text-2xl">{p.name}</h2><p class="mt-1 text-sm font-semibold text-navy/55">{p.place}</p>
                 <p class="mt-4 flex-1 text-navy/70">{p.text}</p>
@@ -153,7 +147,7 @@ const chips = (r: string) => r.split('·').map((x) => x.trim()).filter(Boolean);
       <span class="eyebrow" data-reveal>Nuestro proceso</span>
       <Title text="Así trabajamos *en cada proyecto*" class="mt-6 max-w-4xl text-5xl sm:text-7xl" />
       <div class="mt-14 grid gap-6 md:grid-cols-3" data-stagger>
-        {portfolioProcess.map((p, i) => (<div data-reveal class="glass p-8"><div class="flex items-center justify-between"><span class="text-4xl">{p.icon}</span><span class="num-out text-5xl">0{i + 1}</span></div><h3 class="mt-6 text-3xl">{p.title}</h3><p class="mt-3 text-white/65">{p.text}</p></div>))}
+        {portfolioProcess.map((p, i) => (<div data-reveal class="glass p-8"><div class="flex items-center justify-between"><HomeArt index={[10,3,12][i]} /><span class="num-out text-5xl">0{i + 1}</span></div><h3 class="mt-6 text-3xl">{p.title}</h3><p class="mt-3 text-white/65">{p.text}</p></div>))}
       </div>
     </div>
   </section>

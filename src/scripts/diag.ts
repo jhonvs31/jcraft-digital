@@ -1,17 +1,10 @@
-// Diagnóstico digital gratis: aviso flotante discreto + formulario de 4 pasos con resultados al instante.
+// Diagnóstico digital gratis: formulario de 4 pasos con resultados al instante.
 // La función «diagnostico» de Supabase revisa la web del negocio y calcula el puntaje. El informe NO se guarda:
 // se muestra mientras la ventana está abierta y se borra al cerrarla (en la base solo queda el contacto).
 import type gsapType from 'gsap';
 
 const FN_URL = 'https://jjgepsfiajhommbruzbn.supabase.co/functions/v1/diagnostico';
 import { WA_NUMBER as WA } from '../lib/url';
-const HIDE_KEY = 'jc-diag-oculto';
-const DONE_KEY = 'jc-diag-hecho'; // solo marca que ya lo hizo, para no volver a mostrarle el aviso grande
-const store = {
-  get: (k: string) => { try { return localStorage.getItem(k); } catch { return null; } },
-  set: (k: string, v: string) => { try { localStorage.setItem(k, v); } catch { /* sin almacenamiento */ } },
-  del: (k: string) => { try { localStorage.removeItem(k); } catch { /* idem */ } },
-};
 type Res = {
   puntaje: number; nivel: string; prioridad: string;
   areas: { id: string; pct: number; puntos: number; max: number }[];
@@ -35,31 +28,9 @@ export function initDiag(gsap: typeof gsapType, reduce: boolean) {
   const back = form.querySelector<HTMLButtonElement>('[data-dg-back]')!;
   const err = form.querySelector<HTMLElement>('[data-dg-error]')!;
   const out = form.querySelector<HTMLElement>('[data-dg-done]')!;
-  const inlineDiagnosis = !!document.querySelector('[data-home]');
-  const teaser = document.querySelector<HTMLElement>('[data-dg-teaser]');
-  const pill = document.querySelector<HTMLElement>('[data-dg-pill]');
   let step = 0;
   let openedAt = 0;
   let current: Saved | null = null; // el informe vive solo en memoria mientras la ventana está abierta
-
-  // ── Aviso flotante: tarjeta blanca a los 9 s o al bajar un 35 %; si la cierran (o ya hizo el diagnóstico) queda la cápsula
-  const showPill = () => {
-    if (!pill || inlineDiagnosis) return;
-    pill.hidden = false; requestAnimationFrame(() => pill.classList.add('is-in'));
-  };
-  const showTeaser = () => {
-    if (!teaser || d.open || !teaser.hidden) return;
-    if (store.get(DONE_KEY) || (store.get(HIDE_KEY) && Date.now() - Number(store.get(HIDE_KEY)) < 3 * 864e5)) return showPill();
-    teaser.hidden = false; requestAnimationFrame(() => teaser.classList.add('is-in'));
-  };
-  const dismiss = () => { store.set(HIDE_KEY, String(Date.now())); teaser?.classList.remove('is-in'); setTimeout(() => { if (teaser) teaser.hidden = true; showPill(); }, 350); };
-  teaser?.querySelector('[data-dg-dismiss]')?.addEventListener('click', dismiss);
-  if (store.get(DONE_KEY)) showPill();
-  else if (!inlineDiagnosis) {
-    const t = window.setTimeout(showTeaser, 9000);
-    const onScroll = () => { const h = document.documentElement; if (h.scrollTop / Math.max(1, h.scrollHeight - innerHeight) > 0.35) { clearTimeout(t); showTeaser(); removeEventListener('scroll', onScroll); } };
-    addEventListener('scroll', onScroll, { passive: true });
-  }
 
   // ── Pasos del formulario
   const setMode = (results: boolean) => {
@@ -121,7 +92,6 @@ export function initDiag(gsap: typeof gsapType, reduce: boolean) {
       if (!r.ok) throw new Error(String(r.status));
       const res = (await r.json()) as Res;
       current = { r: res, nombre: body.nombre.split(' ')[0], negocio: body.negocio };
-      store.set(DONE_KEY, '1');
       show(current, true);
       const g = (window as unknown as { gtag?: (...a: unknown[]) => void }).gtag;
       const tag = document.querySelector<HTMLScriptElement>('script[data-aw]');
@@ -138,8 +108,6 @@ export function initDiag(gsap: typeof gsapType, reduce: boolean) {
   const show = (s: Saved, animate: boolean) => {
     const { r } = s;
     setMode(true);
-    teaser && (teaser.hidden = true);
-    showPill();
     out.querySelector('[data-dg-name]')!.textContent = s.nombre || 'Listo';
     out.querySelector('[data-dg-biz]')!.textContent = s.negocio;
     out.querySelector('[data-dg-level]')!.textContent = `Nivel: ${r.nivel}`;
@@ -221,7 +189,6 @@ export function initDiag(gsap: typeof gsapType, reduce: boolean) {
   const open = () => {
     if (d.open) return;
     openedAt = Date.now();
-    if (teaser && !teaser.hidden) { teaser.classList.remove('is-in'); teaser.hidden = true; showPill(); }
     d.showModal();
     document.documentElement.style.overflow = 'hidden';
     requestAnimationFrame(() => d.classList.add('is-open'));

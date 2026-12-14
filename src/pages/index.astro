@@ -2,6 +2,7 @@
 import { seo } from '../data/site';
 import HomeArt from '../components/HomeArt.astro';
 import '../styles/home.css';
+import CasePreview from '../components/CasePreview.astro';
 import Base from '../layouts/Base.astro';
 import Title from '../components/Title.astro';
 import Cta from '../components/Cta.astro';
@@ -13,7 +14,6 @@ import cataImg from '../assets/img/cata-burbuja.jpg';
 import jhonImg from '../assets/img/jhon-burbuja.jpg';
 const cards = [...services.slice(0, 4), contentService, services[4]];
 const featured = portfolio.filter((p) => p.home);
-const previews = new Set(['lv-pretensados', 'cholados-gourmet', 'betania-reserve', 'caracoli', 'pasaporte-al-mundo', 'oh-lala-beauty-bar']);
 const latest = posts.filter((p) => !p.featured).slice(0, 3);
 ---
 <Base title={seo.index.titulo} description={seo.index.descripcion}>
@@ -171,11 +171,7 @@ const latest = posts.filter((p) => !p.featured).slice(0, 3);
       <div class="mt-16 grid gap-6 lg:grid-cols-3" data-stagger>
         {featured.map((p) => (
           <a href={u(`portafolio.html#caso-${p.slug}`)} data-reveal data-tilt class="card-paper group flex flex-col overflow-hidden">
-            <div class="case-preview relative aspect-video overflow-hidden bg-navy">
-              <img src={u(p.web?.[0]?.src ?? p.posts?.[0]?.src ?? p.mobile ?? 'assets/logo-color.png')} alt="" loading="lazy" decoding="async" width="1200" height="750" class={`h-full w-full object-cover ${p.web?.[0] ? 'object-top' : 'object-center'} transition-transform duration-700 group-hover:scale-105`} />
-              {previews.has(p.slug) && <video data-src={u('assets/previews/'+p.slug+'.mp4')} muted playsinline preload="none" aria-hidden="true"></video>}
-              <span class="absolute top-4 left-4 rounded-full bg-cyan px-3 py-1 text-xs font-extrabold text-navy">{p.tag}</span>
-            </div>
+            <CasePreview project={p} />
             <div class="flex flex-1 flex-col p-7"><h3 class="text-2xl">{p.name}</h3><p class="mt-3 flex-1 text-navy/70">{p.short}</p>
               <div class="mt-6 flex items-center justify-between gap-4"><p class="text-sm font-bold text-blue">{p.result}</p>
                 <span class="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-navy px-4 py-2 text-sm font-extrabold text-white transition group-hover:bg-blue">Ver caso <span class="transition-transform group-hover:translate-x-1" aria-hidden="true">→</span></span></div></div>
@@ -228,10 +224,8 @@ const latest = posts.filter((p) => !p.featured).slice(0, 3);
       <div class="mt-12" data-reveal><a href={u('blog.html')} class="btn btn-navy" data-magnetic>Ver todos los artículos</a></div>
     </div>
   </section>
-  <div class="home-contact on-dark">
-    <Cta eyebrow="¿Listo para crecer?" title="¿Listo para que tu negocio se vea tan bueno en internet *como es en la realidad?*"
+  <Cta eyebrow="¿Listo para crecer?" title="¿Listo para que tu negocio se vea tan bueno en internet *como es en la realidad?*"
       text="Agendar una consulta gratuita es el primer paso. Sin compromiso, con todo el valor." primary="Consulta gratuita" waText="Hola! Me interesa saber más sobre sus servicios." />
-  </div>
   </div>
   <script>import "../scripts/home";</script>
 </Base>

@@ -1,18 +1,31 @@
 ---
 import { u } from '../lib/url';
+import HomeArt from './HomeArt.astro';
 import Title from './Title.astro';
 interface Props { crumb: string; title: string; text: string }
 const { crumb, title, text } = Astro.props;
+const symbols: Record<string,number> = {'Servicios':3,'Nosotros':8,'Portafolio':17,'Contacto':14,'Blog':18,'Anuncios gratis':2,'Política de privacidad':19};
 ---
-<section class="grain relative overflow-hidden bg-deep pt-40 pb-24 sm:pt-48 sm:pb-28">
+<section class="page-intro grain relative overflow-hidden bg-deep pt-40 pb-24 sm:pt-48 sm:pb-28">
   <div class="gridlines absolute inset-0"></div>
   <div class="glow -top-40 right-[-10%] h-[620px] w-[620px]" data-parallax="-80"></div>
   <div class="glow bottom-[-30%] left-[-15%] h-[520px] w-[520px] opacity-50" data-parallax="60"></div>
   <div class="wrap relative">
+    <div class="intro-copy">
     <nav aria-label="Ruta" class="hero-in mb-8 text-sm font-semibold text-white/55">
       <a href={u('index.html')} class="hover:text-cyan">Inicio</a><span class="mx-2">/</span><span class="text-white/85">{crumb}</span>
     </nav>
     <Title as="h1" instant text={title} class="max-w-5xl text-5xl sm:text-7xl lg:text-8xl" />
     <p class="hero-in mt-8 max-w-2xl text-lg text-white/70 sm:text-xl" style="--d:300ms">{text}</p>
+    <div data-home-consent></div>
+    </div>
+    <div class="intro-emblem" aria-hidden="true">
+      <svg viewBox="0 0 300 260" class="orbit-lines">
+        <ellipse cx="150" cy="130" rx="154" ry="73" transform="rotate(-33 150 130)" />
+        <circle cx="150" cy="130" r="108" />
+        <path d="M239 18q2 20 20 21q-18 1-20 21q-2-20-20-21q18-1 20-21M47 174q1 11 12 12q-11 1-12 12q-1-11-12-12q11-1 12-12" />
+      </svg>
+      <HomeArt index={symbols[crumb] ?? 9} />
+    </div>
   </div>
 </section>
