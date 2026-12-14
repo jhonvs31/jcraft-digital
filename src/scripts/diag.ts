@@ -35,6 +35,7 @@ export function initDiag(gsap: typeof gsapType, reduce: boolean) {
   const back = form.querySelector<HTMLButtonElement>('[data-dg-back]')!;
   const err = form.querySelector<HTMLElement>('[data-dg-error]')!;
   const out = form.querySelector<HTMLElement>('[data-dg-done]')!;
+  const inlineDiagnosis = !!document.querySelector('[data-home]');
   const teaser = document.querySelector<HTMLElement>('[data-dg-teaser]');
   const pill = document.querySelector<HTMLElement>('[data-dg-pill]');
   let step = 0;
@@ -43,7 +44,7 @@ export function initDiag(gsap: typeof gsapType, reduce: boolean) {
 
   // ── Aviso flotante: tarjeta blanca a los 9 s o al bajar un 35 %; si la cierran (o ya hizo el diagnóstico) queda la cápsula
   const showPill = () => {
-    if (!pill) return;
+    if (!pill || inlineDiagnosis) return;
     pill.hidden = false; requestAnimationFrame(() => pill.classList.add('is-in'));
   };
   const showTeaser = () => {
@@ -54,7 +55,7 @@ export function initDiag(gsap: typeof gsapType, reduce: boolean) {
   const dismiss = () => { store.set(HIDE_KEY, String(Date.now())); teaser?.classList.remove('is-in'); setTimeout(() => { if (teaser) teaser.hidden = true; showPill(); }, 350); };
   teaser?.querySelector('[data-dg-dismiss]')?.addEventListener('click', dismiss);
   if (store.get(DONE_KEY)) showPill();
-  else {
+  else if (!inlineDiagnosis) {
     const t = window.setTimeout(showTeaser, 9000);
     const onScroll = () => { const h = document.documentElement; if (h.scrollTop / Math.max(1, h.scrollHeight - innerHeight) > 0.35) { clearTimeout(t); showTeaser(); removeEventListener('scroll', onScroll); } };
     addEventListener('scroll', onScroll, { passive: true });

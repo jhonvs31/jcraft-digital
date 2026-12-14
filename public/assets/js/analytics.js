@@ -49,8 +49,13 @@
   }, true);
 
   // Aviso de cookies
-  function banner() {
-    if (document.getElementById('jc-cookies')) return;
+  function banner(inline) {
+    var slot = inline && document.querySelector('[data-home-consent]');
+    var existing = document.getElementById('jc-cookies');
+    if (existing) {
+      if (!slot) document.body.appendChild(existing);
+      return;
+    }
     var box = document.createElement('div');
     box.id = 'jc-cookies';
     box.setAttribute('role', 'dialog');
@@ -62,7 +67,8 @@
       '<div style="display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end;margin-top:12px">' +
       '<button type="button" data-c="no" style="border-radius:9999px;border:1px solid rgba(255,255,255,.25);background:transparent;color:#F3F2F2;padding:9px 16px;font-weight:700;cursor:pointer">Solo necesarias</button>' +
       '<button type="button" data-c="si" style="border-radius:9999px;border:0;background:#00BCD4;color:#0A2F6E;padding:9px 18px;font-weight:800;cursor:pointer">Aceptar</button></div>';
-    document.body.appendChild(box);
+    (slot || document.body).appendChild(box);
+    if (slot) box.setAttribute('role', 'region');
     requestAnimationFrame(function () { requestAnimationFrame(function () { box.style.transform = 'none'; box.style.opacity = '1'; }); });
     box.addEventListener('click', function (e) {
       var b = e.target.closest('[data-c]'); if (!b) return;
@@ -84,7 +90,8 @@
   var choice = get();
   if (choice === 'si') load();
   else if (choice !== 'no') {
-    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { setTimeout(banner, 900); });
+    if (document.querySelector('[data-home-consent]')) banner(true);
+    else if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { setTimeout(banner, 900); });
     else setTimeout(banner, 900);
   }
 })();

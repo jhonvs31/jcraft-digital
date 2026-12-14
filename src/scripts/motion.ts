@@ -7,6 +7,7 @@ import './nudges';
 import { WA_NUMBER } from '../lib/url';
 
 gsap.registerPlugin(ScrollTrigger);
+const home = !!document.querySelector('[data-home]');
 const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 // ── Cabecera: al bajar se vuelve una cápsula flotante de vidrio con barra de progreso (siempre visible).
@@ -147,22 +148,33 @@ if (reduce) {
 
   // Titulares: palabras que suben desde una máscara
   document.querySelectorAll<HTMLElement>('[data-split]').forEach((el) => {
-    gsap.fromTo(el.querySelectorAll('.w > span'), { y: 0, yPercent: 105 }, { yPercent: 0, duration: 1.1, ease: 'expo.out', stagger: 0.06,
+    gsap.fromTo(el.querySelectorAll('.w > span'), { y: 0, yPercent: 105 }, { yPercent: 0, duration: home ? 0.58 : 1.1, ease: 'expo.out',
+      stagger: home ? { amount: el.closest('.home-contact') ? 0.36 : 0.18 } : 0.06,
       scrollTrigger: { trigger: el, start: 'top 88%' } });
   });
 
   // Bloques que aparecen (con escalonado si comparten contenedor [data-stagger])
   document.querySelectorAll<HTMLElement>('[data-stagger]').forEach((box) => {
+    if (home) return;
     gsap.to(box.querySelectorAll('[data-reveal]'), { opacity: 1, y: 0, duration: 1, ease: 'expo.out', stagger: 0.09,
       scrollTrigger: { trigger: box, start: 'top 85%' } });
   });
   document.querySelectorAll<HTMLElement>('[data-reveal]').forEach((el) => {
+    if (home) {
+      const group = el.closest('[data-stagger]');
+      const delay = group && matchMedia('(min-width: 1024px)').matches
+        ? (Array.from(group.children).indexOf(el) % 3) * 0.065 : 0;
+      gsap.to(el, { opacity: 1, y: 0, delay, duration: 0.44, ease: 'power3.out',
+        scrollTrigger: { trigger: el, start: 'top 98%', once: true } });
+      return;
+    }
     if (el.closest('[data-stagger]')) return;
     gsap.to(el, { opacity: 1, y: 0, duration: 1, ease: 'expo.out', scrollTrigger: { trigger: el, start: 'top 90%' } });
   });
 
   // Parallax suave de luces y fotos
   document.querySelectorAll<HTMLElement>('[data-parallax]').forEach((el) => {
+    if (home && matchMedia('(max-width: 767px)').matches) return;
     gsap.to(el, { y: Number(el.dataset.parallax), ease: 'none', scrollTrigger: { trigger: el.parentElement, start: 'top bottom', end: 'bottom top', scrub: true } });
   });
 
@@ -182,14 +194,14 @@ if (reduce) {
   // Botones magnéticos (solo con ratón)
   if (window.matchMedia('(pointer: fine)').matches) {
     document.querySelectorAll<HTMLElement>('[data-magnetic]').forEach((el) => {
-      const xTo = gsap.quickTo(el, 'x', { duration: 0.5, ease: 'power3' }); const yTo = gsap.quickTo(el, 'y', { duration: 0.5, ease: 'power3' });
-      el.addEventListener('pointermove', (e) => { const r = el.getBoundingClientRect(); xTo((e.clientX - r.left - r.width / 2) * 0.25); yTo((e.clientY - r.top - r.height / 2) * 0.35); });
+      const xTo = gsap.quickTo(el, 'x', { duration: home ? 0.21 : 0.5, ease: 'power3' }); const yTo = gsap.quickTo(el, 'y', { duration: home ? 0.21 : 0.5, ease: 'power3' });
+      el.addEventListener('pointermove', (e) => { const r = el.getBoundingClientRect(); xTo((e.clientX - r.left - r.width / 2) * (home ? 0.08 : 0.25)); yTo((e.clientY - r.top - r.height / 2) * (home ? 0.16 : 0.35)); });
       el.addEventListener('pointerleave', () => { xTo(0); yTo(0); });
     });
     // Tarjetas con inclinación 3D sutil
     document.querySelectorAll<HTMLElement>('[data-tilt]').forEach((el) => {
       el.addEventListener('pointermove', (e) => { const r = el.getBoundingClientRect(); const px = (e.clientX - r.left) / r.width - 0.5; const py = (e.clientY - r.top) / r.height - 0.5;
-        gsap.to(el, { rotateY: px * 8, rotateX: -py * 8, transformPerspective: 900, duration: 0.5, ease: 'power2.out' }); });
+        gsap.to(el, { rotateY: px * 8, rotateX: -py * 8, transformPerspective: 900, overwrite: home ? 'auto' : false, duration: 0.5, ease: 'power2.out' }); });
       el.addEventListener('pointerleave', () => gsap.to(el, { rotateX: 0, rotateY: 0, duration: 0.8, ease: 'expo.out' }));
     });
   }
