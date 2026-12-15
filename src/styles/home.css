@@ -93,11 +93,10 @@ body.inside-hero [data-wa-float],body:has([data-home]):has(> #jc-cookies) [data-
   .scene.current:nth-child(2) path:last-child { animation-name:layer-up; }
   .scene.current:nth-child(4) .home-art { animation:spark .65s both; filter:drop-shadow(0 0 12px #16d9ff); }
   #handwriting path { animation:trace .48s .32s ease-in-out both; }
-  .jc-hero:has(#handwriting) h1 .w:nth-child(4) em.k {
+  .jc-hero:has(#handwriting) h1 .w:nth-child(6) em.k {
     animation:signature .48s .32s both,glint .58s 1.15s both;
   }
-  .jc-hero:has(#handwriting) h1 .w:nth-child(5) em.k { animation-delay:.72s,1.25s; }
-  .jc-hero:has(#handwriting) h1 .w:nth-child(6) em.k { animation-delay:.81s,1.35s; }
+  .jc-hero:has(#handwriting) h1 .w:nth-child(7) em.k { animation-delay:.72s,1.25s; }
   @media (max-width:1023px) {
     .js .portraits:not(.entered) :is(.orbit,.bubble-ring,figcaption,.diagnosis) { animation-play-state:paused; }
     .portraits .bubble-ring { animation-delay:0s; }

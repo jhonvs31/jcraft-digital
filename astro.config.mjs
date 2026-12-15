@@ -5,9 +5,8 @@ import sitemap from '@astrojs/sitemap';
 import { readFileSync, readdirSync } from 'node:fs';
 import YAML from 'yaml';
 
-// Dominio canónico. Cuando JCraft tenga dominio propio, basta con definir SITE_URL en Vercel
-// (p. ej. https://jcraftdigital.com) y volver a publicar: canonical, sitemap, robots y datos estructurados se actualizan solos.
-const SITE = process.env.SITE_URL || 'https://jcraft-digital.vercel.app';
+// Dominio canónico compartido por metadatos, sitemap y datos estructurados.
+const SITE = process.env.SITE_URL || 'https://jcraft-digital.com';
 
 // Fecha de cada artículo para el <lastmod> del sitemap.
 // Los artículos están en src/content/blog/<slug>.md (se editan desde el panel /admin).

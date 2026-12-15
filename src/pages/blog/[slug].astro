@@ -1,6 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import Cta from '../../components/Cta.astro';
+import { serviceForPost } from '../../data/growth';
 import posts from '../../data/blog';
 import { u } from '../../lib/url';
 
@@ -8,6 +9,7 @@ export function getStaticPaths() {
   return posts.map((p) => ({ params: { slug: p.slug }, props: { post: p } }));
 }
 const { post } = Astro.props;
+const service = serviceForPost(post.slug,post.category);
 const related = posts.filter((p) => p.slug !== post.slug && p.category === post.category).concat(posts.filter((p) => p.slug !== post.slug && p.category !== post.category)).slice(0, 3);
 const page = `blog/${post.slug}.html`;
 const pageUrl = new URL(u(page), Astro.site).href;
@@ -46,6 +48,7 @@ const schema: object[] = [{
       </figure>
       <div class="prose-jc wrap mt-14 max-w-3xl sm:mt-16" set:html={post.body} />
     </div>
+    <div class="wrap mb-12 max-w-3xl"><a class="btn btn-navy" href={u(service?.slug ?? 'servicios')}>{service ? service.title : 'Servicios y precios'} →</a></div>
   </article>
 
   <Cta title="¿Quieres aplicar esto *en tu negocio?*" text="Agenda una consulta gratuita y te ayudamos a ponerlo en práctica." primary="Consulta gratuita" waText={`Hola! Leí el artículo "${post.title}" y quiero asesoría.`} />

@@ -1,4 +1,5 @@
 ---
+import { offers, serviceForCard } from '../data/growth';
 import { seo } from '../data/site';
 import HomeArt from '../components/HomeArt.astro';
 import Base from '../layouts/Base.astro';
@@ -16,6 +17,9 @@ const schema = [
 <Base title={seo.servicios.titulo} description={seo.servicios.descripcion} page="servicios.html" crumbs={[{ name: 'Servicios', page: 'servicios.html' }]} schema={schema}>
   <PageHero crumb="Servicios" title="Nuestros *servicios*" text="Todo lo que tu negocio necesita para crecer en el mundo digital, en un solo lugar." />
 
+  <nav class="wrap mb-14 grid gap-3 sm:grid-cols-2 lg:grid-cols-4" aria-label="Especialidades">
+    {offers.map(o => <a href={u(o.slug)} class="glass flex justify-between gap-3 p-5 font-bold hover:border-cyan">{o.short}<span class="text-blue">↗</span></a>)}
+  </nav>
   <section class="bg-deep pb-10">
     <div class="wrap">
       <a href={u('test.html')} data-quiz-open data-reveal class="glass group relative flex flex-col gap-6 overflow-hidden p-8 sm:flex-row sm:items-center sm:justify-between sm:p-10">
@@ -36,7 +40,7 @@ const schema = [
             <h2 class="mt-8 text-4xl sm:text-5xl">{s.title}</h2>
             <p class:list={['mt-5 max-w-lg text-lg', i % 2 ? 'text-navy/70' : 'text-white/70']}>{s.text}</p>
             <div class="mt-8 flex flex-wrap gap-3">
-              <a href={u('contacto.html')} class={i % 2 ? 'btn btn-navy' : 'btn btn-primary'} data-magnetic>Pedir información</a>
+              <a href={u(serviceForCard[i === 4 ? 5 : i])} class={i % 2 ? 'btn btn-navy' : 'btn btn-primary'} data-magnetic>Ver detalles</a>
               <a href={wa(`Hola! Quiero consultar el precio de: ${s.title}.`)} target="_blank" rel="noopener" class={i % 2 ? 'btn border-2 border-navy text-navy' : 'btn btn-ghost'}>Consultar precio</a>
             </div>
           </div>

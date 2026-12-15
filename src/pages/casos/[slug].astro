@@ -1,0 +1,41 @@
+---
+import Base from '../../layouts/Base.astro';
+import { studies, offers } from '../../data/growth';
+import { u, wa } from '../../lib/url';
+export function getStaticPaths() {
+  return studies.map(study => ({params:{slug:study.slug}, props:{study}}));
+}
+const { study } = Astro.props;
+const p = study.project;
+const images = [...(p.web ?? []), ...(p.posts ?? [])];
+const page = 'casos/'+p.slug;
+const message = `Hola JCraft, vi el proyecto de ${p.name}. Me interesa algo similar para mi negocio.`;
+const service = offers.find(o => o.slug === study.service)!;
+const schema = [{'@type':'CreativeWork',name:p.name, description:p.text, creator:{'@id':new URL(u('#org'),Astro.site).href}, image:images.map(i=>new URL(u(i.src),Astro.site).href)}];
+---
+<Base title={p.name+' · Caso de estudio | JCraft Digital'} description={p.short || p.text} page={page} image={images[0]?.src} waText={message} schema={schema} crumbs={[{name:'Portafolio',page:'portafolio'},{name:p.name,page}]}>
+  <article class="wrap pt-32 pb-24 sm:pt-44">
+    <a href={u('portafolio')} class="eyebrow">← Portafolio</a>
+    <h1 class="hero-in mt-6 text-5xl sm:text-7xl">{p.name}</h1>
+    <p class="mt-6 max-w-2xl text-xl">{p.intro}</p>
+    <div class="mt-10 grid gap-6 md:grid-cols-2">
+      <section class="card-paper p-8"><h2 class="mb-4 text-2xl text-blue">El reto</h2><p class="text-xl">{study.challenge}</p></section>
+      <section class="rounded-3xl bg-navy p-8 text-white"><h2 class="mb-4 text-2xl text-cyan">Lo que entregamos</h2><p class="text-xl">{study.outcome}</p></section>
+    </div>
+    <div data-home-consent></div>
+    <section class="my-16 grid gap-10 lg:grid-cols-[1fr_1.35fr]">
+      <div><h2 class="text-4xl">Cómo lo hicimos</h2>
+        <ul class="my-6 space-y-4">{p.did?.map(item=><li class="border-b border-navy/15 pb-4">{item}</li>)}</ul>
+        <a class="btn btn-primary" href={wa(message)}>Quiero algo similar →</a>
+        <a class="mt-6 block font-bold text-blue" href={u(service.slug)}>{service.title} →</a>
+      </div>
+      {images[0] && <img class="w-full rounded-3xl shadow-lg" src={u(images[0].src)} alt={images[0].alt} />}
+    </section>
+    <section><h2 class="mb-8 text-4xl">El proyecto en imágenes</h2>
+      <div class="grid items-start gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        {images.slice(1,7).map(img=><figure data-reveal><img loading="lazy" class="w-full rounded-2xl" src={u(img.src)} alt={img.alt}/><figcaption class="mt-3 text-sm text-navy/75">{img.alt}</figcaption></figure>)}
+      </div>
+      <a class="btn btn-navy mt-10" href={wa(message)}>Cotizar mi proyecto →</a>
+    </section>
+  </article>
+</Base>

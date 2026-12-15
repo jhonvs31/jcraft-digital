@@ -1,5 +1,7 @@
 ---
+import { serviceForCard } from '../data/growth';
 import { seo } from '../data/site';
+import Example from '../components/Example.astro';
 import HomeArt from '../components/HomeArt.astro';
 import '../styles/home.css';
 import CasePreview from '../components/CasePreview.astro';
@@ -13,7 +15,7 @@ import { Picture } from 'astro:assets';
 import cataImg from '../assets/img/cata-burbuja.jpg';
 import jhonImg from '../assets/img/jhon-burbuja.jpg';
 const cards = [...services.slice(0, 4), contentService, services[4]];
-const featured = portfolio.filter((p) => p.home);
+const featured = portfolio.filter((p) => p.home && !p.propuesta).slice(0, 3);
 const latest = posts.filter((p) => !p.featured).slice(0, 3);
 ---
 <Base title={seo.index.titulo} description={seo.index.descripcion}>
@@ -26,7 +28,7 @@ const latest = posts.filter((p) => !p.featured).slice(0, 3);
     <div class="wrap relative grid items-center gap-14 lg:grid-cols-[1.15fr_1fr]">
       <div>
         <span class="eyebrow hero-in">{home.etiqueta}</span>
-        {home.titulo === 'Tu negocio merece *brillar en digital*' && (
+        {home.titulo === 'Convierte tu presencia digital en *nuevos clientes*' && (
           <svg aria-hidden="true" width="0" height="0" class="absolute">
             <defs>
               <mask id="handwriting" maskContentUnits="objectBoundingBox">
@@ -36,11 +38,11 @@ const latest = posts.filter((p) => !p.featured).slice(0, 3);
             </defs>
           </svg>
         )}
-        <Title as="h1" instant text={home.titulo} class="mt-7 text-[clamp(3.2rem,6.2vw,6.4rem)]" />
+        <Title as="h1" instant text={home.titulo} class="mt-7 text-[clamp(2.7rem,5.1vw,5.2rem)]" />
         <p class="hero-in mt-8 max-w-xl text-lg text-white/70 sm:text-xl" style="--d:350ms">{home.subtitulo}</p>
         <div class="hero-actions hero-in mt-10 flex flex-wrap gap-4" style="--d:480ms">
-          <a href={u('contacto.html')} class="btn btn-primary" data-magnetic>Hablemos de tu proyecto <span aria-hidden="true">→</span></a>
-          <a href={u('portafolio.html')} class="btn btn-ghost" data-magnetic>Ver portafolio</a>
+          <a href={u('contacto.html')} data-diag-open class="btn btn-primary" data-magnetic>Diagnóstico gratuito <span aria-hidden="true">→</span></a>
+          <a href="#proyectos" class="btn btn-ghost" data-magnetic>Ver proyectos reales</a>
         </div>
         <a href={u('test.html')} data-quiz-open class="hero-in qz-hero-link group mt-6" style="--d:540ms"><span class="qz-hero-dot" aria-hidden="true">🧪</span><span><b>¿No sabes qué necesitas?</b> Haz el test gratis en 60 segundos</span><span class="transition-transform group-hover:translate-x-1" aria-hidden="true">→</span></a>
         <div data-home-consent></div>
@@ -91,6 +93,46 @@ const latest = posts.filter((p) => !p.featured).slice(0, 3);
     </div>
   </div>
 
+  <!-- PORTAFOLIO -->
+  <section id="proyectos" class="on-paper scroll-mt-16 bg-paper py-28 text-navy sm:py-36">
+    <div class="wrap">
+      <div class="flex flex-wrap items-end justify-between gap-8">
+        <div><span class="eyebrow" data-reveal>Portafolio</span><Title text="Trabajo real para *negocios reales*" class="mt-6 max-w-3xl text-5xl sm:text-7xl" /></div>
+        <p class="max-w-md text-lg text-navy/70" data-reveal>Descubre cómo resolvimos tres retos de turismo, pastelería y belleza con diseño, contenido y tecnología.</p>
+      </div>
+      <div class="mt-16 grid gap-6 lg:grid-cols-3" data-stagger>
+        {featured.map((p) => (
+          <a href={u(`casos/${p.slug}`)} data-reveal data-tilt class="card-paper group flex flex-col overflow-hidden">
+            <CasePreview project={p} />
+            <div class="flex flex-1 flex-col p-7"><h3 class="text-2xl">{p.name}</h3><p class="mt-3 flex-1 text-navy/70">{p.short}</p>
+              <div class="mt-6 flex flex-wrap items-center justify-between gap-4"><p class="text-sm font-bold text-blue">{p.result}</p>
+                <span class="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-navy px-4 py-2 text-sm font-extrabold text-white transition group-hover:bg-blue">Ver caso <span class="transition-transform group-hover:translate-x-1" aria-hidden="true">→</span></span></div></div>
+          </a>
+        ))}
+      </div>
+      <div class="mt-12" data-reveal><a href={u('portafolio.html')} class="btn btn-navy" data-magnetic>Ver portafolio completo →</a></div>
+    </div>
+  </section>
+
+  {claims.showTestimonials && (
+    <section class="bg-deep py-28 sm:py-36">
+      <div class="wrap">
+        <span class="eyebrow" data-reveal>Testimonios</span>
+        <Title text="Lo que dicen *nuestros clientes*" class="mt-6 text-5xl sm:text-7xl" />
+        <div class="mt-16 grid gap-6 lg:grid-cols-3" data-stagger>
+          {claims.testimonials.map((t) => (
+            <figure data-reveal class="glass flex flex-col p-8">
+              <div class="text-cyan" aria-label={`${t.stars} de 5 estrellas`}>{'★'.repeat(t.stars)}</div>
+              <blockquote class="mt-5 flex-1 text-lg text-white/85">“{t.text}”</blockquote>
+              <figcaption class="mt-8 flex items-center gap-4"><span class="grid h-12 w-12 place-items-center rounded-full bg-cyan font-display font-black text-navy">{t.initials}</span>
+                <span><span class="block font-bold">{t.name}</span><span class="text-sm text-white/55">{t.role}</span></span></figcaption>
+            </figure>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+
   <!-- SERVICIOS -->
   <section class="relative bg-deep py-28 sm:py-36">
     <div class="wrap">
@@ -106,14 +148,16 @@ const latest = posts.filter((p) => !p.featured).slice(0, 3);
           <article data-reveal data-tilt class="glass group relative overflow-hidden p-8 transition-colors hover:border-cyan/50">
             <div class="glow -right-20 -top-20 h-60 w-60 opacity-0 transition-opacity duration-500 group-hover:opacity-100"></div>
             <div class="flex items-start justify-between"><HomeArt index={i} /><span class="num-out text-5xl">{String(i + 1).padStart(2, '0')}</span></div>
-            <h3 class="mt-8 text-3xl">{c.short}</h3>
+            <h3 class="mt-8 text-3xl"><a href={u(serviceForCard[i])} class="after:absolute after:inset-0">{c.short} <span aria-hidden="true">↗</span></a></h3>
             <p class="mt-4 text-white/65">{c.teaser}</p>
           </article>
         ))}
       </div>
-      <div class="mt-12 flex flex-wrap gap-4" data-reveal><a href={u('servicios.html')} class="btn btn-primary" data-magnetic>Ver todos los servicios →</a><a href={u('test.html')} data-quiz-open class="btn btn-ghost" data-magnetic>🧪 Haz el test: ¿qué necesito?</a></div>
+      <div class="mt-12 flex flex-wrap gap-4" data-reveal><a href={u('servicios.html')} class="btn btn-primary" data-magnetic>Ver servicios y precios →</a><a href={u('test.html')} data-quiz-open class="btn btn-ghost" data-magnetic>🧪 Haz el test: ¿qué necesito?</a></div>
     </div>
   </section>
+
+  <Example />
 
   <!-- POR QUÉ JCRAFT -->
   <section class="on-paper relative bg-paper py-28 text-navy sm:py-36">
@@ -160,46 +204,6 @@ const latest = posts.filter((p) => !p.featured).slice(0, 3);
       </div>
     </div>
   </section>
-
-  <!-- PORTAFOLIO -->
-  <section class="on-paper bg-paper py-28 text-navy sm:py-36">
-    <div class="wrap">
-      <div class="flex flex-wrap items-end justify-between gap-8">
-        <div><span class="eyebrow" data-reveal>Portafolio</span><Title text="Proyectos que *hablan por nosotros*" class="mt-6 max-w-3xl text-5xl sm:text-7xl" /></div>
-        <p class="max-w-md text-lg text-navy/70" data-reveal>Cada proyecto es una historia de crecimiento. Estos son algunos de nuestros trabajos más recientes.</p>
-      </div>
-      <div class="mt-16 grid gap-6 lg:grid-cols-3" data-stagger>
-        {featured.map((p) => (
-          <a href={u(`portafolio.html#caso-${p.slug}`)} data-reveal data-tilt class="card-paper group flex flex-col overflow-hidden">
-            <CasePreview project={p} />
-            <div class="flex flex-1 flex-col p-7"><h3 class="text-2xl">{p.name}</h3><p class="mt-3 flex-1 text-navy/70">{p.short}</p>
-              <div class="mt-6 flex items-center justify-between gap-4"><p class="text-sm font-bold text-blue">{p.result}</p>
-                <span class="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-navy px-4 py-2 text-sm font-extrabold text-white transition group-hover:bg-blue">Ver caso <span class="transition-transform group-hover:translate-x-1" aria-hidden="true">→</span></span></div></div>
-          </a>
-        ))}
-      </div>
-      <div class="mt-12" data-reveal><a href={u('portafolio.html')} class="btn btn-navy" data-magnetic>Ver portafolio completo →</a></div>
-    </div>
-  </section>
-
-  {claims.showTestimonials && (
-    <section class="bg-deep py-28 sm:py-36">
-      <div class="wrap">
-        <span class="eyebrow" data-reveal>Testimonios</span>
-        <Title text="Lo que dicen *nuestros clientes*" class="mt-6 text-5xl sm:text-7xl" />
-        <div class="mt-16 grid gap-6 lg:grid-cols-3" data-stagger>
-          {claims.testimonials.map((t) => (
-            <figure data-reveal class="glass flex flex-col p-8">
-              <div class="text-cyan" aria-label={`${t.stars} de 5 estrellas`}>{'★'.repeat(t.stars)}</div>
-              <blockquote class="mt-5 flex-1 text-lg text-white/85">“{t.text}”</blockquote>
-              <figcaption class="mt-8 flex items-center gap-4"><span class="grid h-12 w-12 place-items-center rounded-full bg-cyan font-display font-black text-navy">{t.initials}</span>
-                <span><span class="block font-bold">{t.name}</span><span class="text-sm text-white/55">{t.role}</span></span></figcaption>
-            </figure>
-          ))}
-        </div>
-      </div>
-    </section>
-  )}
 
   <!-- BLOG -->
   <section class="on-paper bg-paper py-28 text-navy sm:py-36">

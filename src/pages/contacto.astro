@@ -4,7 +4,7 @@ import HomeArt from '../components/HomeArt.astro';
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
 import Title from '../components/Title.astro';
-import { contact, afterContact, claims, services_options, budget_options } from '../data/site';
+import { contact, afterContact, claims, services_options } from '../data/site';
 import { u, wa } from '../lib/url';
 const channels = [
   { href: wa('Hola! Quiero una consulta gratuita.'), icon: '💬', title: 'WhatsApp', text: 'Respuesta inmediata en horario laboral', cta: 'Chatear ahora', ext: true },
@@ -44,22 +44,17 @@ const channels = [
       <div class="relative" data-reveal>
         <div class="glow -right-20 -top-20 h-80 w-80"></div>
         <form id="contactForm" class="glass relative space-y-5 p-8 sm:p-10">
-          <div><h2 class="text-3xl">Cuéntanos tu proyecto</h2><p class="mt-2 text-white/65">Al enviar se abre WhatsApp con tu mensaje listo. Te contactamos en menos de 24 horas.</p></div>
+          <div><h2 class="text-3xl">Cuéntanos tu proyecto</h2><p class="mt-2 text-white/65">Revisa tu mensaje en WhatsApp y pulsa Enviar para iniciar la conversación.</p></div>
           <div class="grid gap-5 sm:grid-cols-2">
             <label class="block"><span class="mb-2 block text-sm font-bold">Nombre *</span><input class="field" name="nombre" type="text" required placeholder="Tu nombre" autocomplete="name" /></label>
-            <label class="block"><span class="mb-2 block text-sm font-bold">Empresa / Negocio</span><input class="field" name="empresa" type="text" placeholder="Nombre de tu negocio" autocomplete="organization" /></label>
-            <label class="block"><span class="mb-2 block text-sm font-bold">Correo electrónico *</span><input class="field" name="correo" type="email" required placeholder="tu@correo.com" autocomplete="email" /></label>
-            <label class="block"><span class="mb-2 block text-sm font-bold">Teléfono / WhatsApp</span><input class="field" name="telefono" type="tel" placeholder="+57 300 000 0000" autocomplete="tel" /></label>
             <label class="block"><span class="mb-2 block text-sm font-bold">¿Qué servicio te interesa? *</span>
               <select class="field" name="servicio" required><option value="">Selecciona una opción</option>{services_options.map((o) => <option>{o}</option>)}</select></label>
-            <label class="block"><span class="mb-2 block text-sm font-bold">Presupuesto aproximado</span>
-              <select class="field" name="presupuesto"><option value="">Selecciona un rango</option>{budget_options.map((o) => <option>{o}</option>)}</select></label>
           </div>
-          <label class="block"><span class="mb-2 block text-sm font-bold">Cuéntanos más sobre tu proyecto *</span>
-            <textarea class="field min-h-36" name="mensaje" required placeholder="¿Qué hace tu negocio? ¿Cuál es tu principal objetivo digital? ¿Tienes algún plazo específico? Mientras más nos cuentes, mejor te podremos asesorar."></textarea></label>
+          <label class="block"><span class="mb-2 block text-sm font-bold">¿Qué quieres conseguir? *</span>
+            <textarea class="field min-h-36" name="mensaje" required placeholder="Por ejemplo, recibir más pedidos de mi pastelería en Cali."></textarea></label>
           <label class="flex items-start gap-3 text-sm text-white/70"><input type="checkbox" required class="mt-1 h-4 w-4 accent-cyan" /><span>Acepto que JCraft Digital trate mis datos para responder mi consulta, según la <a href={u('privacidad.html')} class="font-bold text-cyan underline" target="_blank">política de privacidad</a>. No vendemos tus datos.</span></label>
-          <button type="submit" class="btn btn-primary w-full" data-magnetic>Enviar por WhatsApp</button>
-          <p data-form-ok hidden role="status" class="rounded-2xl bg-cyan/15 p-4 font-semibold text-cyan">✅ Se abrió WhatsApp con tu mensaje. Solo tienes que tocar «Enviar».</p>
+          <button type="submit" class="btn btn-primary w-full" data-magnetic>Continuar a WhatsApp</button>
+          <p data-form-ok hidden role="status" class="rounded-2xl bg-cyan/15 p-4 font-semibold text-cyan">Para completar la consulta, pulsa Enviar en WhatsApp.</p>
         </form>
       </div>
     </div>

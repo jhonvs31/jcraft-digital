@@ -1,4 +1,5 @@
 ---
+import { studies } from "../data/growth";
 import { seo } from '../data/site';
 import CasePreview from '../components/CasePreview.astro';
 import HomeArt from '../components/HomeArt.astro';
@@ -59,7 +60,9 @@ const chips = (r: string) => r.split('·').map((x) => x.trim()).filter(Boolean);
                   <span class="case-more inline-flex shrink-0 items-center gap-1.5 rounded-full bg-navy px-4 py-2 text-sm font-extrabold text-white transition group-hover:bg-blue" aria-hidden="true">Ver caso <span class="transition-transform group-hover:translate-x-1">→</span></span>
                 </div>
               </div>
-              <button type="button" class="absolute inset-0 z-10 cursor-pointer rounded-3xl" data-case-open={p.slug} aria-haspopup="dialog" aria-controls={`caso-${p.slug}`}><span class="sr-only">Ver el caso de {p.name}</span></button>
+              {studies.some(study => study.slug === p.slug)
+                ? <a class="absolute inset-0 z-10 rounded-3xl" href={u('casos/'+p.slug)}><span class="sr-only">Ver el caso de {p.name}</span></a>
+                : <button type="button" class="absolute inset-0 z-10 cursor-pointer rounded-3xl" data-case-open={p.slug} aria-haspopup="dialog" aria-controls={`caso-${p.slug}`}><span class="sr-only">Ver el caso de {p.name}</span></button>}
             </article>
           );
         })}

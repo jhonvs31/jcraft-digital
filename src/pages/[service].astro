@@ -1,0 +1,69 @@
+---
+import Base from '../layouts/Base.astro';
+import Example from '../components/Example.astro';
+import Title from '../components/Title.astro';
+import CasePreview from '../components/CasePreview.astro';
+import { offers, studies } from '../data/growth';
+import posts from '../data/blog';
+import { u, wa } from '../lib/url';
+export function getStaticPaths() {
+  return offers.map(item => ({ params: { service: item.slug }, props: { item } }));
+}
+const { item } = Astro.props;
+const project = studies.find(s => s.slug === item.study)!.project;
+const guide = posts.find(p => p.slug === item.guide);
+const message = `Hola JCraft, quiero cotizar ${item.short} para mi negocio. ¿Qué necesitan para empezar?`;
+const abs = (path:string) => new URL(u(path), Astro.site).href;
+const price = item.plan?.cop;
+const schema = [{
+  '@type':'Service', name:item.title, description:item.description, areaServed:'Colombia',
+  url: abs(item.slug), provider:{'@id':abs('#org')},
+  ...(price ? {offers:{'@type':'Offer',name:item.plan?.name,price,priceCurrency:'COP',url:abs('servicios#precios')}} : {})
+}];
+---
+<Base title={item.title+' | JCraft Digital'} page={item.slug} description={item.description} schema={schema} waText={message}
+  crumbs={[{name:'Servicios',page:'servicios'}, {name:item.short,page:item.slug}]}>
+  <section class="relative overflow-hidden bg-deep pt-32 pb-20 sm:pt-44">
+    <div class="glow -top-40 right-0 h-[540px] w-[540px]"></div>
+    <div class="wrap relative grid gap-10 lg:grid-cols-[1.35fr_1fr] lg:items-center">
+      <div class="min-w-0">
+        <a class="eyebrow" href={u('servicios')}>← Servicios</a>
+        <h1 class="hero-in mt-6 text-[clamp(2.4rem,5vw,5rem)] leading-[1.04] [overflow-wrap:anywhere]">{item.title}</h1>
+        <p class="hero-in mt-6 max-w-xl text-lg text-navy/75">{item.description}</p>
+        <div class="mt-8 flex flex-wrap gap-3">
+          <a class="btn btn-primary" href={wa(message)} target="_blank" rel="noopener">Cotizar por WhatsApp →</a>
+          <button class="btn btn-ghost" data-diag-open>Diagnóstico gratuito</button>
+        </div>
+        <div data-home-consent></div>
+      </div>
+      <aside class="rounded-[2rem] bg-navy p-8 text-white shadow-xl sm:p-10">
+        <p class="font-bold text-cyan">{item.plan ? item.plan.name : 'Propuesta a medida'}</p>
+        <h2 class="mt-4 text-3xl">{price ? 'Desde $'+price.toLocaleString('es-CO')+' COP' : 'Cotización según el alcance'}</h2>
+        {price && <p class="mt-1 text-white/75">{item.monthly ? 'Al mes' : 'Pago único'}</p>}
+        <ul class="my-6 space-y-3 border-t border-white/20 pt-6">
+          {(item.plan?.items ?? (item.slug === 'posicionamiento-seo'
+            ? ['Diagnóstico del sitio', 'Mapa de búsquedas por servicio', 'Prioridades de contenido y seguimiento']
+            : ['Revisión de consultas frecuentes', 'Mensajes listos para tu negocio', 'Guía para atender y derivar consultas'])).map(line => <li class="flex gap-3"><span class="text-cyan" aria-hidden="true">✓</span>{line}</li>)}
+        </ul>
+        {item.ads && <p class="mb-5 text-sm text-white/80">El presupuesto de anuncios se paga aparte a la plataforma.</p>}
+        <a href={u('servicios#precios')} class="font-bold text-cyan">Comparar planes →</a>
+      </aside>
+    </div>
+  </section>
+  <section class="on-paper bg-paper py-20">
+    <div class="wrap">
+      <Title text="Cómo *trabajamos*" class="text-4xl sm:text-6xl" />
+      <ol class="mt-10 grid gap-5 md:grid-cols-3">{item.steps.map((step,i) => <li class="card-paper p-7" data-reveal><b class="text-3xl text-blue">0{i+1}</b><p class="mt-5 text-lg">{step}</p></li>)}</ol>
+    </div>
+  </section>
+  {item.slug === 'diseno-web-cali' && <Example onService />}
+  <section class="wrap grid items-center gap-12 py-20 md:grid-cols-2">
+    <a href={u('casos/'+project.slug)} class="card-paper group block overflow-hidden">
+      <CasePreview project={project}/><div class="p-7"><p class="eyebrow">Proyecto relacionado</p><h2 class="my-3 text-3xl">{project.name}</h2><p>{project.short}</p><span class="mt-5 block font-bold text-blue">Explorar proyecto →</span></div>
+    </a>
+    <div><h2 class="text-3xl">{item.question}</h2><p class="mt-5 text-lg">{item.answer}</p>
+      {guide && <a class="mt-6 block font-bold text-blue" href={u('blog/'+guide.slug)}>{guide.title} →</a>}
+      <a href={wa(message)} class="btn btn-navy mt-8">Consultar con JCraft →</a>
+    </div>
+  </section>
+</Base>

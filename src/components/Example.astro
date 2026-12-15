@@ -1,0 +1,25 @@
+---
+import { u } from '../lib/url';
+---
+<section class="wrap grid items-center gap-10 py-20 lg:grid-cols-[.8fr_1.2fr]">
+  <div>
+    <span class="eyebrow">Ejemplo ilustrativo</span>
+    <h2 class="mt-5 text-4xl sm:text-5xl">Una visita, <em class="k">dos caminos</em></h2>
+    <p class="my-6 max-w-lg text-lg text-navy/75">Imagina que buscas una torta en Cali. ¿En cuál de estas páginas sabrías qué pedir y cómo reservarla?</p>
+    {Astro.props.onService
+      ? <button type="button" class="font-bold text-blue" data-diag-open>Revisar mi página gratis →</button>
+      : <a class="font-bold text-blue" href={u('diseno-web-cali')}>Conocer el servicio de diseño web →</a>}
+  </div>
+  <div class="grid gap-4 sm:grid-cols-2" data-stagger>
+    {['Antes','Después'].map((label,i) => (
+      <figure data-reveal class:list={['overflow-hidden rounded-3xl border',i ? 'border-cyan bg-navy text-white' : 'border-navy/15 bg-paper text-navy']}>
+        <figcaption class="flex items-center justify-between border-b border-current/15 px-6 py-4 text-sm font-bold">{label}<span aria-hidden="true">• • •</span></figcaption>
+        <div class="flex min-h-60 flex-col items-start gap-4 p-6">
+          <strong class="text-2xl leading-tight">{i ? 'Tortas por encargo en Cali' : 'Bienvenidos a nuestra pastelería'}</strong>
+          <p class="flex-1 text-sm">{i ? 'Elige el sabor y las porciones. Reserva con dos días de anticipación.' : 'Somos una empresa comprometida con la calidad y el servicio.'}</p>
+          <span class:list={['rounded-full px-4 py-3 text-sm font-bold text-navy',i ? 'bg-cyan' : 'border border-navy/25']}>{i ? 'Consultar fecha por WhatsApp' : 'Más información'}</span>
+        </div>
+      </figure>
+    ))}
+  </div>
+</section>

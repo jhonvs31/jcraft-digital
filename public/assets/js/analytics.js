@@ -1,13 +1,12 @@
 // Google Analytics 4 y etiqueta de Google Ads con aviso de cookies (JCraft Digital).
 // - Analytics solo se carga si la persona acepta (se recuerda la elección en el navegador).
-// - Mide clics a WhatsApp (whatsapp_click) y envíos del formulario de contacto (contacto_enviado).
+// - Mide clics a WhatsApp (whatsapp_click) y intención de contacto (contacto_whatsapp_inicio).
 // - No se incluye en el portal de clientes ni en las propuestas privadas (ver Base.astro).
 // Va como archivo aparte porque la CSP de vercel.json no permite scripts en línea.
 (function () {
   var me = document.currentScript;
   var ID = me && me.getAttribute('data-ga');
   var AW = me && me.getAttribute('data-aw'); // etiqueta de Google Ads (conversiones y remarketing)
-  var AWL = me && me.getAttribute('data-aw-label'); // etiqueta de la conversión «Contacto» de Google Ads
   var PRIV = me && me.getAttribute('data-privacy'); // enlace a la política de privacidad (opcional)
   if (!ID) return;
   // v2: el aviso ahora incluye publicidad (Google Ads), así que se vuelve a preguntar a todos.
@@ -18,7 +17,7 @@
 
   window.dataLayer = window.dataLayer || [];
   function gtag() { window.dataLayer.push(arguments); }
-  window.gtag = gtag;
+  window.gtag = function () { if (loaded) gtag.apply(null, arguments); };
 
   function load() {
     if (loaded) return; loaded = true;
@@ -31,21 +30,20 @@
     document.head.appendChild(s);
   }
   var track = function (name, params) { if (loaded) gtag('event', name, params || {}); };
-  // Conversión «Contacto» en Google Ads: clic a WhatsApp o envío del formulario
-  var convert = function () { if (AW && AWL) track('conversion', { send_to: AW + '/' + AWL, value: 1.0, currency: 'COP', transport_type: 'beacon' }); };
-
-  // Conversiones
+  // Abrir WhatsApp no confirma el envío. La conversión se registra en diag.ts tras la respuesta del servidor.
   document.addEventListener('click', function (e) {
-    var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+    if (!e.target || !e.target.closest) return;
+    var a = e.target.closest('a[href]');
+    if (e.target.closest('[data-diag-open]')) track('diagnostico_inicio', { page_path: location.pathname });
     if (!a) return;
+    if (a.closest('[data-lg]')) track('bio_click', { destino: a.hasAttribute('data-diag-open') ? 'diagnostico' : (a.hostname === location.hostname ? a.pathname : a.hostname), page_path: location.pathname });
     var href = a.getAttribute('href') || '';
     if (/(wa\.me|api\.whatsapp\.com|web\.whatsapp\.com)/i.test(href)) {
       track('whatsapp_click', { link_url: href.split('?')[0], link_text: (a.getAttribute('aria-label') || a.textContent || '').trim().slice(0, 80), page_path: location.pathname });
-      convert();
     }
   }, true);
   document.addEventListener('submit', function (e) {
-    if (e.target && e.target.id === 'contactForm') { track('contacto_enviado', { form: 'contacto', page_path: location.pathname }); convert(); }
+    if (e.target && e.target.id === 'contactForm') { track('contacto_whatsapp_inicio', { form: 'contacto', servicio: e.target.elements.servicio.value, page_path: location.pathname }); }
   }, true);
 
   // Aviso de cookies

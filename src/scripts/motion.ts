@@ -121,8 +121,7 @@ form?.addEventListener('submit', (e) => {
   e.preventDefault();
   if (!form.reportValidity()) return;
   const d = new FormData(form);
-  const line = (k: string, v: FormDataEntryValue | null) => (v ? `${k}: ${v}\n` : '');
-  const msg = `Hola JCraft, quiero una consulta gratuita.\n\n${line('Nombre', d.get('nombre'))}${line('Negocio', d.get('empresa'))}${line('Correo', d.get('correo'))}${line('Teléfono', d.get('telefono'))}${line('Servicio', d.get('servicio'))}${line('Presupuesto', d.get('presupuesto'))}\n${d.get('mensaje') ?? ''}`;
+  const msg = `Hola JCraft, soy ${d.get('nombre')}. Me interesa ${d.get('servicio')}.\nMi objetivo es ${d.get('mensaje')}`;
   window.open(`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener');
   const ok = document.querySelector<HTMLElement>('[data-form-ok]');
   if (ok) ok.hidden = false;

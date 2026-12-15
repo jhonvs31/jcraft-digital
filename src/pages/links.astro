@@ -2,7 +2,7 @@
 import { seo } from '../data/site';
 import Logo from '../components/Logo.astro';
 // Página de enlaces para la bio de Instagram (tipo Linktree).
-// Cada enlace lleva UTM para medir en Google Analytics / Search Console las visitas que llegan desde Instagram.
+// Etiquetas de campaña para identificar las visitas desde la biografía.
 import Base from '../layouts/Base.astro';
 import posts from '../data/blog';
 import { contact } from '../data/site';
@@ -62,6 +62,7 @@ const titulo = esc(enlaces.titulo).replace(/\*(.+?)\*/g, '<em class="k">$1</em>'
         <p class="mt-3 text-white/75">{enlaces.subtitulo}</p>
       </div>
 
+      <a data-diag-open href={utm('contacto.html','diagnostico')+'#diagnostico'} class="btn btn-primary mt-6 w-full">Diagnóstico digital gratuito →</a>
       <ul class="mt-5 w-full space-y-3.5" data-stagger>
         {links.map((l) => (
           <li data-reveal>
@@ -84,7 +85,8 @@ const titulo = esc(enlaces.titulo).replace(/\*(.+?)\*/g, '<em class="k">$1</em>'
           <a href={h} target={n === 'Web' ? undefined : '_blank'} rel="noopener" class="lg lg-chip px-4 py-2 text-sm font-semibold text-white/90"><span class="lg-fx" aria-hidden="true"></span>{n}</a>
         ))}
       </div>
-      <p class="mt-10 text-xs text-white/50">© {new Date().getFullYear()} JCraft Digital · {contact.phone}</p>
+      <button type="button" class="mt-6 text-sm text-white/80 underline" data-cookie-settings>Preferencias de cookies</button>
+      <p class="mt-4 text-xs text-white/70">© {new Date().getFullYear()} JCraft Digital · {contact.phone}</p>
     </div>
   </section>
 </Base>
