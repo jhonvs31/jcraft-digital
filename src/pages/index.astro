@@ -47,7 +47,7 @@ const latest = posts.filter((p) => !p.featured).slice(0, 3);
         <a href={u('test.html')} data-quiz-open class="hero-in qz-hero-link group mt-6" style="--d:540ms"><span class="qz-hero-dot" aria-hidden="true">🧪</span><span><b>¿No sabes qué necesitas?</b> Haz el test gratis en 60 segundos</span><span class="transition-transform group-hover:translate-x-1" aria-hidden="true">→</span></a>
         <div data-home-consent></div>
         {claims.show && (
-          <dl class="hero-in mt-14 grid max-w-lg grid-cols-3 gap-6 border-t border-white/10 pt-8" style="--d:600ms">
+          <dl class="hero-in mt-14 grid max-w-sm grid-cols-2 gap-6 border-t border-white/10 pt-8" style="--d:600ms">
             {claims.stats.map((s) => (
               <div><dt class="sr-only">{s.label}</dt>
                 <dd class="font-display text-4xl font-black text-white sm:text-5xl"><span data-count={s.value} data-suffix={s.suffix}>{s.value}{s.suffix}</span></dd>

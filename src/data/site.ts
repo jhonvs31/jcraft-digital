@@ -54,7 +54,8 @@ export type Case = {
 type CaseFile = Omit<Case, 'cat'> & { orden?: number; cats?: string[] };
 const clean = (x?: string) => (x ? x.replace(/^\//, '') : x);
 export const portfolio: Case[] = Object.values(import.meta.glob('../content/portafolio/*.json', { eager: true, import: 'default' }) as Record<string, CaseFile>)
-  .sort((a, b) => (a.orden ?? 999) - (b.orden ?? 999) || a.name.localeCompare(b.name))
+  // Los clientes reales van primero; las propuestas (conceptos para prospectos) van al final.
+  .sort((a, b) => Number(!!a.propuesta) - Number(!!b.propuesta) || (a.orden ?? 999) - (b.orden ?? 999) || a.name.localeCompare(b.name))
   .map(({ orden: _o, cats, ...c }) => {
     // Lo que se deja vacío en el panel se trata como «no hay» (listas vacías, textos en blanco).
     const imgs = (l?: { src: string; alt: string }[]) => { const r = (l ?? []).filter((x) => x?.src).map((x) => ({ src: clean(x.src)!, alt: x.alt ?? '' })); return r.length ? r : undefined; };
@@ -95,13 +96,11 @@ export const claims = {
   stats: [
     { value: clientCount, suffix: '', label: 'Clientes en el portafolio' },
     { value: countries, suffix: '', label: 'Países atendidos' },
-    { value: 100, suffix: '%', label: 'Compromiso total' },
   ],
   portfolioStats: [
     { value: portfolio.length, suffix: '', label: 'Proyectos en el portafolio' },
     { value: clientCount, suffix: '', label: 'Clientes atendidos' },
     { value: countries, suffix: '', label: 'Países atendidos' },
-    { value: 100, suffix: '%', label: 'Compromiso en cada proyecto' },
   ],
   testimonials: testimoniosData.testimonios.map((t: { texto: string; nombre: string; cargo?: string; estrellas?: number }) => ({
     stars: t.estrellas ?? 5, text: t.texto, name: t.nombre, role: t.cargo ?? '',

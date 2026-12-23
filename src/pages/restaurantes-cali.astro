@@ -1,0 +1,35 @@
+---
+import NichoPage, { type Nicho } from '../components/NichoPage.astro';
+// Nicho A del plan 2027: restaurantes y negocios de comida en Cali.
+const n: Nicho = {
+  slug: 'restaurantes-cali',
+  seoTitle: 'Marketing para restaurantes en Cali | JCraft Digital',
+  seoDescription: 'Google Maps al día, WhatsApp que responde y reels de tus platos para restaurantes y negocios de comida en Cali. Vamos a tu local.',
+  crumb: 'Restaurantes en Cali',
+  eyebrow: 'Para restaurantes y negocios de comida en Cali',
+  title: 'Que te encuentren, te escriban y *te pidan*',
+  text: 'Perfil de Google al día, un menú que se entiende, respuestas rápidas en WhatsApp y reels de tus platos. Estamos en Cali: vamos a tu local a grabar.',
+  pains: [
+    { t: 'Te escriben «¿precio?» y respondes tarde', d: 'Mientras atiendes la cocina, el cliente le compra a otro. Unas respuestas rápidas bien hechas lo resuelven.' },
+    { t: 'En Google sale un horario viejo', d: 'Mucha gente decide dónde almorzar buscando «cerca de mí». Si tu perfil está desactualizado, pasas de largo.' },
+    { t: 'Publicas el menú y casi nadie lo ve', d: 'Una foto del tablero no compite con un reel corto del plato saliendo de la cocina.' },
+  ],
+  entry: {
+    name: 'Arranque en 14 días',
+    when: 'Precio fijo, sin mensualidad',
+    items: ['Perfil de Google Business al día', 'Bio y destacadas de Instagram ordenadas', 'Respuestas rápidas en WhatsApp Business', '6 piezas con fotos de tu local', '1 reel grabado en tu negocio'],
+    note: 'Te confirmamos el precio en el diagnóstico gratuito, antes de empezar.',
+  },
+  monthlyPlan: 'Plus',
+  cases: ['caracoli'],
+  steps: ['Diagnóstico gratis: revisamos tu Google, tu Instagram y tu WhatsApp.', 'Visita a tu local para fotos y un reel.', 'En 14 días entregamos todo listo y te enseñamos a usarlo.'],
+  faq: [
+    { q: '¿Tienen que ir a mi local?', a: 'Sí, para el reel y las fotos. Estamos en Cali y coordinamos una visita en tu horario más tranquilo.' },
+    { q: '¿Ustedes responden los mensajes de mis clientes?', a: 'No. Te dejamos respuestas rápidas listas para que tú o tu equipo respondan en segundos.' },
+    { q: '¿Qué pasa después de los 14 días?', a: 'Puedes seguir solo con lo que te dejamos o pasar a un plan mensual de redes. Tú decides.' },
+  ],
+  waText: 'Hola JCraft, tengo un negocio de comida en Cali y vi la página para restaurantes. ¿Me cuentan cómo funciona el Arranque en 14 días?',
+  area: 'Cali, Colombia',
+};
+---
+<NichoPage n={n} />

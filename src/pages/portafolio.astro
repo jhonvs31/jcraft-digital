@@ -17,7 +17,7 @@ const chips = (r: string) => r.split('·').map((x) => x.trim()).filter(Boolean);
 
   {claims.show && (
     <section class="border-y border-[#E6E9EF] bg-[#fff]">
-      <dl class="wrap grid grid-cols-2 gap-8 py-12 lg:grid-cols-4" data-stagger>
+      <dl class="wrap grid grid-cols-3 gap-8 py-12" data-stagger>
         {claims.portfolioStats.map((s) => (
           <div data-reveal><dd class="font-display text-5xl font-black sm:text-6xl"><span data-count={s.value} data-suffix={s.suffix}>{s.value}{s.suffix}</span></dd><dt class="mt-2 text-white/60">{s.label}</dt></div>
         ))}

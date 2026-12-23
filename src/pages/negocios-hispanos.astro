@@ -1,0 +1,36 @@
+---
+import NichoPage, { type Nicho } from '../components/NichoPage.astro';
+// Nicho B del plan 2027: negocios hispanos en Estados Unidos.
+const n: Nicho = {
+  slug: 'negocios-hispanos',
+  seoTitle: 'Marketing bilingüe para negocios hispanos en EE. UU. | JCraft Digital',
+  seoDescription: 'Web en inglés y español, perfil de Google y redes para negocios hispanos en Estados Unidos. Trabajo remoto desde Colombia en un horario parecido al tuyo.',
+  crumb: 'Negocios hispanos en EE. UU.',
+  eyebrow: 'Para negocios hispanos en Estados Unidos',
+  title: 'Tu negocio, bien presentado *en inglés y en español*',
+  text: 'Web bilingüe, perfil de Google y redes para negocios hispanos en EE. UU. Trabajamos en remoto desde Colombia, con un horario parecido al tuyo.',
+  altLine: 'Bilingual website, Google profile and social media for Hispanic-owned businesses in the US.',
+  pains: [
+    { t: 'Tu web habla un solo idioma', d: 'Parte de tus clientes te busca en inglés y otra parte en español. Tu web debería atender a los dos.' },
+    { t: 'En Google no te encuentran', d: 'Un perfil de Google Business incompleto te deja fuera de las búsquedas de tu zona.' },
+    { t: 'No tienes tiempo para las redes', d: 'Entre el negocio y la familia, publicar queda para después. Nosotros lo planeamos y lo publicamos por ti.' },
+  ],
+  entry: {
+    name: 'Launch en 14 días',
+    when: 'Precio fijo en dólares, sin mensualidad',
+    items: ['Página web de una sección en inglés y español', 'Perfil de Google Business al día', '6 piezas para redes en los dos idiomas', 'Botón de WhatsApp o llamada'],
+    note: 'Te confirmamos el precio en dólares en el diagnóstico gratuito, antes de empezar.',
+  },
+  monthlyPlan: 'Plus',
+  cases: ['ehrlich-naparstek', 'hr-unlimited'],
+  steps: ['Videollamada de diagnóstico gratis, en tu horario.', 'Te pedimos textos, fotos y logo; nosotros traducimos y adaptamos.', 'En 14 días tu web y tu perfil quedan publicados.'],
+  faq: [
+    { q: '¿Trabajan con negocios fuera de Colombia?', a: 'Sí. Hemos trabajado con clientes en Estados Unidos y en México.' },
+    { q: '¿Cómo se paga?', a: 'En dólares. El medio de pago lo acordamos en el diagnóstico.' },
+    { q: '¿En qué idioma nos comunicamos?', a: 'En español o en inglés, como prefieras.' },
+  ],
+  waText: 'Hola JCraft, tengo un negocio en Estados Unidos y vi la página para negocios hispanos. ¿Me cuentan cómo funciona el Launch en 14 días?',
+  area: 'United States',
+};
+---
+<NichoPage n={n} />

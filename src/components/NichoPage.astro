@@ -1,0 +1,104 @@
+---
+// Página de nicho (plan 2027). Un mismo diseño para cada nicho que se prueba en el primer trimestre.
+// Reglas: solo casos reales del portafolio (nunca propuestas), nada de cifras sin respaldo,
+// y el precio del paquete de entrada se confirma en el diagnóstico hasta que Jhon y Cata lo fijen.
+import Base from '../layouts/Base.astro';
+import Title from './Title.astro';
+import CasePreview from './CasePreview.astro';
+import { portfolio, socialPlans } from '../data/site';
+import { studies } from '../data/growth';
+import { u, wa } from '../lib/url';
+
+export interface Nicho {
+  slug: string; seoTitle: string; seoDescription: string; crumb: string;
+  eyebrow: string; title: string; text: string; altLine?: string;
+  pains: { t: string; d: string }[];
+  entry: { name: string; when: string; items: string[]; note: string };
+  monthlyPlan: string; // id del plan de redes que se muestra como siguiente paso
+  cases: string[]; // slugs del portafolio (clientes reales)
+  steps: string[];
+  faq: { q: string; a: string }[];
+  waText: string;
+  area: string;
+}
+const { n } = Astro.props as { n: Nicho };
+const cases = n.cases.map((s) => portfolio.find((p) => p.slug === s && !p.propuesta)).filter((p) => !!p);
+const withStudy = new Set(studies.map((s) => s.slug));
+const plan = socialPlans.find((p) => p.id === n.monthlyPlan);
+const schema = [
+  { '@type': 'Service', name: n.seoTitle, description: n.seoDescription, areaServed: n.area, provider: { '@id': new URL(u('#org'), Astro.site).href } },
+  { '@type': 'FAQPage', mainEntity: n.faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) },
+];
+---
+<Base title={n.seoTitle} description={n.seoDescription} page={n.slug} schema={schema} waText={n.waText} crumbs={[{ name: n.crumb, page: n.slug }]}>
+  <section class="relative overflow-hidden bg-deep pt-32 pb-20 sm:pt-44">
+    <div class="glow -top-40 right-0 h-[540px] w-[540px]"></div>
+    <div class="wrap relative grid gap-12 lg:grid-cols-[1.4fr_1fr] lg:items-center">
+      <div class="min-w-0">
+        <p class="eyebrow hero-in">{n.eyebrow}</p>
+        <Title as="h1" instant text={n.title} class="mt-6 text-[clamp(2.4rem,5vw,4.8rem)]" />
+        <p class="hero-in mt-6 max-w-xl text-lg text-navy/75 sm:text-xl" style="--d:300ms">{n.text}</p>
+        {n.altLine && <p class="hero-in mt-3 max-w-xl text-base text-navy/55 italic" style="--d:360ms" lang="en">{n.altLine}</p>}
+        <div class="hero-in mt-8 flex flex-wrap gap-3" style="--d:420ms">
+          <a class="btn btn-primary" href={wa(n.waText)} target="_blank" rel="noopener" data-magnetic>Hablemos por WhatsApp →</a>
+          <a class="btn btn-ghost" href={u('anuncios-gratis')}>Ver anuncios con mi marca, gratis</a>
+        </div>
+      </div>
+      <aside class="rounded-[2rem] bg-navy p-8 text-white shadow-xl sm:p-10" data-reveal>
+        <p class="font-bold text-cyan">Paquete de entrada</p>
+        <h2 class="mt-3 text-3xl">{n.entry.name}</h2>
+        <p class="mt-1 text-white/75">{n.entry.when}</p>
+        <ul class="my-6 space-y-3 border-t border-white/20 pt-6">
+          {n.entry.items.map((line) => <li class="flex gap-3"><span class="text-cyan" aria-hidden="true">✓</span>{line}</li>)}
+        </ul>
+        <p class="text-sm text-white/80">{n.entry.note}</p>
+      </aside>
+    </div>
+  </section>
+
+  <section class="on-paper bg-paper py-20 sm:py-28">
+    <div class="wrap">
+      <Title text="¿Te suena *alguna*?" class="text-4xl sm:text-6xl" />
+      <div class="mt-10 grid gap-5 md:grid-cols-3" data-stagger>
+        {n.pains.map((p) => <div class="card-paper p-7" data-reveal><p class="text-xl font-bold">{p.t}</p><p class="mt-3 text-navy/70">{p.d}</p></div>)}
+      </div>
+    </div>
+  </section>
+
+  {cases.length > 0 && (
+    <section class="wrap py-20 sm:py-28">
+      <Title text="Trabajo *real*" class="text-4xl sm:text-6xl" />
+      <p class="mt-4 max-w-xl text-lg text-navy/70">Clientes que ya confiaron en nosotros. Sin cifras inventadas: lo que ves es lo que hicimos.</p>
+      <div class="mt-10 grid gap-6 md:grid-cols-2" data-stagger>
+        {cases.map((p) => (
+          <a href={withStudy.has(p!.slug) ? u('casos/' + p!.slug) : u('portafolio#proyectos')} class="card-paper group block overflow-hidden" data-reveal>
+            <CasePreview project={p!} />
+            <div class="p-7"><p class="text-sm font-semibold text-navy/55">{p!.place.replace(/^\S+\s/, '')}</p><h3 class="my-2 text-2xl">{p!.name}</h3><p class="text-navy/70">{p!.short ?? p!.text}</p><span class="mt-4 block font-bold text-blue">Ver el trabajo →</span></div>
+          </a>
+        ))}
+      </div>
+    </section>
+  )}
+
+  <section class="on-paper bg-paper py-20 sm:py-28">
+    <div class="wrap grid gap-12 lg:grid-cols-2">
+      <div>
+        <Title text="Cómo *empezamos*" class="text-4xl sm:text-6xl" />
+        <ol class="mt-8 space-y-4">{n.steps.map((s, i) => <li class="flex gap-4 border-b border-navy/15 pb-4" data-reveal><b class="text-2xl text-blue">0{i + 1}</b><span class="text-lg">{s}</span></li>)}</ol>
+        {plan && <p class="mt-8 text-navy/70">¿Y después? Seguimos con el plan de redes <b>{plan.name}</b>: {plan.total} contenidos al mes por ${plan.cop.toLocaleString('es-CO')} COP (USD {plan.price}). <a class="font-bold text-blue" href={u('servicios#precios')}>Ver todos los planes →</a></p>}
+      </div>
+      <div>
+        <h2 class="text-3xl">Preguntas frecuentes</h2>
+        <div class="mt-6 space-y-3">
+          {n.faq.map((f) => <details class="card-paper p-6"><summary class="cursor-pointer text-lg font-bold">{f.q}</summary><p class="mt-3 text-navy/75">{f.a}</p></details>)}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap py-20 text-center sm:py-28">
+    <Title text="Empecemos por una *conversación*" class="text-4xl sm:text-6xl" />
+    <p class="mx-auto mt-5 max-w-xl text-lg text-navy/70">Te respondemos Jhon o Cata, no un robot. Cuéntanos qué vendes y te decimos por dónde empezar.</p>
+    <a class="btn btn-primary mt-8" href={wa(n.waText)} target="_blank" rel="noopener">Escribir por WhatsApp →</a>
+  </section>
+</Base>

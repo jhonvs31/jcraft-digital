@@ -29,7 +29,9 @@
     s.async = true; s.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(ID);
     document.head.appendChild(s);
   }
-  var track = function (name, params) { if (loaded) gtag('event', name, params || {}); };
+  // También se envía a Vercel Web Analytics (no usa cookies, así que no depende del aviso).
+  var va = function (name, params) { try { if (window.va) window.va('event', { name: name, data: params || {} }); } catch (e) { /* sin Vercel */ } };
+  var track = function (name, params) { va(name, params); if (loaded) gtag('event', name, params || {}); };
   // Abrir WhatsApp no confirma el envío. La conversión se registra en diag.ts tras la respuesta del servidor.
   document.addEventListener('click', function (e) {
     if (!e.target || !e.target.closest) return;
@@ -48,7 +50,8 @@
 
   // Aviso de cookies
   function banner(inline) {
-    var slot = inline && document.querySelector('[data-home-consent]');
+    // El aviso ya no va dentro del encabezado: siempre es una barra pequeña fija abajo (plan 2027).
+    var slot = null;
     var existing = document.getElementById('jc-cookies');
     if (existing) {
       if (!slot) document.body.appendChild(existing);
@@ -59,12 +62,12 @@
     box.setAttribute('role', 'dialog');
     box.setAttribute('aria-live', 'polite');
     box.setAttribute('aria-label', 'Aviso de cookies');
-    box.style.cssText = 'position:fixed;left:16px;right:16px;bottom:16px;z-index:90;max-width:560px;margin:0 auto;border-radius:20px;background:#061D47;color:#F3F2F2;border:1px solid rgba(255,255,255,.14);box-shadow:0 30px 60px -20px rgba(0,0,0,.6);padding:18px 20px;font:15px/1.5 "Archivo Variable",Archivo,system-ui,sans-serif;transform:translateY(24px);opacity:0;transition:transform .5s cubic-bezier(.16,1,.3,1),opacity .5s';
+    box.style.cssText = 'position:fixed;left:16px;right:16px;bottom:16px;z-index:90;max-width:520px;margin:0 auto;border-radius:16px;background:#fff;color:#0B1730;border:1px solid #E3E8EF;box-shadow:0 18px 40px -18px rgba(11,23,48,.35);padding:12px 14px;font:13.5px/1.45 "Plus Jakarta Sans Variable","Plus Jakarta Sans",system-ui,sans-serif;display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;transform:translateY(24px);opacity:0;transition:transform .5s cubic-bezier(.16,1,.3,1),opacity .5s';
     box.innerHTML =
-      '<p style="margin:0"><strong style="font-weight:800">Usamos cookies de medición y publicidad</strong> (Google Analytics y Google Ads) para saber qué páginas te sirven, medir nuestros anuncios y mostrarte información relevante. ' + (PRIV ? '<a href="' + PRIV + '" style="color:#00BCD4;text-decoration:underline">Más información</a>' : '') + '</p>' +
-      '<div style="display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end;margin-top:12px">' +
-      '<button type="button" data-c="no" style="border-radius:9999px;border:1px solid rgba(255,255,255,.25);background:transparent;color:#F3F2F2;padding:9px 16px;font-weight:700;cursor:pointer">Solo necesarias</button>' +
-      '<button type="button" data-c="si" style="border-radius:9999px;border:0;background:#00BCD4;color:#0A2F6E;padding:9px 18px;font-weight:800;cursor:pointer">Aceptar</button></div>';
+      '<p style="margin:0;flex:1 1 260px">Usamos cookies de Google Analytics y Google Ads para medir la web y nuestros anuncios. ' + (PRIV ? '<a href="' + PRIV + '" style="color:#0D47A1;text-decoration:underline">Más información</a>' : '') + '</p>' +
+      '<div style="display:flex;gap:8px;margin-left:auto">' +
+      '<button type="button" data-c="no" style="border-radius:9999px;border:1px solid #D5DCE6;background:#fff;color:#0B1730;padding:7px 14px;font-weight:700;cursor:pointer;font-size:13px">Solo necesarias</button>' +
+      '<button type="button" data-c="si" style="border-radius:9999px;border:0;background:#0D47A1;color:#fff;padding:7px 16px;font-weight:800;cursor:pointer;font-size:13px">Aceptar</button></div>';
     (slot || document.body).appendChild(box);
     if (slot) box.setAttribute('role', 'region');
     requestAnimationFrame(function () { requestAnimationFrame(function () { box.style.transform = 'none'; box.style.opacity = '1'; }); });
@@ -88,8 +91,7 @@
   var choice = get();
   if (choice === 'si') load();
   else if (choice !== 'no') {
-    if (document.querySelector('[data-home-consent]')) banner(true);
-    else if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { setTimeout(banner, 900); });
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { setTimeout(banner, 900); });
     else setTimeout(banner, 900);
   }
 })();
