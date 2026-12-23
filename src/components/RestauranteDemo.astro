@@ -41,7 +41,7 @@ const cop = (n: number) => '$' + n.toLocaleString('es-CO');
   <!-- 1 · Posts estilo póster (línea especial para restaurantes) -->
   <div class="rd-panel" role="tabpanel" id="rd-post" aria-labelledby="rd-t-post">
     <div class="pz-grid">
-      <figure class="pz pz-red">
+      <figure style="--pos:50%" class="pz pz-red">
         <img src={img('p-chuleta.jpg')} alt="Chuleta valluna levantada con un tenedor sobre fondo rojo" loading="lazy" width="800" height="1000" />
         <figcaption>
           <span class="pz-brand">Casa Tamarindo</span>
@@ -49,16 +49,22 @@ const cop = (n: number) => '$' + n.toLocaleString('es-CO');
           <span class="pz-note">Chuleta valluna · crocante por fuera, jugosa por dentro</span>
           <span class="pz-foot"><span>● Pide por WhatsApp</span><span>casatamarindo.com</span></span>
         </figcaption>
+              <div class="ba-before" aria-hidden="true"><img src={img('chuleta.jpg')} alt="" loading="lazy" width="900" height="900" /><span class="ba-txt">ALMUERZO HOY<br />CHULETA $26.000</span><span class="ba-wm">Pide al WhatsApp</span></div>
+        <span class="ba-line" aria-hidden="true"></span><span class="ba-tag ba-tag-a" aria-hidden="true">Antes</span><span class="ba-tag ba-tag-d" aria-hidden="true">Con JCraft</span>
+        <input type="range" class="ba-range" min="0" max="100" value="50" aria-label="Desliza para comparar el antes y el después" />
       </figure>
-      <figure class="pz pz-black">
+      <figure style="--pos:50%" class="pz pz-black">
         <img src={img('p-sancocho.jpg')} alt="Sancocho de gallina humeante sobre fondo negro" loading="lazy" width="800" height="1000" />
         <figcaption>
           <span class="pz-brand">Casa Tamarindo</span>
           <span class="pz-a">Domingo de</span><span class="pz-b">SANCOCHO</span>
           <span class="pz-foot"><span>● Pide por WhatsApp</span><span>casatamarindo.com</span></span>
         </figcaption>
+              <div class="ba-before" aria-hidden="true"><img src={img('sancocho.jpg')} alt="" loading="lazy" width="900" height="900" /><span class="ba-txt">HOY HAY<br />SANCOCHO!!</span><span class="ba-wm">Pide al WhatsApp</span></div>
+        <span class="ba-line" aria-hidden="true"></span><span class="ba-tag ba-tag-a" aria-hidden="true">Antes</span><span class="ba-tag ba-tag-d" aria-hidden="true">Con JCraft</span>
+        <input type="range" class="ba-range" min="0" max="100" value="50" aria-label="Desliza para comparar el antes y el después" />
       </figure>
-      <figure class="pz pz-orange">
+      <figure style="--pos:50%" class="pz pz-orange">
         <img src={img('p-limonada.jpg')} alt="Limonada de coco con hielo salpicando sobre fondo naranja" loading="lazy" width="800" height="1000" />
         <figcaption>
           <span class="pz-brand">Casa Tamarindo</span>
@@ -66,8 +72,11 @@ const cop = (n: number) => '$' + n.toLocaleString('es-CO');
           <span class="pz-badge">Limonada de coco<br /><b>{cop(9000)}</b></span>
           <span class="pz-foot"><span>● Pide por WhatsApp</span><span>casatamarindo.com</span></span>
         </figcaption>
+              <div class="ba-before" aria-hidden="true"><img src={img('limonada.jpg')} alt="" loading="lazy" width="900" height="900" /><span class="ba-txt">LIMONADA<br />DE COCO</span><span class="ba-wm">Pide al WhatsApp</span></div>
+        <span class="ba-line" aria-hidden="true"></span><span class="ba-tag ba-tag-a" aria-hidden="true">Antes</span><span class="ba-tag ba-tag-d" aria-hidden="true">Con JCraft</span>
+        <input type="range" class="ba-range" min="0" max="100" value="50" aria-label="Desliza para comparar el antes y el después" />
       </figure>
-      <figure class="pz pz-cream">
+      <figure style="--pos:50%" class="pz pz-cream">
         <img src={img('p-encocado.jpg')} alt="Encocado de pescado con patacones sobre fondo crema" loading="lazy" width="800" height="1000" />
         <figcaption>
           <span class="pz-brand">Casa Tamarindo</span>
@@ -75,8 +84,12 @@ const cop = (n: number) => '$' + n.toLocaleString('es-CO');
           <span class="pz-pill">Solo los jueves</span>
           <span class="pz-foot"><span>● Pide por WhatsApp</span><span>casatamarindo.com</span></span>
         </figcaption>
+              <div class="ba-before" aria-hidden="true"><img src={img('encocado.jpg')} alt="" loading="lazy" width="900" height="900" /><span class="ba-txt">ENCOCADO<br />LOS JUEVES</span><span class="ba-wm">Pide al WhatsApp</span></div>
+        <span class="ba-line" aria-hidden="true"></span><span class="ba-tag ba-tag-a" aria-hidden="true">Antes</span><span class="ba-tag ba-tag-d" aria-hidden="true">Con JCraft</span>
+        <input type="range" class="ba-range" min="0" max="100" value="50" aria-label="Desliza para comparar el antes y el después" />
       </figure>
     </div>
+    <p class="ba-hint">↔ Desliza sobre cada post para ver el antes y el después con JCraft. El «antes» es un ejemplo típico de lo que vemos en muchos restaurantes.</p>
     <ul class="rd-notes rd-notes-row">
       <li><b>Línea de póster:</b> un color fuerte por plato, letra grande con carácter y el plato como protagonista.</li>
       <li><b>Tus platos de verdad:</b> los fotografiamos en tu local sobre fondo de color. Aquí son imágenes de ejemplo hechas con IA.</li>
@@ -160,7 +173,7 @@ const cop = (n: number) => '$' + n.toLocaleString('es-CO');
     </div>
   </div>
 </section>
-<script is:inline src={u('assets/js/restaurante-demo.js') + '?v=1'} defer></script>
+<script is:inline src={u('assets/js/restaurante-demo.js') + '?v=2'} defer></script>
 
 <style>
   .rd { --t: #B4532A; --t2: #8E3D1C; --crema: #FBF3E6; --ink: #24170F; --verde: #2F5D3A; }
@@ -177,8 +190,18 @@ const cop = (n: number) => '$' + n.toLocaleString('es-CO');
   .pz-grid { display: grid; gap: 18px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
   @media (min-width: 1000px) { .pz-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
   .pz { position: relative; margin: 0; aspect-ratio: 4 / 5; overflow: hidden; border-radius: 18px; container-type: inline-size; box-shadow: 0 30px 60px -36px rgba(11,23,48,.6); transition: transform .5s cubic-bezier(.16,1,.3,1); }
-  .pz:hover { transform: translateY(-6px) rotate(-.6deg); }
-  @media (prefers-reduced-motion: reduce) { .pz:hover { transform: none; } }
+  .ba-before { position: absolute; inset: 0; z-index: 2; clip-path: inset(0 calc(100% - var(--pos)) 0 0); background: #ddd; }
+  .ba-before img { filter: saturate(.75) brightness(.92); }
+  .ba-txt { position: absolute; left: 0; right: 0; top: 10cqw; text-align: center; font: 900 11cqw/1.05 'Arial Black', Impact, Arial, sans-serif; color: #FFE600; -webkit-text-stroke: .6cqw #000; text-shadow: .8cqw .8cqw 0 #000; }
+  .ba-wm { position: absolute; left: 0; right: 0; bottom: 6cqw; text-align: center; font: 700 4.4cqw/1 Arial, sans-serif; color: #fff; background: rgba(255,0,0,.85); padding: 2cqw 0; }
+  .ba-line { position: absolute; z-index: 3; top: 0; bottom: 0; left: var(--pos); width: 3px; margin-left: -1.5px; background: #fff; box-shadow: 0 0 0 1px rgba(0,0,0,.15); pointer-events: none; }
+  .ba-line::after { content: '↔'; position: absolute; top: 50%; left: 50%; width: 11cqw; height: 11cqw; transform: translate(-50%, -50%); border-radius: 50%; background: #fff; color: #0B1730; display: grid; place-items: center; font: 800 5cqw/1 system-ui, sans-serif; box-shadow: 0 6px 18px rgba(0,0,0,.35); }
+  .ba-tag { position: absolute; z-index: 3; top: 3cqw; font: 800 3cqw/1 'Plus Jakarta Sans Variable', sans-serif; padding: 1.6cqw 2.6cqw; border-radius: 9999px; pointer-events: none; }
+  .ba-tag-a { left: 3cqw; background: rgba(0,0,0,.65); color: #fff; }
+  .ba-tag-d { right: 3cqw; background: #fff; color: #0B1730; }
+  .ba-range { position: absolute; inset: 0; z-index: 4; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; -webkit-appearance: none; appearance: none; }
+  .ba-range:focus-visible ~ .ba-line, .pz:has(.ba-range:focus-visible) .ba-line { box-shadow: 0 0 0 3px #00BCD4; }
+  .ba-hint { margin-top: 16px; font-size: 14px; color: rgba(11,23,48,.6); }
   .pz img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
   .pz figcaption { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; padding: 6cqw 6cqw 4cqw; text-align: center; line-height: .9; }
   .pz-brand { font: 800 3.2cqw/1 'Plus Jakarta Sans Variable', sans-serif; letter-spacing: .22em; text-transform: uppercase; opacity: .85; margin-bottom: 4cqw; }

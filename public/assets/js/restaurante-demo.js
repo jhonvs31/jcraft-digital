@@ -70,5 +70,12 @@ if (root) {
     wa.hidden = false;
   });
   root.querySelector('[data-rd-back]').addEventListener('click', () => { wa.hidden = true; });
+
+  // Antes y después: la barra mueve el corte entre el post de antes y el de JCraft.
+  root.querySelectorAll('.ba-range').forEach(function (r) {
+    var fig = r.closest('.pz');
+    var set = function () { fig.style.setProperty('--pos', r.value + '%'); };
+    r.addEventListener('input', set); set();
+  });
 }
 })();
