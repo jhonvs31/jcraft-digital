@@ -12,4 +12,4 @@ const available = /^[a-z0-9-]+$/.test(project.slug) && existsSync('public/' + pr
   {available && <video data-src={u(preview)} muted playsinline preload="none" aria-hidden="true"></video>}
   <span class="absolute top-4 left-4 rounded-full bg-cyan px-3 py-1 text-xs font-extrabold text-navy">{project.tag}</span>
 </div>
-<script>import '../scripts/previews';</script>
+<script is:inline src={u('assets/js/previews.js') + '?v=1'} defer></script>

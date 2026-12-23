@@ -1,5 +1,6 @@
 ---
 import NichoPage, { type Nicho } from '../components/NichoPage.astro';
+import RestauranteDemo from '../components/RestauranteDemo.astro';
 // Nicho A del plan 2027: restaurantes y negocios de comida en Cali.
 const n: Nicho = {
   slug: 'restaurantes-cali',
@@ -32,4 +33,6 @@ const n: Nicho = {
   area: 'Cali, Colombia',
 };
 ---
-<NichoPage n={n} />
+<NichoPage n={n}>
+  <RestauranteDemo slot="demo" />
+</NichoPage>

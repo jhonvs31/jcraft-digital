@@ -1,0 +1,237 @@
+---
+// Demo para la página de restaurantes (plan 2027): cómo quedarían el post, la web y el menú dinámico
+// de un restaurante. La marca «Casa Tamarindo» es inventada y los precios son de ejemplo; se dice en pantalla.
+// Las fotos de los platos se hicieron con IA solo para este ejemplo.
+import { u } from '../lib/url';
+const img = (f: string) => u('assets/demo-restaurante/' + f);
+const dias = [
+  { id: 1, corto: 'Lun', sopa: 'Sopa de verduras', fuerte: 'Pollo sudado' },
+  { id: 2, corto: 'Mar', sopa: 'Crema de ahuyama', fuerte: 'Chuleta valluna' },
+  { id: 3, corto: 'Mié', sopa: 'Sopa de arroz', fuerte: 'Carne en bistec' },
+  { id: 4, corto: 'Jue', sopa: 'Sancocho de gallina', fuerte: 'Encocado de pescado' },
+  { id: 5, corto: 'Vie', sopa: 'Sopa de lentejas', fuerte: 'Sobrebarriga en salsa' },
+  { id: 6, corto: 'Sáb', sopa: 'Sancocho de gallina', fuerte: 'Arroz atollado' },
+];
+const platos = [
+  { id: 'chuleta', cat: 'casa', nombre: 'Chuleta valluna', desc: 'Cerdo apanado, arroz, fríjoles, maduro y ensalada.', precio: 26000, foto: 'chuleta.jpg', tag: 'Más pedido' },
+  { id: 'encocado', cat: 'casa', nombre: 'Encocado de pescado', desc: 'Pescado en salsa de coco con arroz de coco y patacón.', precio: 32000, foto: 'encocado.jpg', tag: 'Del Pacífico' },
+  { id: 'sancocho', cat: 'casa', nombre: 'Sancocho de gallina', desc: 'Con mazorca, papa, yuca, arroz y aguacate.', precio: 24000, foto: 'sancocho.jpg', agotado: true },
+  { id: 'almuerzo', cat: 'almuerzo', nombre: 'Almuerzo del día', desc: 'Sopa, principio, proteína del día, arroz, ensalada y jugo.', precio: 20000, foto: 'chuleta.jpg' },
+  { id: 'pacifico', cat: 'almuerzo', nombre: 'Almuerzo del Pacífico', desc: 'Solo los jueves: encocado, arroz de coco, patacón y jugo.', precio: 28000, foto: 'encocado.jpg', tag: 'Jueves' },
+  { id: 'limonada', cat: 'bebidas', nombre: 'Limonada de coco', desc: 'Cremosa y bien fría.', precio: 9000, foto: 'limonada.jpg' },
+  { id: 'cocadas', cat: 'bebidas', nombre: 'Cocadas de la casa', desc: 'Tres cocadas de panela.', precio: 6000, foto: 'limonada.jpg' },
+];
+const cop = (n: number) => '$' + n.toLocaleString('es-CO');
+---
+<section class="rd wrap py-20 sm:py-28" id="ejemplo" data-rd>
+  <p class="eyebrow">Ejemplo</p>
+  <h2 class="mt-4 text-4xl sm:text-6xl">Así se vería <em class="k">tu restaurante</em></h2>
+  <p class="mt-5 max-w-2xl text-lg text-navy/70">Lo hicimos con un restaurante inventado, <b>Casa Tamarindo</b>. Con el tuyo usamos tus fotos, tu logo, tus platos y tus precios.</p>
+
+  <div class="rd-tabs mt-10" role="tablist" aria-label="Partes del ejemplo">
+    <button role="tab" aria-selected="true" aria-controls="rd-post" id="rd-t-post" data-rd-tab="post">Post de Instagram</button>
+    <button role="tab" aria-selected="false" aria-controls="rd-web" id="rd-t-web" data-rd-tab="web" tabindex="-1">Página web</button>
+    <button role="tab" aria-selected="false" aria-controls="rd-menu" id="rd-t-menu" data-rd-tab="menu" tabindex="-1">Menú dinámico</button>
+  </div>
+
+  <!-- 1 · Post e historia -->
+  <div class="rd-panel" role="tabpanel" id="rd-post" aria-labelledby="rd-t-post">
+    <div class="rd-grid">
+      <figure class="rd-phone">
+        <div class="ig-head"><span class="ig-av">CT</span><b>casatamarindo</b><span class="ig-loc">Cali</span></div>
+        <div class="post">
+          <img src={img('chuleta.jpg')} alt="Chuleta valluna con arroz, fríjoles y maduro" loading="lazy" width="900" height="900" />
+          <div class="post-band"><span class="post-kick">Martes en Casa Tamarindo</span><span class="post-title">Chuleta <i>valluna</i></span><span class="post-price">Almuerzo completo {cop(26000)}</span></div>
+        </div>
+        <figcaption class="ig-cap"><b>casatamarindo</b> Hoy la chuleta sale crocante y el fríjol está de la casa 🧡 Pídela por WhatsApp antes de las 12 y te la tenemos lista. <span>#almuerzocali #cocinavalluna</span></figcaption>
+      </figure>
+      <figure class="rd-phone rd-story">
+        <img src={img('sancocho.jpg')} alt="Sancocho de gallina humeante" loading="lazy" width="900" height="900" />
+        <div class="story-top"><span></span><span></span><span></span></div>
+        <div class="story-txt"><span class="story-k">Jueves</span><span class="story-t">Hoy hay <i>sancocho</i></span><span class="story-cta">Pide antes de las 12 →</span></div>
+      </figure>
+      <ul class="rd-notes">
+        <li><b>Tus platos de verdad</b>, fotografiados en tu local. Aquí son imágenes de ejemplo hechas con IA.</li>
+        <li><b>Una línea visual propia:</b> colores, letra y marco que se repiten para que te reconozcan en el feed.</li>
+        <li><b>Texto que vende:</b> qué hay hoy, hasta qué hora y cómo pedir.</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- 2 · Página web -->
+  <div class="rd-panel" role="tabpanel" id="rd-web" aria-labelledby="rd-t-web" hidden>
+    <div class="rd-browser">
+      <div class="br-bar"><span></span><span></span><span></span><em>casatamarindo.com</em></div>
+      <div class="br-page">
+        <nav class="w-nav"><b>Casa <i>Tamarindo</i></b><span>Menú</span><span>Cómo llegar</span><a class="w-btn" href="#rd-t-menu" data-rd-go="menu">Pedir por WhatsApp</a></nav>
+        <div class="w-hero" style={`background-image:linear-gradient(90deg,rgba(33,24,16,.86) 0%,rgba(33,24,16,.55) 55%,rgba(33,24,16,.1) 100%),url(${img('local.jpg')})`}>
+          <p class="w-k">Cocina del Valle · Cali</p>
+          <p class="w-t">Almuerzo casero, <i>como en la casa de la abuela</i></p>
+          <p class="w-s">De lunes a sábado. Menú del día, platos de la casa y domicilios.</p>
+          <div class="w-cta"><a href="#rd-t-menu" data-rd-go="menu" class="w-btn">Ver el menú de hoy</a><span class="w-ghost">Cómo llegar</span></div>
+        </div>
+        <div class="w-strip"><span><b>Horario</b> Lun a sáb · 11:30 a 3:30</span><span><b>Domicilios</b> Por WhatsApp</span><span><b>Reservas</b> Grupos y empresas</span></div>
+        <div class="w-cards">
+          {platos.slice(0, 3).map((p) => <div class="w-card"><img src={img(p.foto)} alt="" loading="lazy" width="900" height="900" /><b>{p.nombre}</b><span>{cop(p.precio)}</span></div>)}
+        </div>
+      </div>
+    </div>
+    <ul class="rd-notes rd-notes-row">
+      <li><b>Pensada para el celular:</b> el botón de WhatsApp siempre a la vista.</li>
+      <li><b>Lista para Google:</b> horario, dirección y platos que aparecen cuando buscan «almuerzo cerca de mí».</li>
+      <li><b>Con tu menú dentro:</b> el mismo menú dinámico de la siguiente pestaña.</li>
+    </ul>
+  </div>
+
+  <!-- 3 · Menú dinámico -->
+  <div class="rd-panel" role="tabpanel" id="rd-menu" aria-labelledby="rd-t-menu" hidden>
+    <div class="rd-grid rd-grid-menu">
+      <div class="rd-phone rd-menu" data-rd-menu>
+        <div class="m-head"><b>Casa <i>Tamarindo</i></b><span>Menú de hoy</span></div>
+        <div class="m-days" role="group" aria-label="Día">
+          {dias.map((d) => <button type="button" data-rd-day={d.id} aria-pressed="false">{d.corto}</button>)}
+        </div>
+        {dias.map((d) => (
+          <div class="m-today" data-rd-today={d.id} hidden>
+            <span class="m-tk">Almuerzo del día · {cop(20000)}</span>
+            <span><b>Sopa:</b> {d.sopa}</span><span><b>Plato:</b> {d.fuerte}</span>
+          </div>
+        ))}
+        <div class="m-cats" role="group" aria-label="Categoría">
+          <button type="button" data-rd-cat="almuerzo" aria-pressed="true">Almuerzos</button>
+          <button type="button" data-rd-cat="casa" aria-pressed="false">De la casa</button>
+          <button type="button" data-rd-cat="bebidas" aria-pressed="false">Bebidas</button>
+        </div>
+        <ul class="m-list">
+          {platos.map((p) => (
+            <li class={`m-item${p.agotado ? ' is-out' : ''}`} data-rd-item={p.cat} hidden={p.cat !== 'almuerzo'}>
+              <img src={img(p.foto)} alt="" loading="lazy" width="900" height="900" />
+              <div class="m-info">
+                <b>{p.nombre}</b>{p.tag && <em>{p.tag}</em>}
+                <span>{p.desc}</span>
+                <strong>{cop(p.precio)}</strong>
+              </div>
+              {p.agotado
+                ? <span class="m-out">Agotado hoy</span>
+                : <button type="button" class="m-add" data-rd-add={p.id} data-name={p.nombre} data-price={p.precio} aria-label={`Agregar ${p.nombre}`}>+</button>}
+            </li>
+          ))}
+        </ul>
+        <button type="button" class="m-cart" data-rd-cart disabled><span data-rd-count>0</span> en el pedido · <span data-rd-total>$0</span><b>Ver pedido →</b></button>
+        <div class="m-wa" data-rd-wa hidden>
+          <p class="m-wa-h">Así te llega el pedido al WhatsApp</p>
+          <p class="m-bubble" data-rd-msg></p>
+          <button type="button" class="m-back" data-rd-back>← Seguir pidiendo</button>
+        </div>
+      </div>
+      <ul class="rd-notes">
+        <li><b>Cambia solo cada día:</b> el almuerzo del día sale según el día de la semana. Toca los días para probar.</li>
+        <li><b>Agotados al instante:</b> el dueño marca «agotado» desde su celular y deja de recibir pedidos de ese plato.</li>
+        <li><b>El pedido llega armado:</b> el cliente elige y el mensaje llega completo a tu WhatsApp, sin comisiones de apps.</li>
+        <li><b>Sin imprimir cartas:</b> cambias precios y platos cuando quieras.</li>
+        <li class="rd-small">Precios de ejemplo. Casa Tamarindo es un restaurante inventado.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+<script is:inline src={u('assets/js/restaurante-demo.js') + '?v=1'} defer></script>
+
+<style>
+  .rd { --t: #B4532A; --t2: #8E3D1C; --crema: #FBF3E6; --ink: #24170F; --verde: #2F5D3A; }
+  .rd .k { font-family: 'Instrument Serif', serif; font-style: italic; font-weight: 400; color: var(--color-blue, #0D47A1); }
+  .rd-tabs { display: inline-flex; flex-wrap: wrap; gap: 6px; padding: 6px; border-radius: 9999px; background: #F1F3F7; border: 1px solid #E3E8EF; }
+  .rd-tabs button { border-radius: 9999px; padding: 10px 18px; font-weight: 700; font-size: 15px; color: #0B1730; opacity: .7; transition: background .25s, opacity .25s, box-shadow .25s; }
+  .rd-tabs button[aria-selected='true'] { background: #fff; opacity: 1; box-shadow: 0 6px 18px -10px rgba(11,23,48,.45); }
+  .rd-panel { margin-top: 36px; animation: rdIn .5s cubic-bezier(.16,1,.3,1); }
+  @keyframes rdIn { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+  @media (prefers-reduced-motion: reduce) { .rd-panel { animation: none; } }
+  .rd-grid { display: grid; gap: 28px; align-items: start; grid-template-columns: 1fr; }
+  @media (min-width: 900px) { .rd-grid { grid-template-columns: 340px 260px 1fr; } .rd-grid-menu { grid-template-columns: 380px 1fr; } }
+  .rd-phone { margin: 0; border-radius: 34px; background: #fff; border: 10px solid #0B1730; overflow: hidden; box-shadow: 0 40px 70px -40px rgba(11,23,48,.55); max-width: 380px; width: 100%; justify-self: center; }
+  .ig-head { display: flex; align-items: center; gap: 8px; padding: 10px 12px; font-size: 13px; color: #0B1730; }
+  .ig-av { width: 28px; height: 28px; border-radius: 50%; background: var(--t); color: #fff; font-size: 11px; font-weight: 800; display: grid; place-items: center; }
+  .ig-loc { margin-left: auto; color: #6B7280; font-size: 12px; }
+  .post { position: relative; aspect-ratio: 4 / 5; background: var(--crema); }
+  .post img { width: 100%; height: 78%; object-fit: cover; display: block; }
+  .post-band { position: absolute; left: 0; right: 0; bottom: 0; height: 30%; background: var(--crema); border-top: 6px solid var(--t); padding: 12px 16px; display: flex; flex-direction: column; gap: 2px; color: var(--ink); }
+  .post-kick { font-size: 10px; letter-spacing: .14em; text-transform: uppercase; font-weight: 800; color: var(--t); }
+  .post-title { font-family: 'Instrument Serif', serif; font-size: 34px; line-height: 1; }
+  .post-title i, .story-t i, .w-t i, .w-nav i, .m-head i { color: var(--t); }
+  .post-price { margin-top: auto; align-self: flex-start; background: var(--verde); color: #fff; font-size: 12px; font-weight: 800; padding: 4px 10px; border-radius: 9999px; }
+  .ig-cap { padding: 10px 12px 14px; font-size: 13px; line-height: 1.45; color: #0B1730; }
+  .ig-cap span { color: #0D47A1; }
+  .rd-story { position: relative; aspect-ratio: 9 / 16; max-width: 260px; }
+  .rd-story img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .story-top { position: absolute; top: 10px; left: 10px; right: 10px; display: flex; gap: 4px; }
+  .story-top span { flex: 1; height: 3px; border-radius: 3px; background: rgba(255,255,255,.5); }
+  .story-top span:first-child { background: #fff; }
+  .story-txt { position: absolute; left: 14px; right: 14px; bottom: 18px; background: var(--crema); border-radius: 18px; padding: 14px; display: flex; flex-direction: column; gap: 4px; color: var(--ink); box-shadow: 0 10px 30px -12px rgba(0,0,0,.5); }
+  .story-k { font-size: 10px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: var(--t); }
+  .story-t { font-family: 'Instrument Serif', serif; font-size: 30px; line-height: 1; }
+  .story-cta { margin-top: 6px; align-self: flex-start; background: var(--t); color: #fff; font-weight: 800; font-size: 12px; padding: 6px 12px; border-radius: 9999px; }
+  .rd-notes { display: grid; gap: 14px; font-size: 16px; color: rgba(11,23,48,.75); align-self: center; }
+  .rd-notes b { color: #0B1730; }
+  .rd-notes li { padding-left: 16px; border-left: 3px solid #00BCD4; }
+  .rd-notes .rd-small { border: 0; padding: 0; font-size: 13px; color: rgba(11,23,48,.5); }
+  .rd-notes-row { margin-top: 28px; }
+  @media (min-width: 900px) { .rd-notes-row { grid-template-columns: repeat(3, 1fr); } }
+  .rd-browser { border-radius: 18px; overflow: hidden; border: 1px solid #DDE3EC; box-shadow: 0 40px 70px -40px rgba(11,23,48,.45); background: #fff; }
+  .br-bar { display: flex; align-items: center; gap: 6px; padding: 10px 14px; background: #F1F3F7; border-bottom: 1px solid #E3E8EF; }
+  .br-bar span { width: 10px; height: 10px; border-radius: 50%; background: #D5DCE6; }
+  .br-bar em { margin: 0 auto; font-style: normal; font-size: 12px; color: #6B7280; background: #fff; padding: 3px 14px; border-radius: 9999px; }
+  .br-page { background: var(--crema); color: var(--ink); }
+  .w-nav { display: flex; align-items: center; gap: 18px; padding: 14px 22px; font-size: 14px; }
+  .w-nav b { font-family: 'Instrument Serif', serif; font-size: 22px; font-weight: 400; margin-right: auto; }
+  .w-nav span { display: none; }
+  @media (min-width: 640px) { .w-nav span { display: inline; } }
+  .w-btn { background: var(--verde); color: #fff; font-weight: 800; font-size: 13px; padding: 9px 16px; border-radius: 9999px; white-space: nowrap; }
+  .w-nav b { white-space: nowrap; }
+  @media (max-width: 480px) { .w-nav { gap: 10px; padding: 12px 14px; } .w-nav b { font-size: 19px; } .w-btn { font-size: 12px; padding: 8px 12px; } }
+  .w-hero { margin: 0 14px; border-radius: 18px; background-size: cover; background-position: center; color: #fff; padding: clamp(28px, 6vw, 64px); min-height: 320px; display: flex; flex-direction: column; justify-content: center; }
+  .w-k { font-size: 11px; letter-spacing: .16em; text-transform: uppercase; font-weight: 800; color: #F3C9A8; }
+  .w-t { font-family: 'Instrument Serif', serif; font-size: clamp(30px, 4.4vw, 54px); line-height: 1.02; max-width: 15ch; margin-top: 10px; }
+  .w-t i { color: #F3C9A8; }
+  .w-s { margin-top: 12px; max-width: 40ch; opacity: .85; }
+  .w-cta { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; align-items: center; }
+  .w-ghost { border: 1px solid rgba(255,255,255,.5); padding: 8px 16px; border-radius: 9999px; font-weight: 700; font-size: 13px; }
+  .w-strip { display: grid; gap: 8px; padding: 18px 22px; font-size: 13px; }
+  @media (min-width: 640px) { .w-strip { grid-template-columns: repeat(3, 1fr); } }
+  .w-strip b { display: block; color: var(--t); font-size: 11px; letter-spacing: .12em; text-transform: uppercase; }
+  .w-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; padding: 0 22px 24px; }
+  .w-card { background: #fff; border-radius: 14px; overflow: hidden; font-size: 13px; display: flex; flex-direction: column; }
+  .w-card img { aspect-ratio: 4 / 3; object-fit: cover; width: 100%; }
+  .w-card b { padding: 8px 10px 0; }
+  .w-card span { padding: 0 10px 10px; color: var(--t2); font-weight: 700; }
+  .rd-menu { background: var(--crema); color: var(--ink); position: relative; min-height: 600px; display: flex; flex-direction: column; }
+  .m-head { display: flex; align-items: baseline; justify-content: space-between; padding: 16px 16px 6px; }
+  .m-head b { font-family: 'Instrument Serif', serif; font-size: 24px; font-weight: 400; }
+  .m-head span { font-size: 12px; color: var(--t2); font-weight: 700; }
+  .m-days, .m-cats { display: flex; gap: 6px; padding: 6px 16px; overflow-x: auto; }
+  .m-days button, .m-cats button { flex: none; border-radius: 9999px; padding: 6px 12px; font-size: 13px; font-weight: 700; background: #fff; color: var(--ink); border: 1px solid #EADCC6; }
+  .m-days button[aria-pressed='true'] { background: var(--t); color: #fff; border-color: var(--t); }
+  .m-cats button[aria-pressed='true'] { background: var(--ink); color: #fff; border-color: var(--ink); }
+  .m-today { margin: 8px 16px; padding: 12px 14px; border-radius: 16px; background: #fff; border: 1px dashed var(--t); display: flex; flex-direction: column; gap: 2px; font-size: 14px; }
+  .m-tk { font-size: 11px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--verde); }
+  .m-list { display: grid; gap: 10px; padding: 8px 16px 90px; }
+  .m-item { display: grid; grid-template-columns: 64px 1fr auto; gap: 10px; align-items: center; background: #fff; border-radius: 16px; padding: 8px; }
+  .m-item img { width: 64px; height: 64px; border-radius: 12px; object-fit: cover; }
+  .m-info { display: flex; flex-direction: column; gap: 1px; font-size: 12.5px; line-height: 1.35; min-width: 0; }
+  .m-info b { font-size: 14px; }
+  .m-info em { font-style: normal; align-self: flex-start; font-size: 10px; font-weight: 800; color: var(--verde); background: #E4EFE5; padding: 1px 7px; border-radius: 9999px; }
+  .m-info span { color: rgba(36,23,15,.65); }
+  .m-info strong { color: var(--t2); }
+  .m-add { width: 34px; height: 34px; border-radius: 50%; background: var(--t); color: #fff; font-size: 20px; font-weight: 700; line-height: 1; transition: transform .15s; }
+  .m-add:active { transform: scale(.9); }
+  .m-add.pop { animation: rdPop .35s; }
+  @keyframes rdPop { 50% { transform: scale(1.25); } }
+  .is-out { opacity: .55; }
+  .is-out img { filter: grayscale(1); }
+  .m-out { font-size: 10px; font-weight: 800; color: #9B1C1C; background: #FDE8E8; padding: 4px 8px; border-radius: 9999px; }
+  .m-cart { position: absolute; left: 12px; right: 12px; bottom: 12px; display: flex; align-items: center; gap: 4px; background: var(--verde); color: #fff; border-radius: 16px; padding: 12px 14px; font-size: 13px; font-weight: 700; transition: opacity .2s; }
+  .m-cart b { margin-left: auto; }
+  .m-cart:disabled { opacity: .45; }
+  .m-wa { position: absolute; inset: 0; background: #E9E2D6; padding: 20px 14px; display: flex; flex-direction: column; gap: 12px; }
+  .m-wa-h { font-weight: 800; font-size: 14px; text-align: center; }
+  .m-bubble { align-self: flex-end; max-width: 92%; background: #D9FDD3; border-radius: 14px 14px 4px 14px; padding: 10px 12px; font-size: 13.5px; line-height: 1.45; white-space: pre-line; color: #111; box-shadow: 0 1px 1px rgba(0,0,0,.1); }
+  .m-back { align-self: center; margin-top: auto; font-weight: 800; color: var(--ink); background: #fff; border-radius: 9999px; padding: 10px 18px; }
+</style>
