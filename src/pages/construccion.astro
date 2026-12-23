@@ -1,0 +1,213 @@
+---
+import NichoPage, { type Nicho } from '../components/NichoPage.astro';
+import NichoShowcase, { type Showcase } from '../components/NichoShowcase.astro';
+// Nicho del plan 2027 tomado del portafolio. Marca del ejemplo inventada; fotos de ejemplo hechas con IA.
+const n: Nicho = {
+  "slug": "construccion",
+  "seoTitle": "Marketing para constructoras e ingeniería | JCraft Digital",
+  "seoDescription": "Web, redes y cotizador para constructoras, empresas de ingeniería y remodelación en Colombia y EE. UU.",
+  "crumb": "Construcción e ingeniería",
+  "eyebrow": "Para constructoras y empresas de ingeniería",
+  "title": "Que tus obras *hablen por ti*",
+  "text": "Proyectos mostrados con orden, una web que da confianza y un cotizador que te trae solicitudes con los datos que necesitas.",
+  "pains": [
+    {
+      "t": "Tus mejores obras no se ven",
+      "d": "Están en el celular del ingeniero, no en tu web ni en tus redes."
+    },
+    {
+      "t": "Te piden precio sin datos",
+      "d": "Sin tipo de proyecto ni metros no puedes cotizar en serio."
+    },
+    {
+      "t": "La web no genera confianza",
+      "d": "Para contratos grandes, el cliente revisa tu web antes de llamarte."
+    }
+  ],
+  "entry": {
+    "name": "Arranque · $99.000",
+    "when": "Pago único, sin mensualidad. Listo en una semana",
+    "note": "Si sigues con cualquier plan mensual en los 30 días siguientes, te descontamos los $99.000 del primer mes.",
+    "items": [
+      "Perfil de Google Business con proyectos y servicios",
+      "Bio de Instagram y portadas de destacadas por tipo de obra",
+      "Respuestas rápidas en WhatsApp Business para cotizaciones",
+      "1 pieza con un proyecto entregado"
+    ]
+  },
+  "monthlyPlan": "Plus",
+  "cases": [
+    "siamco",
+    "ibvc-momentum",
+    "hr-unlimited"
+  ],
+  "steps": [
+    "Diagnóstico gratis de tu web, Google y redes.",
+    "Nos mandas fotos de obras y lista de servicios.",
+    "En una semana te entregamos todo listo."
+  ],
+  "faq": [
+    {
+      "q": "¿Pueden ir a tomar fotos de las obras?",
+      "a": "En Cali sí, dentro de los planes mensuales, coordinando con el residente de obra."
+    },
+    {
+      "q": "¿Trabajan con empresas B2B?",
+      "a": "Sí. Hicimos webs para empresas de ingeniería, sostenibilidad en construcción y una constructora en Florida."
+    },
+    {
+      "q": "¿Hacen la web en inglés?",
+      "a": "Sí, en inglés y en español."
+    }
+  ],
+  "waText": "Hola JCraft, tengo una empresa de construcción o ingeniería y vi la página para el sector. ¿Me cuentan cómo trabajan?",
+  "area": "Colombia"
+};
+const s: Showcase = {
+  "id": "construccion",
+  "brand": "Obra Firme",
+  "handle": "obrafirme",
+  "sector": "construcción",
+  "title": "Así se vería *tu empresa*",
+  "intro": "Lo armamos con una constructora inventada,",
+  "font": "anton",
+  "c": {
+    "bg": "#1E1F22",
+    "ink": "#141518",
+    "accent": "#F26B1D",
+    "soft": "#F2F0EC",
+    "on": "#ffffff"
+  },
+  "carousel": {
+    "img": "construccion-pano.jpg",
+    "slides": [
+      {
+        "k": "Proyecto de ejemplo",
+        "t": "Del plano a la obra",
+        "d": "Cómo avanza una casa en 3 etapas."
+      },
+      {
+        "k": "Etapa 1",
+        "t": "Estructura",
+        "d": "Cimentación y columnas revisadas en cada vaciado."
+      },
+      {
+        "k": "Etapa 2",
+        "t": "Acabados",
+        "d": "Fachada, ventanería y detalles en madera."
+      }
+    ],
+    "cta": {
+      "t": "¿Tienes un proyecto?",
+      "d": "Cuéntanos qué quieres construir y te visitamos."
+    }
+  },
+  "poster": {
+    "img": "construccion-post.jpg",
+    "k": "Proyecto",
+    "a": "Entregado",
+    "b": "Casa campestre",
+    "pill": "Cotiza el tuyo",
+    "antesImg": "construccion-pano.jpg",
+    "antes": [
+      "CONSTRUCCIONES",
+      "SE HACEN OBRAS!!"
+    ]
+  },
+  "web": {
+    "domain": "obrafirme.co",
+    "nav": [
+      "Servicios",
+      "Proyectos",
+      "Empresa"
+    ],
+    "k": "Ingeniería y construcción · Cali",
+    "t": "Construimos con orden",
+    "s": "Diseño, construcción y remodelación con avances semanales y presupuesto claro.",
+    "cta": "Cotizar proyecto",
+    "strip": [
+      [
+        "Avances",
+        "Reporte semanal con fotos"
+      ],
+      [
+        "Presupuesto",
+        "Claro desde el inicio"
+      ],
+      [
+        "Equipo",
+        "Ingenieros y arquitectos"
+      ]
+    ],
+    "cards": [
+      {
+        "t": "Construcción",
+        "s": "Vivienda y locales comerciales"
+      },
+      {
+        "t": "Remodelación",
+        "s": "Cocinas, baños y fachadas"
+      },
+      {
+        "t": "Estructuras",
+        "s": "Diseño y revisión estructural"
+      }
+    ]
+  },
+  "tool": {
+    "tab": "Cotizador",
+    "title": "Cotiza tu proyecto",
+    "steps": [
+      {
+        "label": "Tipo de proyecto",
+        "key": "tipo",
+        "options": [
+          "casa nueva",
+          "remodelación",
+          "local comercial"
+        ]
+      },
+      {
+        "label": "Área",
+        "key": "area",
+        "options": [
+          "menos de 100 m²",
+          "100 a 300 m²",
+          "más de 300 m²"
+        ]
+      },
+      {
+        "label": "¿Cuándo empezar?",
+        "key": "cuando",
+        "options": [
+          "este trimestre",
+          "este año",
+          "solo estoy explorando"
+        ]
+      }
+    ],
+    "template": "Hola Obra Firme, quiero cotizar una {tipo} de {area}, para empezar {cuando}. ¿Cuándo podemos hablar?",
+    "ending": "Ejemplo con una constructora inventada."
+  },
+  "notes": {
+    "carousel": [
+      "<b>Carrusel panorámico:</b> una sola foto atraviesa las láminas y obliga a deslizar.",
+      "<b>Contenido que se guarda:</b> información útil que tu cliente comparte.",
+      "<b>Cierre con acción:</b> la última lámina lleva a WhatsApp."
+    ],
+    "web": [
+      "<b>Proyectos primero:</b> obras reales con antes y después.",
+      "<b>Confianza:</b> equipo, proceso y reportes a la vista.",
+      "<b>Cotizar en un toque:</b> el botón abre el cotizador."
+    ],
+    "tool": [
+      "<b>Solicitudes serias:</b> llegan con tipo, área y fecha.",
+      "<b>Filtra curiosos:</b> sabes de una vez si es un proyecto para ti.",
+      "<b>Sin apps extra:</b> todo termina en tu WhatsApp."
+    ]
+  }
+};
+---
+<NichoPage n={n}>
+  <NichoShowcase slot="demo" s={s} />
+</NichoPage>

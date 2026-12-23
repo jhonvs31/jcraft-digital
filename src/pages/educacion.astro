@@ -1,0 +1,211 @@
+---
+import NichoPage, { type Nicho } from '../components/NichoPage.astro';
+import NichoShowcase, { type Showcase } from '../components/NichoShowcase.astro';
+// Nicho del plan 2027 tomado del portafolio. Marca del ejemplo inventada; fotos de ejemplo hechas con IA.
+const n: Nicho = {
+  "slug": "educacion",
+  "seoTitle": "Marketing para colegios e instituciones educativas | JCraft Digital",
+  "seoDescription": "Redes, web y agenda de visitas para colegios, institutos y programas educativos en Colombia.",
+  "crumb": "Educación",
+  "eyebrow": "Para colegios e instituciones educativas",
+  "title": "Que las familias te elijan *antes de visitarte*",
+  "text": "Contenido que muestra la vida del colegio, una web clara para admisiones y una agenda de visitas por WhatsApp.",
+  "pains": [
+    {
+      "t": "Las familias no ven lo que pasa adentro",
+      "d": "El colegio hace mucho y en redes casi no se nota."
+    },
+    {
+      "t": "Admisiones llega por mil canales",
+      "d": "Llamadas, correos y mensajes sin orden ni seguimiento."
+    },
+    {
+      "t": "La web está desactualizada",
+      "d": "Información vieja y sin un paso claro para agendar una visita."
+    }
+  ],
+  "entry": {
+    "name": "Arranque · $99.000",
+    "when": "Pago único, sin mensualidad. Listo en una semana",
+    "note": "Si sigues con cualquier plan mensual en los 30 días siguientes, te descontamos los $99.000 del primer mes.",
+    "items": [
+      "Perfil de Google Business al día",
+      "Bio de Instagram y portadas de destacadas: admisiones, vida escolar, eventos",
+      "Respuestas rápidas en WhatsApp Business para admisiones",
+      "1 pieza de admisiones"
+    ]
+  },
+  "monthlyPlan": "Plus",
+  "cases": [
+    "aspaen",
+    "ya-me-fui"
+  ],
+  "steps": [
+    "Diagnóstico gratis de tus redes, web y canales de admisiones.",
+    "Reunión con comunicaciones para definir el tono y los permisos de imagen.",
+    "En una semana te entregamos todo listo."
+  ],
+  "faq": [
+    {
+      "q": "¿Cómo manejan las fotos de los estudiantes?",
+      "a": "Solo publicamos con la autorización que el colegio tenga de las familias, y cuidamos que no se identifique a quien no la tenga."
+    },
+    {
+      "q": "¿Pueden cubrir eventos?",
+      "a": "Sí, en los planes mensuales coordinamos fotos y video de eventos clave."
+    },
+    {
+      "q": "¿Trabajan con institutos y programas en el exterior?",
+      "a": "Sí. También hicimos la web de una agencia de estudios en el extranjero."
+    }
+  ],
+  "waText": "Hola JCraft, trabajo en un colegio y vi la página para educación. ¿Me cuentan cómo trabajan?",
+  "area": "Colombia"
+};
+const s: Showcase = {
+  "id": "educacion",
+  "brand": "Colegio Bosque Alto",
+  "handle": "colegiobosquealto",
+  "sector": "educación",
+  "title": "Así se vería *tu colegio*",
+  "intro": "Lo armamos con un colegio inventado,",
+  "font": "bagel",
+  "c": {
+    "bg": "#1F4D3A",
+    "ink": "#14261E",
+    "accent": "#F2C14E",
+    "soft": "#F7F4EA",
+    "on": "#ffffff"
+  },
+  "carousel": {
+    "img": "educacion-pano.jpg",
+    "slides": [
+      {
+        "k": "Semana de la ciencia",
+        "t": "Aprendimos haciendo",
+        "d": "Una semana de proyectos hechos por los estudiantes."
+      },
+      {
+        "k": "Primaria",
+        "t": "Volcanes y plantas",
+        "d": "Experimentos sencillos para entender cómo funciona el mundo."
+      },
+      {
+        "k": "Bachillerato",
+        "t": "Robótica y huerta",
+        "d": "Proyectos en equipo que se presentan a las familias."
+      }
+    ],
+    "cta": {
+      "t": "¿Quieres conocernos?",
+      "d": "Agenda una visita guiada al colegio."
+    }
+  },
+  "poster": {
+    "img": "educacion-post.jpg",
+    "k": "Admisiones",
+    "a": "Abiertas",
+    "b": "Año escolar 2027",
+    "pill": "Agenda tu visita",
+    "antesImg": "educacion-pano.jpg",
+    "antes": [
+      "ADMISIONES ABIERTAS",
+      "INFORMES!!!"
+    ]
+  },
+  "web": {
+    "domain": "bosquealto.edu.co",
+    "nav": [
+      "Nosotros",
+      "Admisiones",
+      "Vida escolar"
+    ],
+    "k": "Colegio · Cali",
+    "t": "Aprender haciendo",
+    "s": "Preescolar, primaria y bachillerato con proyectos, deporte y acompañamiento cercano.",
+    "cta": "Agendar visita",
+    "strip": [
+      [
+        "Admisiones",
+        "Proceso paso a paso"
+      ],
+      [
+        "Visitas",
+        "Guiadas, con cita"
+      ],
+      [
+        "Familias",
+        "Comunicación constante"
+      ]
+    ],
+    "cards": [
+      {
+        "t": "Preescolar",
+        "s": "Juego, exploración y lectura"
+      },
+      {
+        "t": "Primaria",
+        "s": "Ciencia, arte y deporte"
+      },
+      {
+        "t": "Bachillerato",
+        "s": "Proyectos, inglés y orientación"
+      }
+    ]
+  },
+  "tool": {
+    "tab": "Agendar visita",
+    "title": "Agenda tu visita",
+    "steps": [
+      {
+        "label": "Nivel",
+        "key": "grado",
+        "options": [
+          "preescolar",
+          "primaria",
+          "bachillerato"
+        ]
+      },
+      {
+        "label": "Día",
+        "key": "dia",
+        "options": [
+          "martes",
+          "jueves",
+          "sábado"
+        ]
+      },
+      {
+        "label": "Hora",
+        "key": "hora",
+        "options": [
+          "8:00 a. m.",
+          "10:00 a. m."
+        ]
+      }
+    ],
+    "template": "Hola, quiero agendar una visita al Colegio Bosque Alto para conocer {grado}, el {dia} a las {hora}.",
+    "ending": "Ejemplo con un colegio inventado."
+  },
+  "notes": {
+    "carousel": [
+      "<b>Carrusel panorámico:</b> una sola foto atraviesa las láminas y obliga a deslizar.",
+      "<b>Contenido que se guarda:</b> información útil que tu cliente comparte.",
+      "<b>Cierre con acción:</b> la última lámina lleva a WhatsApp."
+    ],
+    "web": [
+      "<b>Admisiones a la vista:</b> el botón principal agenda la visita.",
+      "<b>Vida escolar:</b> proyectos y eventos, no solo misión y visión.",
+      "<b>Lista para Google:</b> aparece cuando buscan colegios en tu zona."
+    ],
+    "tool": [
+      "<b>Visitas ordenadas:</b> llegan con nivel, día y hora.",
+      "<b>Seguimiento fácil:</b> admisiones responde desde un solo lugar.",
+      "<b>Sin apps extra:</b> todo termina en tu WhatsApp."
+    ]
+  }
+};
+---
+<NichoPage n={n}>
+  <NichoShowcase slot="demo" s={s} />
+</NichoPage>

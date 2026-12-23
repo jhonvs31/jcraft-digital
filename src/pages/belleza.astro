@@ -1,0 +1,211 @@
+---
+import NichoPage, { type Nicho } from '../components/NichoPage.astro';
+import NichoShowcase, { type Showcase } from '../components/NichoShowcase.astro';
+// Nicho del plan 2027 tomado del portafolio. Marca del ejemplo inventada; fotos de ejemplo hechas con IA.
+const n: Nicho = {
+  "slug": "belleza",
+  "seoTitle": "Marketing para salones y estudios de belleza | JCraft Digital",
+  "seoDescription": "Redes, web y agenda por WhatsApp para estudios de belleza, pestañas, cejas y estética.",
+  "crumb": "Belleza y estética",
+  "eyebrow": "Para estudios de belleza y estética",
+  "title": "Agenda llena, *sin perseguir clientes*",
+  "text": "Contenido que da ganas de reservar, una web con tus servicios claros y una agenda que te llega ordenada por WhatsApp.",
+  "pains": [
+    {
+      "t": "Te escriben solo para preguntar precios",
+      "d": "Y cuando respondes ya agendaron en otro lado."
+    },
+    {
+      "t": "Tu feed no se parece a tu estudio",
+      "d": "El trabajo es impecable, pero los posts se ven improvisados."
+    },
+    {
+      "t": "Las citas se cruzan",
+      "d": "Entre mensajes, audios y llamadas se pierde quién pidió qué hora."
+    }
+  ],
+  "entry": {
+    "name": "Arranque · $99.000",
+    "when": "Pago único, sin mensualidad. Listo en una semana",
+    "note": "Si sigues con cualquier plan mensual en los 30 días siguientes, te descontamos los $99.000 del primer mes.",
+    "items": [
+      "Perfil de Google Business con servicios y fotos",
+      "Bio de Instagram y portadas de destacadas por servicio",
+      "Respuestas rápidas en WhatsApp Business: precios, horarios, cuidados",
+      "1 pieza con tus servicios y precios"
+    ]
+  },
+  "monthlyPlan": "Básico",
+  "cases": [
+    "oh-lala-beauty-bar"
+  ],
+  "steps": [
+    "Diagnóstico gratis de tu Google, Instagram y WhatsApp.",
+    "Nos mandas logo, fotos y lista de servicios.",
+    "En una semana te entregamos todo listo."
+  ],
+  "faq": [
+    {
+      "q": "¿Publican fotos de antes y después de mis clientas?",
+      "a": "Solo con su permiso por escrito y sin retoques que cambien el resultado."
+    },
+    {
+      "q": "¿La agenda reemplaza mi software de citas?",
+      "a": "No. Ordena las solicitudes que llegan por WhatsApp; si ya usas un sistema, lo enlazamos."
+    },
+    {
+      "q": "¿Hacen tienda online para mis productos?",
+      "a": "Sí, como proyecto aparte. Ya hicimos una para un bar de belleza."
+    }
+  ],
+  "waText": "Hola JCraft, tengo un estudio de belleza y vi la página para belleza. ¿Me cuentan cómo funciona el Arranque de $99.000?",
+  "area": "Colombia"
+};
+const s: Showcase = {
+  "id": "belleza",
+  "brand": "Studio Malva",
+  "handle": "studiomalva",
+  "sector": "belleza",
+  "title": "Así se vería *tu estudio*",
+  "intro": "Lo armamos con un estudio inventado,",
+  "font": "serif",
+  "c": {
+    "bg": "#4F1833",
+    "ink": "#2E0F20",
+    "accent": "#E8B4A6",
+    "soft": "#FBF1EE",
+    "on": "#ffffff"
+  },
+  "carousel": {
+    "img": "belleza-pano.jpg",
+    "slides": [
+      {
+        "k": "Cuidados",
+        "t": "Después de tu lifting",
+        "d": "Lo que haces en las primeras 24 horas cuenta."
+      },
+      {
+        "k": "Primeras 24 h",
+        "t": "Ni agua ni vapor",
+        "d": "Evita mojarlas, el sauna y el maquillaje en los ojos."
+      },
+      {
+        "k": "Día a día",
+        "t": "Péinalas cada mañana",
+        "d": "Con un cepillo limpio y lejos de aceites."
+      }
+    ],
+    "cta": {
+      "t": "¿Lista para tu cita?",
+      "d": "Reserva tu espacio por WhatsApp en un minuto."
+    }
+  },
+  "poster": {
+    "img": "belleza-post.jpg",
+    "k": "Nuevo",
+    "a": "Glow",
+    "b": "Facial hidratante",
+    "pill": "Agenda esta semana",
+    "antesImg": "belleza-pano.jpg",
+    "antes": [
+      "PROMO FACIAL",
+      "AGENDA YA!!!"
+    ]
+  },
+  "web": {
+    "domain": "studiomalva.co",
+    "nav": [
+      "Servicios",
+      "Galería",
+      "Precios"
+    ],
+    "k": "Estudio de belleza · Cali",
+    "t": "Tu momento, sin afán",
+    "s": "Pestañas, cejas y faciales con citas puntuales y un espacio tranquilo.",
+    "cta": "Reservar cita",
+    "strip": [
+      [
+        "Citas",
+        "Con hora exacta"
+      ],
+      [
+        "Cuidados",
+        "Te explicamos el después"
+      ],
+      [
+        "Pagos",
+        "Transferencia o tarjeta"
+      ]
+    ],
+    "cards": [
+      {
+        "t": "Pestañas",
+        "s": "Lifting, tinte y extensiones"
+      },
+      {
+        "t": "Cejas",
+        "s": "Diseño, laminado y henna"
+      },
+      {
+        "t": "Faciales",
+        "s": "Limpieza e hidratación"
+      }
+    ]
+  },
+  "tool": {
+    "tab": "Agenda",
+    "title": "Reserva tu cita",
+    "steps": [
+      {
+        "label": "Servicio",
+        "key": "servicio",
+        "options": [
+          "lifting de pestañas",
+          "laminado de cejas",
+          "facial hidratante"
+        ]
+      },
+      {
+        "label": "Día",
+        "key": "dia",
+        "options": [
+          "hoy",
+          "mañana",
+          "el sábado"
+        ]
+      },
+      {
+        "label": "Hora",
+        "key": "hora",
+        "options": [
+          "10:00 a. m.",
+          "2:00 p. m.",
+          "5:00 p. m."
+        ]
+      }
+    ],
+    "template": "Hola Studio Malva, quiero agendar {servicio} para {dia} a las {hora}. ¿Tienen disponible?",
+    "ending": "Ejemplo con un estudio inventado."
+  },
+  "notes": {
+    "carousel": [
+      "<b>Carrusel panorámico:</b> una sola foto atraviesa las láminas y obliga a deslizar.",
+      "<b>Contenido que se guarda:</b> información útil que tu cliente comparte.",
+      "<b>Cierre con acción:</b> la última lámina lleva a WhatsApp."
+    ],
+    "web": [
+      "<b>Reservar en un toque:</b> el botón principal abre la agenda.",
+      "<b>Servicios claros:</b> qué incluye cada uno y cuánto dura.",
+      "<b>Lista para Google:</b> aparece cuando buscan «pestañas cerca de mí»."
+    ],
+    "tool": [
+      "<b>Citas sin cruces:</b> llegan con servicio, día y hora.",
+      "<b>Respuesta rápida:</b> solo confirmas o propones otra hora.",
+      "<b>Sin apps extra:</b> todo termina en tu WhatsApp."
+    ]
+  }
+};
+---
+<NichoPage n={n}>
+  <NichoShowcase slot="demo" s={s} />
+</NichoPage>

@@ -1,0 +1,229 @@
+---
+// Ejemplo por nicho (plan 2027): carrusel panorámico, post con antes y después, página web y una herramienta
+// que arma el mensaje de WhatsApp. Cada marca es inventada y lo dice en pantalla; las fotos son de ejemplo hechas con IA.
+// La lógica va en public/assets/js/nicho-demo.js (la CSP no permite scripts en línea).
+import { u } from '../lib/url';
+import '@fontsource/anton/latin-400.css';
+import '@fontsource/bagel-fat-one/latin-400.css';
+import '@fontsource/yellowtail/latin-400.css';
+
+export interface Showcase {
+  id: string; brand: string; handle: string; sector: string; title: string; intro: string;
+  font: 'anton' | 'serif' | 'bagel';
+  c: { bg: string; ink: string; accent: string; soft: string; on: string };
+  carousel: { img: string; slides: { k: string; t: string; d?: string }[]; cta: { t: string; d: string } };
+  poster: { img: string; k: string; a: string; b: string; pill: string; antesImg: string; antes: [string, string] };
+  web: { domain: string; nav: string[]; k: string; t: string; s: string; cta: string; strip: [string, string][]; cards: { t: string; s: string }[] };
+  tool: { tab: string; title: string; steps: { label: string; key: string; options: string[] }[]; template: string; ending: string };
+  notes: { carousel: string[]; web: string[]; tool: string[] };
+}
+const { s } = Astro.props as { s: Showcase };
+const img = (f: string) => u('assets/demo-nichos/' + f);
+const vars = `--bg:${s.c.bg};--ink:${s.c.ink};--ac:${s.c.accent};--soft:${s.c.soft};--on:${s.c.on}`;
+const fontClass = 'nd-f-' + s.font;
+const parts = s.title.split(/\*(.+?)\*/);
+---
+<section class={`nd wrap py-20 sm:py-28 ${fontClass}`} id="ejemplo" data-nd style={vars}>
+  <p class="eyebrow">Ejemplo</p>
+  <h2 class="mt-4 text-4xl sm:text-6xl">{parts[0]}<em class="nd-k">{parts[1]}</em>{parts[2]}</h2>
+  <p class="mt-5 max-w-2xl text-lg text-navy/70">{s.intro} <b>{s.brand}</b> es una marca inventada para el ejemplo; con la tuya usamos tus fotos, tu logo y tus colores.</p>
+
+  <div class="nd-tabs mt-10" role="tablist" aria-label="Partes del ejemplo">
+    <button role="tab" aria-selected="true" aria-controls={`${s.id}-car`} data-nd-tab>Carrusel</button>
+    <button role="tab" aria-selected="false" aria-controls={`${s.id}-ba`} data-nd-tab tabindex="-1">Antes y después</button>
+    <button role="tab" aria-selected="false" aria-controls={`${s.id}-web`} data-nd-tab tabindex="-1">Página web</button>
+    <button role="tab" aria-selected="false" aria-controls={`${s.id}-tool`} data-nd-tab tabindex="-1">{s.tool.tab}</button>
+  </div>
+
+  <!-- Carrusel panorámico: una sola foto atraviesa las tres primeras láminas -->
+  <div class="nd-panel" role="tabpanel" id={`${s.id}-car`}>
+    <div class="car" tabindex="0" aria-label="Carrusel de ejemplo, desliza para ver las láminas">
+      {s.carousel.slides.map((sl, i) => (
+        <div class="car-s" style={`background-image:url(${img(s.carousel.img)});background-position:${i * 50}% 50%`}>
+          <span class="car-h">@{s.handle}<b>{i + 1}/{s.carousel.slides.length + 1}</b></span>
+          <span class="car-k">{sl.k}</span>
+          <span class="car-t">{sl.t}</span>
+          {sl.d && <span class="car-d">{sl.d}</span>}
+          {i === 0 && <span class="car-swipe">Desliza →</span>}
+        </div>
+      ))}
+      <div class="car-s car-end">
+        <span class="car-h">@{s.handle}<b>{s.carousel.slides.length + 1}/{s.carousel.slides.length + 1}</b></span>
+        <span class="car-t">{s.carousel.cta.t}</span>
+        <span class="car-d">{s.carousel.cta.d}</span>
+        <span class="car-btn">Escríbenos por WhatsApp</span>
+      </div>
+    </div>
+    <ul class="nd-notes">{s.notes.carousel.map((n) => <li set:html={n} />)}</ul>
+  </div>
+
+  <!-- Post con antes y después -->
+  <div class="nd-panel" role="tabpanel" id={`${s.id}-ba`} hidden>
+    <div class="ba-wrap">
+      <figure class="nd-pz" style="--pos:50%">
+        <img src={img(s.poster.img)} alt="" loading="lazy" width="800" height="1000" />
+        <figcaption>
+          <span class="pz-brand">{s.brand}</span>
+          <span class="pz-k">{s.poster.k}</span>
+          <span class="pz-a">{s.poster.a}</span>
+          <span class="pz-b">{s.poster.b}</span>
+          <span class="pz-pill">{s.poster.pill}</span>
+          <span class="pz-foot"><span>● Escríbenos por WhatsApp</span><span>{s.web.domain}</span></span>
+        </figcaption>
+        <div class="ba-before" aria-hidden="true"><img src={img(s.poster.antesImg)} alt="" loading="lazy" /><span class="ba-txt">{s.poster.antes[0]}<br />{s.poster.antes[1]}</span><span class="ba-wm">INFORMES AL INBOX</span></div>
+        <span class="ba-line" aria-hidden="true"></span><span class="ba-tag ba-tag-a" aria-hidden="true">Antes</span><span class="ba-tag ba-tag-d" aria-hidden="true">Con JCraft</span>
+        <input type="range" class="ba-range" min="0" max="100" value="50" aria-label="Desliza para comparar el antes y el después" />
+      </figure>
+      <div class="ba-copy">
+        <p class="ba-big">Mismo negocio, <em class="nd-k">otra cara</em>.</p>
+        <p>Desliza la barra. A la izquierda, un post típico: foto sin intención, texto amontonado y sin salida clara. A la derecha, la misma idea con línea visual propia y un siguiente paso.</p>
+        <p class="nd-small">El «antes» es un ejemplo típico, no de una marca real.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Página web -->
+  <div class="nd-panel" role="tabpanel" id={`${s.id}-web`} hidden>
+    <div class="nd-browser">
+      <div class="br-bar"><span></span><span></span><span></span><em>{s.web.domain}</em></div>
+      <div class="br-page">
+        <nav class="w-nav"><b>{s.brand}</b>{s.web.nav.map((n) => <span>{n}</span>)}<a class="w-btn" href={`#${s.id}-tool`} data-nd-go>{s.web.cta}</a></nav>
+        <div class="w-hero" style={`background-image:linear-gradient(90deg,color-mix(in srgb,${s.c.ink} 88%,transparent) 0%,color-mix(in srgb,${s.c.ink} 55%,transparent) 55%,transparent 100%),url(${img(s.carousel.img)})`}>
+          <p class="w-k">{s.web.k}</p>
+          <p class="w-t">{s.web.t}</p>
+          <p class="w-s">{s.web.s}</p>
+          <div class="w-cta"><a href={`#${s.id}-tool`} data-nd-go class="w-btn">{s.web.cta}</a></div>
+        </div>
+        <div class="w-strip">{s.web.strip.map(([b, t]) => <span><b>{b}</b>{t}</span>)}</div>
+        <div class="w-cards">{s.web.cards.map((c) => <div class="w-card"><b>{c.t}</b><span>{c.s}</span></div>)}</div>
+      </div>
+    </div>
+    <ul class="nd-notes nd-notes-row">{s.notes.web.map((n) => <li set:html={n} />)}</ul>
+  </div>
+
+  <!-- Herramienta: arma el mensaje de WhatsApp -->
+  <div class="nd-panel" role="tabpanel" id={`${s.id}-tool`} hidden>
+    <div class="tool-grid">
+      <div class="nd-phone" data-nd-tool data-template={s.tool.template} data-brand={s.brand}>
+        <div class="t-head"><b>{s.brand}</b><span>{s.tool.title}</span></div>
+        {s.tool.steps.map((st) => (
+          <div class="t-step" data-key={st.key}>
+            <p>{st.label}</p>
+            <div class="t-opts" role="group" aria-label={st.label}>
+              {st.options.map((o, i) => <button type="button" aria-pressed={i === 0 ? 'true' : 'false'} data-v={o}>{o}</button>)}
+            </div>
+          </div>
+        ))}
+        <p class="t-wa-h">Así te llega por WhatsApp</p>
+        <p class="t-bubble" data-nd-msg></p>
+        <p class="t-end">{s.tool.ending}</p>
+      </div>
+      <ul class="nd-notes">{s.notes.tool.map((n) => <li set:html={n} />)}</ul>
+    </div>
+  </div>
+</section>
+<script is:inline src={u('assets/js/nicho-demo.js') + '?v=1'} defer></script>
+
+<style>
+  .nd { --pos: 50%; }
+  .nd-f-anton { --disp: 'Anton', sans-serif; --dispw: 400; --up: uppercase; }
+  .nd-f-serif { --disp: 'Instrument Serif', serif; --dispw: 400; --up: none; }
+  .nd-f-bagel { --disp: 'Bagel Fat One', sans-serif; --dispw: 400; --up: none; }
+  .nd-k { font-family: 'Instrument Serif', serif; font-style: italic; font-weight: 400; color: #0D47A1; }
+  .nd-tabs { display: inline-flex; flex-wrap: wrap; gap: 6px; padding: 6px; border-radius: 24px; background: #F1F3F7; border: 1px solid #E3E8EF; }
+  .nd-tabs button { border-radius: 9999px; padding: 10px 18px; font-weight: 700; font-size: 15px; color: #0B1730; opacity: .7; transition: background .25s, opacity .25s, box-shadow .25s; }
+  .nd-tabs button[aria-selected='true'] { background: #fff; opacity: 1; box-shadow: 0 6px 18px -10px rgba(11,23,48,.45); }
+  .nd-panel { margin-top: 36px; animation: ndIn .5s cubic-bezier(.16,1,.3,1); }
+  @keyframes ndIn { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+  @media (prefers-reduced-motion: reduce) { .nd-panel { animation: none; } }
+  .nd-notes { display: grid; gap: 14px; font-size: 16px; color: rgba(11,23,48,.75); margin-top: 28px; }
+  .nd-notes :global(b) { color: #0B1730; }
+  .nd-notes li { padding-left: 16px; border-left: 3px solid #00BCD4; }
+  @media (min-width: 900px) { .nd-panel > .nd-notes, .nd-notes-row { grid-template-columns: repeat(3, 1fr); } }
+  .nd-small { font-size: 13px; color: rgba(11,23,48,.5); }
+
+  /* Carrusel */
+  .car { display: flex; gap: 6px; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 10px; outline-offset: 6px; }
+  .car-s { position: relative; flex: 0 0 min(78vw, 300px); aspect-ratio: 4 / 5; scroll-snap-align: start; background-size: 300% auto; background-color: var(--bg); color: var(--on); container-type: inline-size; display: flex; flex-direction: column; padding: 20px; overflow: hidden; }
+  .car-s:first-child { border-radius: 16px 0 0 16px; }
+  .car-s:last-child { border-radius: 0 16px 16px 0; }
+  .car-s::before { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, color-mix(in srgb, var(--ink) 82%, transparent) 0%, color-mix(in srgb, var(--ink) 35%, transparent) 55%, transparent 80%); }
+  .car-s > * { position: relative; }
+  .car-h { display: flex; justify-content: space-between; font: 700 3.6cqw/1 'Plus Jakarta Sans Variable', sans-serif; opacity: .9; margin-bottom: 10cqw; }
+  .car-k { font: 800 3.6cqw/1 'Plus Jakarta Sans Variable', sans-serif; letter-spacing: .16em; text-transform: uppercase; color: var(--ac); margin-bottom: 3cqw; }
+  .car-t { font-family: var(--disp); font-weight: var(--dispw); text-transform: var(--up); font-size: 12cqw; line-height: .98; }
+  .nd-f-serif .car-t { font-size: 13.5cqw; line-height: .95; }
+  .car-d { margin-top: 4cqw; font: 500 4.6cqw/1.35 'Plus Jakarta Sans Variable', sans-serif; opacity: .92; }
+  .car-swipe { margin-top: auto; align-self: flex-end; font: 800 4cqw/1 'Plus Jakarta Sans Variable', sans-serif; background: var(--ac); color: var(--ink); padding: 2.6cqw 4cqw; border-radius: 9999px; }
+  .car-end { background: var(--ac) !important; color: var(--ink); justify-content: flex-start; }
+  .car-end::before { display: none; }
+  .car-end .car-t { margin-top: 6cqw; }
+  .car-btn { margin-top: auto; align-self: flex-start; background: var(--ink); color: var(--soft); font: 800 4.2cqw/1 'Plus Jakarta Sans Variable', sans-serif; padding: 3.4cqw 5cqw; border-radius: 9999px; }
+
+  /* Post con antes y después */
+  .ba-wrap { display: grid; gap: 32px; align-items: center; }
+  @media (min-width: 900px) { .ba-wrap { grid-template-columns: 400px 1fr; } }
+  .ba-copy { display: grid; gap: 14px; font-size: 17px; color: rgba(11,23,48,.75); max-width: 46ch; }
+  .ba-big { font: 800 clamp(28px, 3.4vw, 42px)/1.05 'Plus Jakarta Sans Variable', sans-serif; color: #0B1730; }
+  .nd-pz { position: relative; margin: 0; aspect-ratio: 4 / 5; overflow: hidden; border-radius: 18px; container-type: inline-size; background: var(--bg); color: var(--on); box-shadow: 0 30px 60px -36px rgba(11,23,48,.6); max-width: 400px; width: 100%; justify-self: center; }
+  .nd-pz img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .nd-pz figcaption { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; text-align: center; padding: 6cqw 6cqw 4cqw; }
+  .pz-brand { font: 800 3.2cqw/1 'Plus Jakarta Sans Variable', sans-serif; letter-spacing: .22em; text-transform: uppercase; opacity: .85; margin-bottom: 4cqw; }
+  .pz-k { font: 400 10cqw/1 'Yellowtail', cursive; color: var(--ac); }
+  .pz-a { font-family: var(--disp); text-transform: var(--up); font-size: 17cqw; line-height: .92; }
+  .pz-b { font-family: var(--disp); text-transform: var(--up); font-size: 9cqw; line-height: 1; opacity: .95; }
+  .nd-f-serif .pz-a { font-style: italic; font-size: 19cqw; }
+  .pz-pill { margin-top: 3cqw; background: var(--ac); color: var(--ink); font: 800 3.4cqw/1 'Plus Jakarta Sans Variable', sans-serif; padding: 1.8cqw 3.6cqw; border-radius: 9999px; }
+  .pz-foot { margin-top: auto; width: 100%; display: flex; justify-content: space-between; gap: 2cqw; font: 700 3cqw/1 'Plus Jakarta Sans Variable', sans-serif; color: #fff; background: rgba(0,0,0,.42); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); padding: 2.4cqw 3.6cqw; border-radius: 9999px; }
+  .ba-before { position: absolute; inset: 0; z-index: 2; clip-path: inset(0 calc(100% - var(--pos)) 0 0); background: #ddd; }
+  .ba-before img { filter: saturate(.75) brightness(.92); }
+  .ba-txt { position: absolute; left: 0; right: 0; top: 12cqw; text-align: center; font: 900 10cqw/1.05 'Arial Black', Impact, Arial, sans-serif; color: #FFE600; -webkit-text-stroke: .6cqw #000; text-shadow: .8cqw .8cqw 0 #000; }
+  .ba-wm { position: absolute; left: 0; right: 0; bottom: 6cqw; text-align: center; font: 700 4.4cqw/1 Arial, sans-serif; color: #fff; background: rgba(255,0,0,.85); padding: 2cqw 0; }
+  .ba-line { position: absolute; z-index: 3; top: 0; bottom: 0; left: var(--pos); width: 3px; margin-left: -1.5px; background: #fff; pointer-events: none; }
+  .ba-line::after { content: '↔'; position: absolute; top: 50%; left: 50%; width: 11cqw; height: 11cqw; transform: translate(-50%, -50%); border-radius: 50%; background: #fff; color: #0B1730; display: grid; place-items: center; font: 800 5cqw/1 system-ui, sans-serif; box-shadow: 0 6px 18px rgba(0,0,0,.35); }
+  .ba-tag { position: absolute; z-index: 3; top: 3cqw; font: 800 3cqw/1 'Plus Jakarta Sans Variable', sans-serif; padding: 1.6cqw 2.6cqw; border-radius: 9999px; pointer-events: none; }
+  .ba-tag-a { left: 3cqw; background: rgba(0,0,0,.65); color: #fff; }
+  .ba-tag-d { right: 3cqw; background: #fff; color: #0B1730; }
+  .ba-range { position: absolute; inset: 0; z-index: 4; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; -webkit-appearance: none; appearance: none; }
+  .nd-pz:has(.ba-range:focus-visible) .ba-line { box-shadow: 0 0 0 3px #00BCD4; }
+
+  /* Página web */
+  .nd-browser { border-radius: 18px; overflow: hidden; border: 1px solid #DDE3EC; box-shadow: 0 40px 70px -40px rgba(11,23,48,.45); background: #fff; }
+  .br-bar { display: flex; align-items: center; gap: 6px; padding: 10px 14px; background: #F1F3F7; border-bottom: 1px solid #E3E8EF; }
+  .br-bar span { width: 10px; height: 10px; border-radius: 50%; background: #D5DCE6; }
+  .br-bar em { margin: 0 auto; font-style: normal; font-size: 12px; color: #6B7280; background: #fff; padding: 3px 14px; border-radius: 9999px; }
+  .br-page { background: var(--soft); color: var(--ink); }
+  .w-nav { display: flex; align-items: center; gap: 18px; padding: 14px 22px; font-size: 14px; }
+  .w-nav b { font-family: var(--disp); text-transform: var(--up); font-weight: 400; font-size: 22px; margin-right: auto; white-space: nowrap; }
+  .w-nav span { display: none; }
+  @media (min-width: 720px) { .w-nav span { display: inline; } }
+  .w-btn { background: var(--ac); color: var(--ink); font-weight: 800; font-size: 13px; padding: 9px 16px; border-radius: 9999px; white-space: nowrap; }
+  .w-hero { margin: 0 14px; border-radius: 18px; background-size: cover; background-position: center; color: #fff; padding: clamp(28px, 6vw, 64px); min-height: 340px; display: flex; flex-direction: column; justify-content: center; }
+  .w-k { font-size: 11px; letter-spacing: .16em; text-transform: uppercase; font-weight: 800; color: var(--ac); }
+  .w-t { font-family: var(--disp); text-transform: var(--up); font-size: clamp(32px, 4.6vw, 58px); line-height: 1; max-width: 16ch; margin-top: 10px; }
+  .w-s { margin-top: 12px; max-width: 42ch; opacity: .88; }
+  .w-cta { margin-top: 22px; }
+  .w-strip { display: grid; gap: 8px; padding: 18px 22px; font-size: 13px; }
+  @media (min-width: 640px) { .w-strip { grid-template-columns: repeat(3, 1fr); } }
+  .w-strip b { display: block; color: var(--ac); filter: brightness(.8); font-size: 11px; letter-spacing: .12em; text-transform: uppercase; }
+  .w-cards { display: grid; gap: 12px; padding: 0 22px 24px; }
+  @media (min-width: 640px) { .w-cards { grid-template-columns: repeat(3, 1fr); } }
+  .w-card { background: #fff; border-radius: 14px; padding: 16px; display: grid; gap: 6px; font-size: 13px; border-top: 4px solid var(--ac); }
+  .w-card b { font-size: 15px; }
+  .w-card span { color: color-mix(in srgb, var(--ink) 70%, transparent); }
+
+  /* Herramienta */
+  .tool-grid { display: grid; gap: 28px; align-items: start; }
+  @media (min-width: 900px) { .tool-grid { grid-template-columns: 380px 1fr; } .tool-grid .nd-notes { grid-template-columns: 1fr; margin-top: 0; align-self: center; } }
+  .nd-phone { border-radius: 34px; border: 10px solid #0B1730; background: var(--soft); color: var(--ink); padding: 18px 16px 22px; box-shadow: 0 40px 70px -40px rgba(11,23,48,.55); max-width: 380px; width: 100%; justify-self: center; display: grid; gap: 12px; }
+  .t-head { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+  .t-head b { font-family: var(--disp); text-transform: var(--up); font-weight: 400; font-size: 22px; }
+  .t-head span { font-size: 12px; font-weight: 700; opacity: .7; }
+  .t-step p { font-size: 13px; font-weight: 800; margin-bottom: 6px; }
+  .t-opts { display: flex; flex-wrap: wrap; gap: 6px; }
+  .t-opts button { border-radius: 9999px; padding: 7px 12px; font-size: 13px; font-weight: 700; background: #fff; color: var(--ink); border: 1px solid color-mix(in srgb, var(--ink) 15%, transparent); }
+  .t-opts button[aria-pressed='true'] { background: var(--ink); color: var(--soft); border-color: var(--ink); }
+  .t-wa-h { margin-top: 6px; font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: .1em; opacity: .6; }
+  .t-bubble { justify-self: end; max-width: 95%; background: #D9FDD3; color: #111; border-radius: 14px 14px 4px 14px; padding: 10px 12px; font-size: 13.5px; line-height: 1.45; white-space: pre-line; box-shadow: 0 1px 1px rgba(0,0,0,.1); }
+  .t-end { font-size: 12px; opacity: .6; }
+</style>

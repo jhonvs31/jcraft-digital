@@ -8,7 +8,7 @@ const year = new Date().getFullYear();
 <footer class="relative overflow-hidden border-t border-white/10 bg-deep pt-20 pb-10">
   <div class="glow -bottom-60 left-1/2 h-[520px] w-[820px] -translate-x-1/2 opacity-40"></div>
   <div class="wrap relative">
-    <div class="grid gap-12 md:grid-cols-[1.4fr_1fr_1fr_1.2fr]">
+    <div class="grid gap-12 md:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr_1.2fr]">
       <div>
         <Logo class="h-11 w-auto" lazy />
         <p class="mt-5 max-w-xs text-white/65">Agencia de marketing digital especializada en pymes. Diseño, estrategia y tecnología para hacer crecer tu negocio en internet.</p>
@@ -21,6 +21,12 @@ const year = new Date().getFullYear();
       <div>
         <h2 class="mb-5 text-sm tracking-[.2em] text-cyan uppercase">Servicios</h2>
         <ul class="space-y-3 text-white/70">{services.map((s) => <li><a href={u('servicios.html')} class="hover:text-white">{s.short}</a></li>)}</ul>
+      </div>
+      <div>
+        <h2 class="mb-5 text-sm tracking-[.2em] text-cyan uppercase">Sectores</h2>
+        <ul class="space-y-3 text-white/70">
+          {[['restaurantes-cali', 'Restaurantes'], ['turismo', 'Agencias de viajes'], ['belleza', 'Belleza y estética'], ['educacion', 'Educación'], ['construccion', 'Construcción e ingeniería'], ['negocios-hispanos', 'Negocios hispanos en EE. UU.']].map(([p, n]) => <li><a href={u(p)} class="hover:text-white">{n}</a></li>)}
+        </ul>
       </div>
       <div>
         <h2 class="mb-5 text-sm tracking-[.2em] text-cyan uppercase">Empresa</h2>

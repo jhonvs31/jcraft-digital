@@ -1,0 +1,213 @@
+---
+import NichoPage, { type Nicho } from '../components/NichoPage.astro';
+import NichoShowcase, { type Showcase } from '../components/NichoShowcase.astro';
+// Nicho del plan 2027 tomado del portafolio. Marca del ejemplo inventada; fotos de ejemplo hechas con IA.
+const n: Nicho = {
+  "slug": "turismo",
+  "seoTitle": "Marketing para agencias de viajes | JCraft Digital",
+  "seoDescription": "Redes, web y cotizador por WhatsApp para agencias de viajes y turismo en Colombia.",
+  "crumb": "Agencias de viajes",
+  "eyebrow": "Para agencias de viajes y turismo",
+  "title": "Que te escriban para *viajar contigo*",
+  "text": "Contenido que inspira, una web que resuelve dudas y un cotizador que te manda pedidos completos por WhatsApp.",
+  "pains": [
+    {
+      "t": "Te preguntan «¿cuánto vale?» y desaparecen",
+      "d": "Sin destino, fecha ni número de personas no puedes cotizar, y la conversación se enfría."
+    },
+    {
+      "t": "Tus posts parecen volantes",
+      "d": "Precios en amarillo y fotos de banco: igual que cualquier otra agencia."
+    },
+    {
+      "t": "En Google aparece otra agencia",
+      "d": "Quien busca un destino no encuentra tus planes."
+    }
+  ],
+  "entry": {
+    "name": "Arranque · $99.000",
+    "when": "Pago único, sin mensualidad. Listo en una semana",
+    "note": "Si sigues con cualquier plan mensual en los 30 días siguientes, te descontamos los $99.000 del primer mes.",
+    "items": [
+      "Perfil de Google Business al día",
+      "Bio de Instagram y portadas de destacadas por destino",
+      "Respuestas rápidas en WhatsApp Business: visas, seguros, pagos",
+      "1 pieza con tus destinos destacados"
+    ]
+  },
+  "monthlyPlan": "Básico",
+  "cases": [
+    "pasaporte-al-mundo",
+    "ya-me-fui"
+  ],
+  "steps": [
+    "Diagnóstico gratis de tu Google, Instagram y WhatsApp.",
+    "Nos mandas tu logo, fotos y planes; nosotros ordenamos todo.",
+    "En una semana te entregamos todo listo."
+  ],
+  "faq": [
+    {
+      "q": "¿Trabajan con agencias pequeñas?",
+      "a": "Sí. Ya trabajamos con agencias de viajes y de estudios en el exterior."
+    },
+    {
+      "q": "¿Hacen la pauta para temporadas?",
+      "a": "Sí, en los planes de pauta: campañas para temporada, destinos y fechas especiales."
+    },
+    {
+      "q": "¿El cotizador se puede poner en mi web?",
+      "a": "Sí, es parte del diseño web: tus destinos, fechas y opciones."
+    }
+  ],
+  "waText": "Hola JCraft, tengo una agencia de viajes y vi la página para turismo. ¿Me cuentan cómo funciona el Arranque de $99.000?",
+  "area": "Colombia"
+};
+const s: Showcase = {
+  "id": "turismo",
+  "brand": "Rumbo Caribe",
+  "handle": "rumbocaribe",
+  "sector": "turismo",
+  "title": "Así se vería *tu agencia*",
+  "intro": "Lo armamos con una agencia inventada,",
+  "font": "anton",
+  "c": {
+    "bg": "#004E63",
+    "ink": "#0B2E3A",
+    "accent": "#F2B54A",
+    "soft": "#F6EEDF",
+    "on": "#ffffff"
+  },
+  "carousel": {
+    "img": "turismo-pano.jpg",
+    "slides": [
+      {
+        "k": "Guía rápida",
+        "t": "Tu primer viaje sin estrés",
+        "d": "3 cosas que revisamos antes de que empaques."
+      },
+      {
+        "k": "Paso 1",
+        "t": "Pasaporte y requisitos",
+        "d": "Que esté vigente y que sepas si tu destino pide visa o vacunas."
+      },
+      {
+        "k": "Paso 2",
+        "t": "Seguro de viaje",
+        "d": "Una urgencia afuera sin seguro puede salir muy cara."
+      }
+    ],
+    "cta": {
+      "t": "¿Armamos el tuyo?",
+      "d": "Te asesoramos gratis y te mandamos opciones por WhatsApp."
+    }
+  },
+  "poster": {
+    "img": "turismo-post.jpg",
+    "k": "Escápate a",
+    "a": "Cartagena",
+    "b": "4 días · 3 noches",
+    "pill": "Plan en pareja",
+    "antesImg": "turismo-pano.jpg",
+    "antes": [
+      "PLANES CARTAGENA",
+      "PRECIOS BAJOS!!!"
+    ]
+  },
+  "web": {
+    "domain": "rumbocaribe.co",
+    "nav": [
+      "Destinos",
+      "Visas",
+      "Seguros"
+    ],
+    "k": "Agencia de viajes · Cali",
+    "t": "Viaja sin enredos",
+    "s": "Planes nacionales e internacionales, visas y seguros. Te acompañamos de principio a fin.",
+    "cta": "Cotiza tu viaje",
+    "strip": [
+      [
+        "Asesoría",
+        "Gratis por WhatsApp"
+      ],
+      [
+        "Planes",
+        "A la medida de tu presupuesto"
+      ],
+      [
+        "Acompañamiento",
+        "Antes, durante y después"
+      ]
+    ],
+    "cards": [
+      {
+        "t": "Nacional",
+        "s": "Cartagena, San Andrés, Eje Cafetero"
+      },
+      {
+        "t": "Internacional",
+        "s": "Europa, México, Estados Unidos"
+      },
+      {
+        "t": "Visas y documentos",
+        "s": "Te guiamos con el trámite y la cita"
+      }
+    ]
+  },
+  "tool": {
+    "tab": "Cotizador",
+    "title": "Cotiza tu viaje",
+    "steps": [
+      {
+        "label": "¿A dónde?",
+        "key": "destino",
+        "options": [
+          "Cartagena",
+          "San Andrés",
+          "Europa",
+          "México"
+        ]
+      },
+      {
+        "label": "¿Cuándo?",
+        "key": "cuando",
+        "options": [
+          "enero",
+          "Semana Santa",
+          "mitad de año"
+        ]
+      },
+      {
+        "label": "¿Cuántos viajan?",
+        "key": "personas",
+        "options": [
+          "1 persona",
+          "2 personas",
+          "familia de 4"
+        ]
+      }
+    ],
+    "template": "Hola Rumbo Caribe, quiero cotizar un viaje a {destino} para {cuando}. Somos {personas}. ¿Qué opciones tienen?",
+    "ending": "Ejemplo con una agencia inventada."
+  },
+  "notes": {
+    "carousel": [
+      "<b>Carrusel panorámico:</b> una sola foto atraviesa las láminas y obliga a deslizar.",
+      "<b>Contenido que se guarda:</b> información útil que tu cliente comparte.",
+      "<b>Cierre con acción:</b> la última lámina lleva a WhatsApp."
+    ],
+    "web": [
+      "<b>Cotizar en un toque:</b> el botón principal abre el cotizador.",
+      "<b>Lo que la gente pregunta, a la vista:</b> destinos, visas y seguros.",
+      "<b>Lista para Google:</b> páginas por destino para aparecer en búsquedas."
+    ],
+    "tool": [
+      "<b>Menos ida y vuelta:</b> el cliente elige destino, fecha y personas antes de escribir.",
+      "<b>Mensajes ordenados:</b> llegan con los datos para cotizar de una.",
+      "<b>Sin apps extra:</b> todo termina en tu WhatsApp."
+    ]
+  }
+};
+---
+<NichoPage n={n}>
+  <NichoShowcase slot="demo" s={s} />
+</NichoPage>
