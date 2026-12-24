@@ -2,14 +2,6 @@
   "mostrar": false,
   "testimonios": [
     {
-      "cliente": "aspaen",
-      "pendiente": true,
-      "texto": "",
-      "nombre": "",
-      "cargo": "[Cargo], Colegios Juanambú, Tacurí, Tayana y Entrevalles",
-      "estrellas": 5
-    },
-    {
       "cliente": "caracoli",
       "pendiente": true,
       "texto": "",
@@ -26,35 +18,11 @@
       "estrellas": 5
     },
     {
-      "cliente": "ehrlich-naparstek",
-      "pendiente": true,
-      "texto": "",
-      "nombre": "",
-      "cargo": "[Cargo], Ehrlich & Naparstek",
-      "estrellas": 5
-    },
-    {
-      "cliente": "hr-unlimited",
-      "pendiente": true,
-      "texto": "",
-      "nombre": "",
-      "cargo": "[Cargo], HR Unlimited Builders",
-      "estrellas": 5
-    },
-    {
       "cliente": "ibvc-momentum",
       "pendiente": true,
       "texto": "",
       "nombre": "",
       "cargo": "[Cargo], IbVC Momentum",
-      "estrellas": 5
-    },
-    {
-      "cliente": "oh-lala-beauty-bar",
-      "pendiente": true,
-      "texto": "",
-      "nombre": "",
-      "cargo": "[Cargo], Oh Lala Beauty Bar",
       "estrellas": 5
     },
     {
