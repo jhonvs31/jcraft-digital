@@ -10,14 +10,6 @@
       "estrellas": 5
     },
     {
-      "cliente": "cedecur",
-      "pendiente": true,
-      "texto": "",
-      "nombre": "",
-      "cargo": "[Cargo], Cedecur",
-      "estrellas": 5
-    },
-    {
       "cliente": "ibvc-momentum",
       "pendiente": true,
       "texto": "",
@@ -31,22 +23,6 @@
       "texto": "",
       "nombre": "",
       "cargo": "[Cargo], Pasaporte al Mundo Turismo",
-      "estrellas": 5
-    },
-    {
-      "cliente": "siamco",
-      "pendiente": true,
-      "texto": "",
-      "nombre": "",
-      "cargo": "[Cargo], Siamco Ingeniería",
-      "estrellas": 5
-    },
-    {
-      "cliente": "ya-me-fui",
-      "pendiente": true,
-      "texto": "",
-      "nombre": "",
-      "cargo": "[Cargo], Ya Me Fui",
       "estrellas": 5
     }
   ]
