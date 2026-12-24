@@ -1,13 +1,14 @@
 ---
 import NichoPage, { type Nicho } from '../components/NichoPage.astro';
 import NichoShowcase, { type Showcase } from '../components/NichoShowcase.astro';
+import ConstruccionPosts from '../components/ConstruccionPosts.astro';
 // Nicho del plan 2027 tomado del portafolio. Marca del ejemplo inventada; fotos de ejemplo hechas con IA.
 const n: Nicho = {
   "slug": "construccion",
-  "seoTitle": "Marketing para constructoras e ingeniería | JCraft Digital",
-  "seoDescription": "Web, redes y cotizador para constructoras, empresas de ingeniería y remodelación en Colombia y EE. UU.",
-  "crumb": "Construcción e ingeniería",
-  "eyebrow": "Para constructoras y empresas de ingeniería",
+  "seoTitle": "Marketing para arquitectura, construcción e ingeniería | JCraft Digital",
+  "seoDescription": "Web, redes y cotizador para estudios de arquitectura, constructoras, empresas de ingeniería y remodelación en Colombia y EE. UU.",
+  "crumb": "Arquitectura e ingeniería",
+  "eyebrow": "Para arquitectura, construcción e ingeniería",
   "title": "Que tus obras *hablen por ti*",
   "text": "Proyectos mostrados con orden, una web que da confianza y un cotizador que te trae solicitudes con los datos que necesitas.",
   "pains": [
@@ -209,5 +210,7 @@ const s: Showcase = {
 };
 ---
 <NichoPage n={n}>
-  <NichoShowcase slot="demo" s={s} />
+  <NichoShowcase slot="demo" s={s}>
+    <ConstruccionPosts slot="posts" />
+  </NichoShowcase>
 </NichoPage>

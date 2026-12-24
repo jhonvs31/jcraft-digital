@@ -1,0 +1,147 @@
+---
+// Plantillas de contenido para constructoras e ingeniería (pestaña «Posts» de /construccion).
+// Inspiradas en las referencias que mandó Jhon (24 dic 2026): post corporativo con servicios en cuadrícula,
+// serie oscura numerada, y posts con humor («Advertencia: …», «Dijeron: …»).
+// Constructora inventada (Obra Firme); fotos de ejemplo hechas con IA.
+import { u } from '../lib/url';
+import '@fontsource/montserrat/latin-500.css';
+import '@fontsource/montserrat/latin-800.css';
+import '@fontsource/montserrat/latin-900.css';
+import '@fontsource/anton/latin-400.css';
+import '@fontsource/instrument-serif/latin-400.css';
+const img = (f: string) => u('assets/demo-nichos/' + f);
+const servicios = [
+  ['Diseño', 'M3 21h18v-2H3v2Zm2-4h4V7H5v10Zm6 0h4V3h-4v14Zm6 0h4V11h-4v6Z'],
+  ['Estructura', 'M4 21V9l8-6 8 6v12h-6v-6h-4v6H4Z'],
+  ['Remodelación', 'M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.8-3.8a6 6 0 0 1-7.9 7.9l-6.9 6.9a2.1 2.1 0 0 1-3-3l6.9-6.9a6 6 0 0 1 7.9-7.9l-3.8 3.8Z'],
+  ['Interventoría', 'M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z'],
+];
+---
+<div class="cp">
+  <div class="cp-row">
+    <!-- Corporativo con servicios -->
+    <figure class="cp-corp">
+      <img src={img('con-ingenieros.jpg')} alt="Ingenieros revisando planos en una obra" loading="lazy" width="800" height="1000" />
+      <span class="cp-logo">Obra<b>Firme</b></span>
+      <span class="cp-corp-k">Construimos hoy</span>
+      <span class="cp-corp-t">los espacios <em>de mañana</em></span>
+      <span class="cp-corp-s">Del plano a la entrega, con presupuesto claro y avance semanal.</span>
+      <span class="cp-grid">{servicios.map(([n, d]) => <i><svg viewBox="0 0 24 24" aria-hidden="true"><path d={d} /></svg>{n}</i>)}</span>
+      <span class="cp-bar"><b>Agenda tu visita técnica →</b><span>obrafirme.co</span></span>
+    </figure>
+
+    <!-- Serie oscura numerada -->
+    <figure class="cp-dark">
+      <img src={img('con-casa-noche.jpg')} alt="Casa moderna terminada al anochecer" loading="lazy" width="800" height="1000" />
+      <span class="cp-num">#1</span>
+      <span class="cp-dark-t">El problema con</span>
+      <span class="cp-dark-hl">los subcontratos</span>
+      <span class="cp-dark-s">Cuando cada etapa la hace un equipo distinto, nadie responde por el resultado.</span>
+      <ul class="cp-ic">
+        <li><i>!</i>Menos control de calidad</li>
+        <li><i>!</i>Retrasos más frecuentes</li>
+        <li><i>!</i>Equipos que no conoces</li>
+      </ul>
+      <span class="cp-chev" aria-hidden="true">›››</span>
+      <span class="cp-handle">@obrafirme</span>
+    </figure>
+
+    <!-- Humor: advertencia -->
+    <figure class="cp-warn">
+      <img src={img('con-render.jpg')} alt="Casa moderna de tres pisos" loading="lazy" width="800" height="800" />
+      <span class="cp-warn-t">Advertencia:</span>
+      <span class="cp-warn-a">Nuestras obras pueden causar</span>
+      <span class="cp-warn-hl">elogios excesivos</span>
+      <span class="cp-warn-b">de tus vecinos.</span>
+      <span class="cp-tape" aria-hidden="true">Obra Firme · Obra Firme · Obra Firme · Obra Firme · Obra Firme ·</span>
+      <span class="cp-tape cp-tape-2" aria-hidden="true">Obra Firme · Obra Firme · Obra Firme · Obra Firme · Obra Firme ·</span>
+    </figure>
+  </div>
+
+  <!-- Humor: «Dijeron…» con el post dentro de una tarjeta de Instagram -->
+  <div class="cp-quote-wrap">
+    <figure class="cp-ig">
+      <span class="cp-ig-h"><i>OF</i>Obra Firme<em>···</em></span>
+      <span class="cp-quote">
+        <span class="cp-q-a">Nos dijeron:</span>
+        <span class="cp-q-t">«Construye algo que dure».</span>
+        <span class="cp-q-hl">Así que les dimos concreto.</span>
+        <img src={img('con-render.jpg')} alt="" loading="lazy" />
+        <span class="cp-q-foot"><b>Obra Firme</b><span>obrafirme.co</span></span>
+      </span>
+      <span class="cp-ig-f">♥ 💬<b>⌑</b></span>
+    </figure>
+    <div class="cp-quote-copy">
+      <p class="cp-big">El humor también <em>vende obra</em>.</p>
+      <p>Un chiste del oficio humaniza la marca y da de qué hablar, más que otro post de «calidad y compromiso». Lo combinamos con obras reales y una salida clara para cotizar.</p>
+    </div>
+  </div>
+  <p class="cp-note">Ejemplo con una constructora inventada. Fotos de ejemplo hechas con IA.</p>
+</div>
+
+<style>
+  .cp { --o: #F26B1D; --n: #141518; --navy: #0F2747; display: grid; gap: 26px; }
+  .cp figure { margin: 0; position: relative; overflow: hidden; container-type: inline-size; box-shadow: 0 30px 60px -36px rgba(11,23,48,.55); }
+  .cp-row { display: grid; gap: 18px; }
+  @media (min-width: 900px) { .cp-row { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  .cp-row figure { aspect-ratio: 4 / 5; border-radius: 6px; width: 100%; max-width: 420px; justify-self: center; }
+  .cp-row figure > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+
+  .cp-corp { background: #fff; color: var(--navy); }
+  .cp-corp > img { left: 46% !important; width: 54% !important; height: 66% !important; top: 0 !important; -webkit-mask-image: linear-gradient(90deg, transparent, #000 25%); mask-image: linear-gradient(90deg, transparent, #000 25%); }
+  .cp-logo { position: absolute; left: 6cqw; top: 5cqw; font: 900 4.6cqw/1 'Montserrat', sans-serif; color: var(--navy); text-transform: uppercase; }
+  .cp-logo b { color: var(--o); margin-left: 1cqw; }
+  .cp-corp-k { position: absolute; left: 6cqw; top: 16cqw; font: 800 4.4cqw/1 'Montserrat', sans-serif; text-transform: uppercase; }
+  .cp-corp-t { position: absolute; left: 6cqw; top: 22cqw; max-width: 42cqw; font: 900 6.6cqw/1.05 'Montserrat', sans-serif; text-transform: uppercase; }
+  .cp-corp-t em { font-style: normal; display: inline-block; margin-top: 1.6cqw; background: var(--navy); color: #fff; padding: 1cqw 2.4cqw; }
+  .cp-corp-s { position: absolute; left: 6cqw; top: 57cqw; max-width: 38cqw; font: 500 3.2cqw/1.35 'Montserrat', sans-serif; color: #3A4658; }
+  .cp-grid { position: absolute; left: 6cqw; right: 6cqw; top: 74cqw; display: grid; grid-template-columns: repeat(4, 1fr); gap: 2.4cqw; }
+  .cp-grid i { font-style: normal; display: grid; justify-items: center; gap: 1.6cqw; background: #fff; border: 1px solid #E3E8EF; border-radius: 2cqw; padding: 3cqw 1cqw; font: 800 2.7cqw/1.1 'Montserrat', sans-serif; text-align: center; box-shadow: 0 1cqw 3cqw rgba(15,39,71,.08); }
+  .cp-grid svg { width: 7cqw; height: 7cqw; fill: var(--o); }
+  .cp-bar { position: absolute; left: 0; right: 0; bottom: 0; display: flex; justify-content: space-between; align-items: center; background: var(--navy); color: #fff; font: 500 3.2cqw/1 'Montserrat', sans-serif; }
+  .cp-bar b { background: var(--o); padding: 4cqw 5cqw; font-weight: 800; }
+  .cp-bar span { padding-right: 5cqw; }
+
+  .cp-dark { background: var(--n); color: #fff; }
+  .cp-dark::before { content: ''; position: absolute; inset: 0; z-index: 1; background: linear-gradient(180deg, rgba(20,21,24,.92) 0%, rgba(20,21,24,.55) 48%, rgba(20,21,24,.88) 100%); }
+  .cp-dark > span, .cp-dark > ul { position: absolute; z-index: 2; }
+  .cp-num { left: 7cqw; top: 7cqw; font: 800 4cqw/1 'Montserrat', sans-serif; color: var(--o); }
+  .cp-dark-t { left: 7cqw; top: 13cqw; font: 800 8cqw/1 'Montserrat', sans-serif; }
+  .cp-dark-hl { left: 7cqw; top: 22cqw; font: 900 9.4cqw/1 'Montserrat', sans-serif; color: var(--o); }
+  .cp-dark-s { left: 7cqw; right: 20cqw; top: 35cqw; font: 500 3.6cqw/1.35 'Montserrat', sans-serif; color: rgba(255,255,255,.85); }
+  .cp-ic { left: 7cqw; bottom: 14cqw; display: grid; gap: 3cqw; font: 800 3.6cqw/1 'Montserrat', sans-serif; }
+  .cp-ic li { display: flex; align-items: center; gap: 2.4cqw; }
+  .cp-ic i { font-style: normal; width: 7cqw; height: 7cqw; border-radius: 50%; border: .5cqw solid var(--o); color: var(--o); display: grid; place-items: center; font-size: 3.6cqw; }
+  .cp-chev { right: 7cqw; bottom: 6cqw; font: 900 9cqw/1 'Montserrat', sans-serif; color: var(--o); letter-spacing: -.1em; }
+  .cp-handle { left: 7cqw; bottom: 6cqw; font: 500 3cqw/1 'Montserrat', sans-serif; color: rgba(255,255,255,.7); }
+
+  .cp-warn { background: var(--navy); color: #fff; }
+  .cp-warn > img { left: 30% !important; top: 30% !important; width: 80% !important; height: 70% !important; object-fit: contain !important; }
+  .cp-warn-t { position: absolute; left: 6cqw; top: 6cqw; background: #2F80ED; padding: 1cqw 3cqw; font: 400 14cqw/1 'Anton', sans-serif; text-transform: uppercase; }
+  .cp-warn-a { position: absolute; left: 6cqw; top: 30cqw; max-width: 46cqw; font: 500 4.6cqw/1.2 'Montserrat', sans-serif; }
+  .cp-warn-hl { position: absolute; left: 6cqw; top: 43cqw; background: #2F80ED; padding: 1.6cqw 3cqw; font: 900 5.6cqw/1 'Montserrat', sans-serif; text-transform: uppercase; }
+  .cp-warn-b { position: absolute; left: 6cqw; top: 53cqw; font: 500 4.6cqw/1.2 'Montserrat', sans-serif; }
+  .cp-tape { position: absolute; left: -10cqw; right: -10cqw; bottom: 12cqw; white-space: nowrap; background: #F7C531; color: var(--n); font: 800 3.2cqw/1 'Montserrat', sans-serif; padding: 2cqw 0; transform: rotate(-6deg); box-shadow: 0 1cqw 2cqw rgba(0,0,0,.3); }
+  .cp-tape-2 { bottom: 5cqw; transform: rotate(4deg); }
+
+  .cp-quote-wrap { display: grid; gap: 28px; align-items: center; background: #EEF1F5; border-radius: 22px; padding: clamp(20px, 4vw, 44px); }
+  @media (min-width: 900px) { .cp-quote-wrap { grid-template-columns: 380px 1fr; } }
+  .cp-ig { background: #fff; border-radius: 20px; max-width: 380px; width: 100%; justify-self: center; }
+  .cp-ig-h { display: flex; align-items: center; gap: 2.6cqw; padding: 4cqw; font: 800 4.2cqw/1 'Plus Jakarta Sans Variable', sans-serif; color: var(--n); }
+  .cp-ig-h i { font-style: normal; width: 9cqw; height: 9cqw; border-radius: 50%; background: var(--o); color: #fff; display: grid; place-items: center; font-size: 3.2cqw; }
+  .cp-ig-h em { margin-left: auto; font-style: normal; color: #999; }
+  .cp-quote { position: relative; display: flex; flex-direction: column; align-items: center; text-align: center; aspect-ratio: 4 / 5; background: #F3F4F6; border-top: 1.6cqw solid #2F80ED; padding: 7cqw 6cqw 0; color: var(--navy); }
+  .cp-q-a { font: 500 4.6cqw/1 'Montserrat', sans-serif; }
+  .cp-q-t { margin-top: 2cqw; font: 400 9.6cqw/1 'Instrument Serif', serif; }
+  .cp-q-hl { margin-top: 3cqw; background: #5AA8E8; color: #fff; font: 800 3.8cqw/1 'Montserrat', sans-serif; padding: 2.4cqw 4cqw; text-transform: uppercase; }
+  .cp-quote img { margin-top: 4cqw; width: 80%; aspect-ratio: 1; object-fit: contain; mix-blend-mode: multiply; }
+  .cp-q-foot { position: absolute; left: 6cqw; right: 6cqw; bottom: 4cqw; display: flex; justify-content: space-between; font: 800 3.2cqw/1 'Montserrat', sans-serif; }
+  .cp-q-foot b { background: var(--navy); color: #fff; padding: 2cqw 3cqw; border-radius: 1.4cqw; }
+  .cp-q-foot span { align-self: center; color: #3A4658; font-weight: 500; }
+  .cp-ig-f { display: flex; gap: 3cqw; padding: 4cqw; font-size: 5cqw; color: #E5392B; }
+  .cp-ig-f b { margin-left: auto; color: var(--n); }
+  .cp-quote-copy { display: grid; gap: 14px; font-size: 17px; color: rgba(11,23,48,.75); max-width: 46ch; }
+  .cp-big { font: 800 clamp(28px, 3.4vw, 42px)/1.05 'Plus Jakarta Sans Variable', sans-serif; color: #0B1730; }
+  .cp-big em { font-family: 'Instrument Serif', serif; font-weight: 400; color: #0D47A1; }
+  .cp-note { font-size: 13px; color: rgba(11,23,48,.5); }
+</style>

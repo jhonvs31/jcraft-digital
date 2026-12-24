@@ -1,0 +1,138 @@
+---
+// Plantillas de contenido para colegios (pestaña «Posts» de /educacion).
+// Inspiradas en las referencias que mandó Jhon (24 dic 2026): post de admisiones con lista de beneficios,
+// encuesta con opciones, bienvenida con palabra resaltada e historias en serie con etiquetas y fecha límite.
+// Colegio inventado (Bosque Alto); fechas de ejemplo; fotos de ejemplo hechas con IA.
+import { u } from '../lib/url';
+import '@fontsource/montserrat/latin-500.css';
+import '@fontsource/montserrat/latin-800.css';
+import '@fontsource/montserrat/latin-900.css';
+import '@fontsource/yellowtail/latin-400.css';
+const img = (f: string) => u('assets/demo-nichos/' + f);
+const materias = ['Ciencias', 'Inglés', 'Arte', 'Robótica', 'Música', 'Deporte', 'Lectura'];
+const check = 'M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z';
+---
+<div class="ep">
+  <div class="ep-row">
+    <!-- Admisiones con lista -->
+    <figure class="ep-adm">
+      <img src={img('edu-estudiante.jpg')} alt="Estudiante sonriendo con cuadernos en el campus" loading="lazy" width="800" height="1000" />
+      <span class="ep-logo">Colegio<b>Bosque Alto</b></span>
+      <span class="ep-adm-k">Asegura tu</span>
+      <span class="ep-adm-t">cupo</span>
+      <span class="ep-adm-hl">Año escolar 2027</span>
+      <ul class="ep-list">
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d={check} /></svg>Visita guiada</li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d={check} /></svg>Entrevista con la familia</li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d={check} /></svg>Proceso en línea</li>
+      </ul>
+      <span class="ep-script">Tu futuro empieza aquí</span>
+      <span class="ep-btn">Agenda tu visita →</span>
+    </figure>
+
+    <!-- Encuesta -->
+    <figure class="ep-quiz">
+      <span class="ep-logo ep-logo-c">Colegio<b>Bosque Alto</b></span>
+      <div class="ep-quiz-card">
+        <span class="ep-quiz-q">¿Qué materia esperas más este año?</span>
+        {['A. Ciencias', 'B. Arte', 'C. Inglés', 'D. Deporte'].map((o) => <label class="ep-opt"><input type="radio" name="ep-quiz" /><span>{o}</span></label>)}
+      </div>
+      <span class="ep-quiz-foot">Responde en los comentarios ↓</span>
+    </figure>
+
+    <!-- Bienvenida -->
+    <figure class="ep-wel">
+      <span class="ep-logo ep-logo-c">Colegio<b>Bosque Alto</b></span>
+      <span class="ep-wel-a">Bienvenidos a</span>
+      <span class="ep-wel-b">Bosque Alto</span>
+      <span class="ep-photo"><img src={img('edu-grupo.jpg')} alt="Estudiantes trabajando en un proyecto de ciencias en el jardín" loading="lazy" /></span>
+      <span class="ep-wel-s">Aquí se aprende haciendo: proyectos, huerta, deporte y mucha lectura.</span>
+      <span class="ep-wel-foot">Síguenos para ver la vida del colegio</span>
+    </figure>
+  </div>
+
+  <!-- Historias en serie -->
+  <div class="ep-stories">
+    <figure class="ep-st ep-st-1">
+      <span class="ep-bars"><i></i><i></i><i></i></span>
+      <span class="ep-dot">BA</span>
+      <span class="ep-st-t">Día de puertas abiertas</span>
+      <span class="ep-st-s">Trae a tu familia.<br />Te esperamos.</span>
+    </figure>
+    <figure class="ep-st ep-st-2">
+      <span class="ep-bars"><i></i><i></i><i></i></span>
+      <span class="ep-dot">BA</span>
+      <span class="ep-st-t">Lo que más nos gusta</span>
+      <span class="ep-chips">{materias.map((m, i) => <i class={`c${i % 3}`}>{m}</i>)}</span>
+    </figure>
+    <figure class="ep-st ep-st-3">
+      <span class="ep-bars"><i></i><i></i><i></i></span>
+      <span class="ep-dot">BA</span>
+      <span class="ep-st-t">Inscripciones abiertas hasta el</span>
+      <span class="ep-date">15 de febrero</span>
+      <svg class="ep-cap" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 10 2 24l30 14 24-11.2V42h4V24L32 10Zm-18 22.6V44c0 5 8 9 18 9s18-4 18-9V32.6L32 41 14 32.6Z" /></svg>
+    </figure>
+  </div>
+  <p class="ep-note">Ejemplo con un colegio inventado. Fechas de muestra y fotos de ejemplo hechas con IA.</p>
+</div>
+
+<style>
+  .ep { --g: #1F4D3A; --g2: #2F6B52; --y: #F2C14E; --paper: #F7F4EA; display: grid; gap: 22px; }
+  .ep figure { margin: 0; position: relative; overflow: hidden; container-type: inline-size; box-shadow: 0 30px 60px -36px rgba(11,23,48,.55); }
+  .ep-row { display: grid; gap: 18px; }
+  @media (min-width: 900px) { .ep-row { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  .ep-row figure { aspect-ratio: 4 / 5; border-radius: 6px; width: 100%; max-width: 420px; justify-self: center; }
+  .ep-logo { position: absolute; left: 6cqw; top: 5cqw; display: flex; flex-direction: column; font: 500 3cqw/1 'Montserrat', sans-serif; color: #fff; text-transform: uppercase; letter-spacing: .2em; }
+  .ep-logo b { font: 900 4.6cqw/1.1 'Montserrat', sans-serif; letter-spacing: 0; text-transform: none; }
+  .ep-logo-c { left: 0; right: 0; align-items: center; color: var(--g); }
+
+  .ep-adm { background: var(--g); color: #fff; }
+  .ep-adm img { position: absolute; right: -14cqw; bottom: 0; height: 100%; width: auto; max-width: none; -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 30%); mask-image: linear-gradient(90deg, transparent 0%, #000 30%); }
+  .ep-adm-k { position: absolute; left: 6cqw; top: 20cqw; font: 800 6cqw/1 'Montserrat', sans-serif; color: var(--y); text-transform: uppercase; }
+  .ep-adm-t { position: absolute; left: 6cqw; top: 26cqw; font: 900 17cqw/.9 'Montserrat', sans-serif; text-transform: uppercase; }
+  .ep-adm-hl { position: absolute; left: 6cqw; top: 43cqw; background: #fff; color: var(--g); font: 800 4cqw/1 'Montserrat', sans-serif; padding: 1.6cqw 3cqw; text-transform: uppercase; }
+  .ep-list { position: absolute; left: 6cqw; top: 54cqw; display: grid; gap: 2.6cqw; font: 800 3.6cqw/1 'Montserrat', sans-serif; }
+  .ep-list li { display: flex; align-items: center; gap: 2cqw; }
+  .ep-list svg { width: 6cqw; height: 6cqw; padding: 1cqw; border-radius: 50%; background: var(--y); fill: var(--g); }
+  .ep-script { position: absolute; right: 6cqw; bottom: 17cqw; font: 400 7cqw/1 'Yellowtail', cursive; color: var(--y); transform: rotate(-6deg); text-shadow: 0 .6cqw 2cqw rgba(0,0,0,.4); }
+  .ep-btn { position: absolute; left: 6cqw; bottom: 6cqw; background: var(--y); color: var(--g); font: 900 4cqw/1 'Montserrat', sans-serif; padding: 3cqw 5cqw; border-radius: 9999px; text-transform: uppercase; }
+
+  .ep-quiz { background: var(--paper); }
+  .ep-quiz-card { position: absolute; left: 9cqw; right: 9cqw; top: 20cqw; bottom: 16cqw; background: var(--g); border-radius: 7cqw; padding: 8cqw 7cqw; display: flex; flex-direction: column; gap: 3cqw; box-shadow: 0 3cqw 6cqw rgba(31,77,58,.3); }
+  .ep-quiz-q { font: 800 6.6cqw/1.15 'Montserrat', sans-serif; color: #fff; text-align: center; margin-bottom: 2cqw; }
+  .ep-opt { display: block; cursor: pointer; }
+  .ep-opt input { position: absolute; opacity: 0; }
+  .ep-opt span { display: block; background: #fff; color: var(--g); font: 800 4cqw/1 'Montserrat', sans-serif; padding: 3.4cqw 5cqw; border-radius: 9999px; transition: background .2s, color .2s, transform .2s; }
+  .ep-opt input:checked + span { background: var(--y); transform: scale(1.03); }
+  .ep-opt input:focus-visible + span { outline: 3px solid #00BCD4; }
+  .ep-quiz-foot { position: absolute; left: 0; right: 0; bottom: 0; background: var(--y); color: var(--g); text-align: center; font: 800 4cqw/1 'Montserrat', sans-serif; padding: 4cqw; }
+
+  .ep-wel { background: var(--y); }
+  .ep-wel-a { position: absolute; left: 0; right: 0; top: 18cqw; text-align: center; font: 500 8cqw/1 'Montserrat', sans-serif; color: var(--g); }
+  .ep-wel-b { position: absolute; left: 50%; top: 28cqw; transform: translateX(-50%); white-space: nowrap; background: var(--g); color: #fff; font: 900 9cqw/1 'Montserrat', sans-serif; padding: 1.4cqw 4cqw; }
+  .ep-photo { position: absolute; left: 9cqw; right: 9cqw; top: 44cqw; height: 46cqw; transform: rotate(-2deg); border: 2cqw solid #fff; box-shadow: 0 2cqw 5cqw rgba(0,0,0,.25); }
+  .ep-photo img { width: 100%; height: 100%; object-fit: cover; }
+  .ep-wel-s { position: absolute; left: 10cqw; right: 10cqw; top: 95cqw; text-align: center; font: 500 3.6cqw/1.35 'Montserrat', sans-serif; color: var(--g); }
+  .ep-wel-foot { position: absolute; left: 0; right: 0; bottom: 0; background: #fff; color: var(--g); text-align: center; font: 800 3.6cqw/1 'Montserrat', sans-serif; padding: 4cqw; }
+
+  .ep-stories { display: grid; gap: 16px; grid-template-columns: repeat(3, minmax(0, 220px)); justify-content: center; overflow-x: auto; }
+  .ep-st { aspect-ratio: 9 / 16; border-radius: 18px; padding: 0; color: #fff; }
+  .ep-st-1 { background: var(--g); }
+  .ep-st-2 { background: #14261E; background-image: linear-gradient(rgba(255,255,255,.06) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.06) 1px, transparent 1px); background-size: 8cqw 8cqw; }
+  .ep-st-3 { background: var(--g2); }
+  .ep-bars { position: absolute; left: 7cqw; right: 7cqw; top: 6cqw; display: flex; gap: 2cqw; }
+  .ep-bars i { flex: 1; height: 1cqw; border-radius: 2cqw; background: rgba(255,255,255,.4); }
+  .ep-st-1 .ep-bars i:nth-child(1), .ep-st-2 .ep-bars i:nth-child(-n+2), .ep-st-3 .ep-bars i { background: #fff; }
+  .ep-dot { position: absolute; left: 7cqw; top: 12cqw; width: 11cqw; height: 11cqw; border-radius: 50%; background: var(--y); color: var(--g); display: grid; place-items: center; font: 900 4cqw/1 'Montserrat', sans-serif; }
+  .ep-st-t { position: absolute; left: 8cqw; right: 8cqw; top: 30cqw; font: 900 13cqw/1.02 'Montserrat', sans-serif; text-transform: uppercase; }
+  .ep-st-s { position: absolute; left: 8cqw; bottom: 12cqw; font: 500 6cqw/1.3 'Montserrat', sans-serif; }
+  .ep-st-2 .ep-st-t, .ep-st-3 .ep-st-t { font-size: 10.5cqw; }
+  .ep-chips { position: absolute; left: 6cqw; right: 6cqw; top: 70cqw; display: flex; flex-wrap: wrap; gap: 3cqw; }
+  .ep-chips i { font: 800 6cqw/1 'Montserrat', sans-serif; font-style: normal; padding: 3cqw 4.4cqw; border-radius: 2cqw; }
+  .ep-chips .c0 { background: var(--y); color: var(--g); transform: rotate(-3deg); }
+  .ep-chips .c1 { background: #fff; color: var(--g); transform: rotate(2deg); }
+  .ep-chips .c2 { background: var(--g2); color: #fff; transform: rotate(-1deg); }
+  .ep-date { position: absolute; left: 8cqw; top: 104cqw; background: #14261E; color: var(--y); font: 900 9cqw/1 'Montserrat', sans-serif; padding: 3cqw 5cqw; border-radius: 2cqw; transform: rotate(-3deg); }
+  .ep-cap { position: absolute; right: 8cqw; bottom: 10cqw; width: 34cqw; fill: var(--y); transform: rotate(-10deg); }
+  .ep-note { font-size: 13px; color: rgba(11,23,48,.5); }
+</style>
