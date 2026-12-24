@@ -93,6 +93,37 @@ const latest = posts.filter((p) => !p.featured).slice(0, 3);
     </div>
   </div>
 
+  <!-- SECTORES -->
+  <section id="sectores" class="on-paper relative scroll-mt-16 bg-paper py-28 text-navy sm:py-36">
+    <div class="wrap">
+      <div class="flex flex-wrap items-end justify-between gap-8">
+        <div><span class="eyebrow" data-reveal>Sectores</span><Title text="Mira cómo se vería *tu negocio*" class="mt-6 max-w-3xl text-5xl sm:text-7xl" /></div>
+        <p class="max-w-md text-lg text-navy/70" data-reveal>Elige tu sector y verás ejemplos de posts, página web y herramientas pensadas para tu tipo de negocio.</p>
+      </div>
+      <div class="mt-16 grid gap-5 sm:grid-cols-2 lg:grid-cols-3" data-stagger>
+        {[
+          ['restaurantes-cali', 'Restaurantes', 'Posts que abren el apetito, web y menú dinámico.', 'assets/demo-restaurante/p-chuleta.jpg'],
+          ['turismo', 'Agencias de viajes', 'Destinos que provocan, rutas y promos de temporada.', 'assets/demo-nichos/tur-sanandres.jpg'],
+          ['belleza', 'Belleza y estética', 'Producto, tratamientos y campañas con estilo.', 'assets/demo-nichos/bel-serum.jpg'],
+          ['educacion', 'Educación', 'Admisiones, encuestas y la vida del colegio.', 'assets/demo-nichos/edu-grupo.jpg'],
+          ['construccion', 'Arquitectura e ingeniería', 'Servicios claros, obras y humor del oficio.', 'assets/demo-nichos/con-ingenieros.jpg'],
+          ['negocios-hispanos', 'Negocios hispanos en EE. UU.', 'Tu marca bien presentada en inglés y en español.', ''],
+        ].map(([href, name, line, img]) => (
+          <a href={u(href)} data-reveal style="--color-white:#fff" class="sec-card group relative flex min-h-[15rem] sm:min-h-[19rem] flex-col justify-end overflow-hidden rounded-[1.75rem] border border-white/10 bg-[#0d1b3a] p-7 text-white">
+            {img ? <img src={u(img)} alt="" loading="lazy" decoding="async" class="absolute inset-0 h-full w-full object-cover opacity-70 transition duration-700 group-hover:scale-105 group-hover:opacity-90" />
+                 : <span aria-hidden="true" class="absolute inset-0 grid place-items-center bg-[radial-gradient(circle_at_30%_20%,#2563eb_0,#0d1b3a_65%)] font-display text-8xl font-black text-white/15">EN·ES</span>}
+            <span aria-hidden="true" class="absolute inset-0 bg-gradient-to-t from-[#071029] via-[#071029]/60 to-transparent"></span>
+            <div class="relative">
+              <h3 class="text-2xl font-black sm:text-3xl">{name}</h3>
+              <p class="mt-2 text-white/80">{line}</p>
+              <span class="mt-5 inline-flex items-center gap-1.5 rounded-full bg-white px-4 py-2 text-sm font-extrabold text-navy transition group-hover:bg-cyan">Ver ejemplos <span class="transition-transform group-hover:translate-x-1" aria-hidden="true">→</span></span>
+            </div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
   <!-- PORTAFOLIO -->
   <section id="proyectos" class="on-paper scroll-mt-16 bg-paper py-28 text-navy sm:py-36">
     <div class="wrap">
