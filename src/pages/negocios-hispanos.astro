@@ -1,6 +1,12 @@
 ---
 import NichoPage, { type Nicho } from '../components/NichoPage.astro';
 // Nicho B del plan 2027: negocios hispanos en Estados Unidos.
+
+// Precio del paquete «Launch en 14 días», en dólares: el mismo del Arranque
+// de Colombia ($99.000) al cambio (TRM del 22 dic 2026, $3.405,82). Si se deja
+// en null, la página vuelve a decir que el precio se confirma en el diagnóstico.
+const precioUSD: number | null = 29;
+const precioTexto = precioUSD ? `USD ${precioUSD}` : null;
 const n: Nicho = {
   slug: 'negocios-hispanos',
   seoTitle: 'Marketing bilingüe para negocios hispanos en EE. UU. | JCraft Digital',
@@ -17,9 +23,11 @@ const n: Nicho = {
   ],
   entry: {
     name: 'Launch en 14 días',
-    when: 'Precio fijo en dólares, sin mensualidad',
+    when: precioTexto ? `${precioTexto} · pago único, sin mensualidad` : 'Precio fijo en dólares, sin mensualidad',
     items: ['Página web de una sección en inglés y español', 'Perfil de Google Business al día', '6 piezas para redes en los dos idiomas', 'Botón de WhatsApp o llamada'],
-    note: 'Te confirmamos el precio en dólares en el diagnóstico gratuito, antes de empezar.',
+    note: precioTexto
+      ? `Un solo pago de ${precioTexto}. Antes de empezar hacemos un diagnóstico gratis por videollamada.`
+      : 'Te confirmamos el precio en dólares en el diagnóstico gratuito, antes de empezar.',
   },
   monthlyPlan: 'Plus',
   cases: ['ehrlich-naparstek', 'hr-unlimited'],
@@ -29,7 +37,7 @@ const n: Nicho = {
     { q: '¿Cómo se paga?', a: 'En dólares. El medio de pago lo acordamos en el diagnóstico.' },
     { q: '¿En qué idioma nos comunicamos?', a: 'En español o en inglés, como prefieras.' },
   ],
-  waText: 'Hola JCraft, tengo un negocio en Estados Unidos y vi la página para negocios hispanos. ¿Me cuentan cómo funciona el Launch en 14 días?',
+  waText: `Hola JCraft, tengo un negocio en Estados Unidos y vi la página para negocios hispanos. ¿Me cuentan cómo funciona el Launch en 14 días${precioTexto ? ` de ${precioTexto}` : ''}?`,
   area: 'United States',
 };
 ---
