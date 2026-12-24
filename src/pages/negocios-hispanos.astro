@@ -2,10 +2,9 @@
 import NichoPage, { type Nicho } from '../components/NichoPage.astro';
 // Nicho B del plan 2027: negocios hispanos en Estados Unidos.
 
-// Precio del paquete «Launch en 14 días», en dólares: el mismo del Arranque
-// de Colombia ($99.000) al cambio (TRM del 22 dic 2026, $3.405,82). Si se deja
-// en null, la página vuelve a decir que el precio se confirma en el diagnóstico.
-const precioUSD: number | null = 29;
+// Precio del paquete «Launch en 14 días», en dólares (lo fijó Jhon el 24 dic 2026).
+// Si se deja en null, la página vuelve a decir que el precio se confirma en el diagnóstico.
+const precioUSD: number | null = 50;
 const precioTexto = precioUSD ? `USD ${precioUSD}` : null;
 const n: Nicho = {
   slug: 'negocios-hispanos',
