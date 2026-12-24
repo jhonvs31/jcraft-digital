@@ -452,11 +452,13 @@ collections:
             label_singular: testimonio
             widget: list
             required: false
-            hint: 'Solo testimonios reales y con permiso del cliente.'
-            summary: '{{nombre}}'
+            hint: 'Solo testimonios reales y con permiso del cliente. Cada cliente del portafolio ya tiene su espacio: pega lo que dijo, pon su nombre y desmarca «Pendiente».'
+            summary: '{{cliente}} · {{nombre}}'
             fields:
-              - { name: texto, label: Lo que dijo, widget: text }
-              - { name: nombre, label: Nombre, widget: string }
+              - { name: cliente, label: Cliente del portafolio, widget: relation, collection: portafolio, search_fields: [name], value_field: slug, display_fields: [name], required: false, hint: 'Si lo eliges, el testimonio también se muestra en la página de su caso.' }
+              - { name: pendiente, label: Pendiente (aún no lo tenemos), widget: boolean, default: true, required: false, hint: 'Mientras esté marcado, no se publica.' }
+              - { name: texto, label: Lo que dijo, widget: text, required: false, hint: 'Sus palabras tal cual, sin retocar el sentido.' }
+              - { name: nombre, label: Nombre, widget: string, required: false }
               - { name: cargo, label: Cargo y negocio, widget: string, required: false, hint: 'Ej.: «Gerente, Caracolí Pastelería».' }
               - { name: estrellas, label: Estrellas, widget: number, value_type: int, min: 1, max: 5, default: 5 }
 

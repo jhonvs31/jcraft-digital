@@ -1,4 +1,29 @@
 {
   "mostrar": false,
-  "testimonios": []
+  "testimonios": [
+    {
+      "cliente": "caracoli",
+      "pendiente": true,
+      "texto": "",
+      "nombre": "",
+      "cargo": "[Cargo], Caracolí Pastelería",
+      "estrellas": 5
+    },
+    {
+      "cliente": "ibvc-momentum",
+      "pendiente": true,
+      "texto": "",
+      "nombre": "",
+      "cargo": "[Cargo], IbVC Momentum",
+      "estrellas": 5
+    },
+    {
+      "cliente": "pasaporte-al-mundo",
+      "pendiente": true,
+      "texto": "",
+      "nombre": "",
+      "cargo": "[Cargo], Pasaporte al Mundo Turismo",
+      "estrellas": 5
+    }
+  ]
 }
