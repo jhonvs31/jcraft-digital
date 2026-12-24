@@ -88,10 +88,19 @@ const clientes = portfolio.filter((p) => !p.propuesta);
 const clientCount = clientes.length;
 const countries = new Set(clientes.map((p) => (p.place.includes('México') ? 'México' : p.place.includes('Estados Unidos') ? 'Estados Unidos' : 'Colombia'))).size;
 
+// Testimonios: cada cliente real tiene un espacio en el panel. Un espacio marcado como pendiente,
+// o sin texto o sin nombre, nunca se publica. Solo van a la web los testimonios reales y con permiso.
+type Testimonio = { cliente?: string; pendiente?: boolean; texto?: string; nombre?: string; cargo?: string; estrellas?: number };
+const testimoniosPublicados = (testimoniosData.testimonios as Testimonio[])
+  .filter((t) => !t.pendiente && t.texto?.trim() && t.nombre?.trim())
+  .map((t) => ({ ...t, texto: t.texto!.trim(), nombre: t.nombre!.trim() }));
+// Testimonio publicado de un cliente del portafolio, para mostrarlo en su caso.
+export const testimonioDe = (slug: string) => (testimoniosData.mostrar ? testimoniosPublicados.find((t) => t.cliente === slug) : undefined);
+
 export const claims = {
   show: true,
   // Testimonios: solo reales y con permiso del cliente. Se muestran cuando están activados en el panel y hay al menos uno.
-  showTestimonials: testimoniosData.mostrar && testimoniosData.testimonios.length > 0,
+  showTestimonials: testimoniosData.mostrar && testimoniosPublicados.length > 0,
   clients: clientCount,
   stats: [
     { value: clientCount, suffix: '', label: 'Clientes en el portafolio' },
@@ -102,11 +111,11 @@ export const claims = {
     { value: clientCount, suffix: '', label: 'Clientes atendidos' },
     { value: countries, suffix: '', label: 'Países atendidos' },
   ],
-  testimonials: testimoniosData.testimonios.map((t: { texto: string; nombre: string; cargo?: string; estrellas?: number }) => ({
+  testimonials: testimoniosPublicados.map((t) => ({
     stars: t.estrellas ?? 5, text: t.texto, name: t.nombre, role: t.cargo ?? '',
     initials: t.nombre.split(/\s+/).filter(Boolean).slice(0, 2).map((w) => w[0]).join('').toUpperCase(),
   })),
-  contactQuotes: testimoniosData.testimonios.slice(0, 3).map((t: { texto: string; nombre: string }) => ({ text: t.texto, who: t.nombre })),
+  contactQuotes: testimoniosPublicados.slice(0, 3).map((t) => ({ text: t.texto, who: t.nombre })),
   responseTime: paginaContacto.respuesta,
 };
 

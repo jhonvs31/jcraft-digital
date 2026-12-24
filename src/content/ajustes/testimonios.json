@@ -1,4 +1,85 @@
 {
   "mostrar": false,
-  "testimonios": []
+  "testimonios": [
+    {
+      "cliente": "aspaen",
+      "pendiente": true,
+      "texto": "",
+      "nombre": "",
+      "cargo": "[Cargo], Colegios Juanambú, Tacurí, Tayana y Entrevalles",
+      "estrellas": 5
+    },
+    {
+      "cliente": "caracoli",
+      "pendiente": true,
+      "texto": "",
+      "nombre": "",
+      "cargo": "[Cargo], Caracolí Pastelería",
+      "estrellas": 5
+    },
+    {
+      "cliente": "cedecur",
+      "pendiente": true,
+      "texto": "",
+      "nombre": "",
+      "cargo": "[Cargo], Cedecur",
+      "estrellas": 5
+    },
+    {
+      "cliente": "ehrlich-naparstek",
+      "pendiente": true,
+      "texto": "",
+      "nombre": "",
+      "cargo": "[Cargo], Ehrlich & Naparstek",
+      "estrellas": 5
+    },
+    {
+      "cliente": "hr-unlimited",
+      "pendiente": true,
+      "texto": "",
+      "nombre": "",
+      "cargo": "[Cargo], HR Unlimited Builders",
+      "estrellas": 5
+    },
+    {
+      "cliente": "ibvc-momentum",
+      "pendiente": true,
+      "texto": "",
+      "nombre": "",
+      "cargo": "[Cargo], IbVC Momentum",
+      "estrellas": 5
+    },
+    {
+      "cliente": "oh-lala-beauty-bar",
+      "pendiente": true,
+      "texto": "",
+      "nombre": "",
+      "cargo": "[Cargo], Oh Lala Beauty Bar",
+      "estrellas": 5
+    },
+    {
+      "cliente": "pasaporte-al-mundo",
+      "pendiente": true,
+      "texto": "",
+      "nombre": "",
+      "cargo": "[Cargo], Pasaporte al Mundo Turismo",
+      "estrellas": 5
+    },
+    {
+      "cliente": "siamco",
+      "pendiente": true,
+      "texto": "",
+      "nombre": "",
+      "cargo": "[Cargo], Siamco Ingeniería",
+      "estrellas": 5
+    },
+    {
+      "cliente": "ya-me-fui",
+      "pendiente": true,
+      "texto": "",
+      "nombre": "",
+      "cargo": "[Cargo], Ya Me Fui",
+      "estrellas": 5
+    }
+  ]
 }

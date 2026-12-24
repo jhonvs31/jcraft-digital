@@ -2,6 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import { studies, offers } from '../../data/growth';
 import { u, wa } from '../../lib/url';
+import { testimonioDe } from '../../data/site';
 export function getStaticPaths() {
   return studies.map(study => ({params:{slug:study.slug}, props:{study}}));
 }
@@ -9,6 +10,7 @@ const { study } = Astro.props;
 const p = study.project;
 const images = [...(p.web ?? []), ...(p.posts ?? [])];
 const page = 'casos/'+p.slug;
+const quote = testimonioDe(p.slug);
 const message = `Hola JCraft, vi el proyecto de ${p.name}. Me interesa algo similar para mi negocio.`;
 const service = offers.find(o => o.slug === study.service)!;
 const schema = [{'@type':'CreativeWork',name:p.name, description:p.text, creator:{'@id':new URL(u('#org'),Astro.site).href}, image:images.map(i=>new URL(u(i.src),Astro.site).href)}];
@@ -22,6 +24,13 @@ const schema = [{'@type':'CreativeWork',name:p.name, description:p.text, creator
       <section class="card-paper p-8"><h2 class="mb-4 text-2xl text-blue">El reto</h2><p class="text-xl">{study.challenge}</p></section>
       <section class="rounded-3xl bg-navy p-8 text-white"><h2 class="mb-4 text-2xl text-cyan">Lo que entregamos</h2><p class="text-xl">{study.outcome}</p></section>
     </div>
+    {quote && (
+      <figure class="mt-6 rounded-3xl border border-navy/15 p-8" data-reveal>
+        <div class="text-blue" aria-label={`${quote.estrellas ?? 5} de 5 estrellas`}>{'★'.repeat(quote.estrellas ?? 5)}</div>
+        <blockquote class="mt-4 text-2xl">“{quote.texto}”</blockquote>
+        <figcaption class="mt-5 text-sm font-bold text-navy/70">— {quote.nombre}{quote.cargo ? `, ${quote.cargo}` : ''}</figcaption>
+      </figure>
+    )}
     <div data-home-consent></div>
     <section class="my-16 grid gap-10 lg:grid-cols-[1fr_1.35fr]">
       <div><h2 class="text-4xl">Cómo lo hicimos</h2>
