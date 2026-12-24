@@ -1,6 +1,7 @@
 ---
 import NichoPage, { type Nicho } from '../components/NichoPage.astro';
 import NichoShowcase, { type Showcase } from '../components/NichoShowcase.astro';
+import BellezaPosts from '../components/BellezaPosts.astro';
 // Nicho del plan 2027 tomado del portafolio. Marca del ejemplo inventada; fotos de ejemplo hechas con IA.
 const n: Nicho = {
   "slug": "belleza",
@@ -207,5 +208,7 @@ const s: Showcase = {
 };
 ---
 <NichoPage n={n}>
-  <NichoShowcase slot="demo" s={s} />
+  <NichoShowcase slot="demo" s={s}>
+    <BellezaPosts slot="posts" />
+  </NichoShowcase>
 </NichoPage>

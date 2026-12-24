@@ -1,0 +1,125 @@
+---
+// Plantillas de contenido para agencias de viajes (pestaña «Posts» de /turismo).
+// Inspiradas en las referencias que mandó Jhon (24 dic 2026): feed claro con título en azul y subtítulo espaciado,
+// pines de mapa con ruta de avión, historia vertical y promo con el destino en grande.
+// Agencia inventada (Rumbo Caribe); destinos reales de Colombia; fotos de ejemplo hechas con IA.
+import { u } from '../lib/url';
+import '@fontsource/montserrat/latin-500.css';
+import '@fontsource/montserrat/latin-800.css';
+import '@fontsource/montserrat/latin-900.css';
+import '@fontsource/great-vibes/latin-400.css';
+import '@fontsource/anton/latin-400.css';
+const img = (f: string) => u('assets/demo-nichos/' + f);
+const feed = [
+  { f: 'tur-sanandres.jpg', a: 'Isla', b: 'San Andrés', pill: 'Plan 5 días', place: 'San Andrés' },
+  { f: 'tur-cocora.jpg', a: 'Valle de', b: 'Cocora', pill: 'Ideal en familia', place: 'Salento, Quindío' },
+  { f: 'tur-penol.jpg', a: 'Piedra del', b: 'Peñol', pill: 'Plan de fin de semana', place: 'Guatapé, Antioquia' },
+  { f: 'tur-tayrona.jpg', a: 'Parque', b: 'Tayrona', pill: 'Naturaleza pura', place: 'Santa Marta' },
+];
+const pin = 'M12 2C8.1 2 5 5.1 5 9c0 5.2 7 13 7 13s7-7.8 7-13c0-3.9-3.1-7-7-7Zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5Z';
+---
+<div class="tp">
+  <div class="tp-feed">
+    {feed.map((p) => (
+      <figure class="tp-card">
+        <img src={img(p.f)} alt={`${p.a} ${p.b}`} loading="lazy" width="800" height="1000" />
+        <figcaption>
+          <span class="tp-script">Viaja con Rumbo Caribe</span>
+          <span class="tp-t">{p.b}</span>
+          <span class="tp-s">{p.a}</span>
+          <span class="tp-pill">{p.pill}</span>
+        </figcaption>
+        <span class="tp-foot"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d={pin} /></svg>{p.place}</span><span>#rumbocaribe</span></span>
+      </figure>
+    ))}
+  </div>
+
+  <div class="tp-row">
+    <!-- Pines de mapa con ruta -->
+    <figure class="tp-pins">
+      <span class="tp-pins-script">Explora tu</span>
+      <span class="tp-pins-t">próximo destino</span>
+      <svg class="tp-route" viewBox="0 0 100 60" aria-hidden="true" preserveAspectRatio="none"><path d="M6 46 C 24 8, 46 62, 64 26 S 90 12, 96 6" /></svg>
+      <span class="tp-plane" aria-hidden="true">✈</span>
+      <div class="tp-pinrow">
+        <span class="tp-pin tp-pin-1"><img src={img('tur-cocora.jpg')} alt="Valle de Cocora" loading="lazy" /></span>
+        <span class="tp-pin tp-pin-2"><img src={img('tur-sanandres.jpg')} alt="San Andrés" loading="lazy" /></span>
+        <span class="tp-pin tp-pin-3"><img src={img('tur-penol.jpg')} alt="Guatapé" loading="lazy" /></span>
+      </div>
+      <span class="tp-book">Reserva ya</span>
+      <span class="tp-strip"><b>Escríbenos por WhatsApp</b><i>rumbocaribe.co</i></span>
+    </figure>
+
+    <!-- Historia vertical -->
+    <figure class="tp-story">
+      <img src={img('tur-tayrona.jpg')} alt="Playa del Parque Tayrona" loading="lazy" />
+      <span class="tp-story-t">Playa</span>
+      <span class="tp-story-s">Caribe</span>
+      <span class="tp-story-tag">Cupos<br /><b>enero</b></span>
+      <span class="tp-story-cta">Escríbenos por WhatsApp ↑</span>
+    </figure>
+
+    <!-- Promo con el destino en grande -->
+    <figure class="tp-promo">
+      <span class="tp-promo-t">Cartagena</span>
+      <span class="tp-promo-bar">4 días · 3 noches · Plan en pareja</span>
+      <span class="tp-polaroid tp-pol-1" style={`background-image:url(${img('turismo-pano.jpg')})`}></span>
+      <span class="tp-polaroid tp-pol-2" style={`background-image:url(${img('turismo-pano.jpg')})`}></span>
+      <span class="tp-promo-box">Incluye<br /><b>vuelo, hotel<br />y traslados</b></span>
+      <span class="tp-promo-cta"><b>¡Reserva ya!</b><span>WhatsApp · rumbocaribe.co</span></span>
+    </figure>
+  </div>
+  <p class="tp-note">Ejemplo con una agencia inventada. Cupos y lo que incluye cada plan son de muestra.</p>
+</div>
+
+<style>
+  .tp { --blue: #10308F; --teal: #00707F; --yel: #FFE45C; display: grid; gap: 22px; }
+  .tp figure { margin: 0; position: relative; overflow: hidden; container-type: inline-size; box-shadow: 0 30px 60px -36px rgba(11,23,48,.55); }
+  .tp-feed { display: grid; gap: 16px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  @media (min-width: 1000px) { .tp-feed { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+  .tp-card { aspect-ratio: 4 / 5; background: #fff; border-radius: 6px; }
+  .tp-card img { position: absolute; inset: 0 0 9% 0; width: 100%; height: 91%; object-fit: cover; }
+  .tp-card figcaption { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; text-align: center; padding-top: 5cqw; background: linear-gradient(180deg, #fff 0%, rgba(255,255,255,.85) 26%, rgba(255,255,255,0) 46%); }
+  .tp-script { font: 400 6cqw/1 'Great Vibes', cursive; color: var(--blue); margin-bottom: 3cqw; }
+  .tp-t { font: 900 12.5cqw/.95 'Montserrat', sans-serif; color: var(--blue); text-transform: uppercase; letter-spacing: -.01em; }
+  .tp-s { font: 500 6cqw/1.2 'Montserrat', sans-serif; color: var(--blue); text-transform: uppercase; letter-spacing: .32em; margin-top: 1cqw; }
+  .tp-pill { margin-top: 3cqw; background: var(--yel); color: var(--blue); font: 800 3.4cqw/1 'Montserrat', sans-serif; padding: 1.6cqw 3.6cqw; border-radius: 9999px; text-transform: uppercase; }
+  .tp-foot { position: absolute; left: 0; right: 0; bottom: 0; height: 9%; background: #fff; display: flex; align-items: center; justify-content: space-between; padding: 0 4cqw; font: 800 3.2cqw/1 'Montserrat', sans-serif; color: #0B1730; }
+  .tp-foot span { display: inline-flex; align-items: center; gap: 1.4cqw; }
+  .tp-foot svg { width: 4cqw; height: 4cqw; fill: var(--blue); }
+
+  .tp-row { display: grid; gap: 18px; align-items: center; justify-items: center; }
+  @media (min-width: 1000px) { .tp-row { grid-template-columns: 1fr 0.58fr 1fr; } }
+  .tp-pins { width: 100%; max-width: 420px; aspect-ratio: 1; border-radius: 6px; background: linear-gradient(160deg, #fff 0%, #EAF6F8 100%); display: flex; flex-direction: column; align-items: center; padding-top: 7cqw; }
+  .tp-pins-script { font: 400 9cqw/1 'Great Vibes', cursive; color: var(--teal); }
+  .tp-pins-t { font: 400 11cqw/1 'Anton', sans-serif; color: #0B3B45; text-transform: uppercase; }
+  .tp-route { position: absolute; left: 6cqw; right: 6cqw; top: 30cqw; width: 88cqw; height: 46cqw; fill: none; stroke: #0B3B45; stroke-width: .6; stroke-dasharray: 2 2; opacity: .55; }
+  .tp-plane { position: absolute; right: 6cqw; top: 26cqw; font-size: 7cqw; color: #0B3B45; transform: rotate(-20deg); }
+  .tp-pinrow { position: relative; display: flex; gap: 5cqw; margin-top: 9cqw; }
+  .tp-pin { position: relative; width: 22cqw; aspect-ratio: 1; border-radius: 50% 50% 50% 0; transform: rotate(-45deg); overflow: hidden; border: 1.4cqw solid #fff; box-shadow: 0 2cqw 4cqw rgba(0,0,0,.25); }
+  .tp-pin img { position: absolute; left: 50%; top: 50%; width: 150%; height: 150%; object-fit: cover; transform: translate(-50%, -50%) rotate(45deg); }
+  .tp-pin-2 { width: 27cqw; margin-top: -5cqw; }
+  .tp-book { margin-top: 9cqw; background: #E5392B; color: #fff; font: 800 3.8cqw/1 'Montserrat', sans-serif; text-transform: uppercase; padding: 2.6cqw 6cqw; border-radius: 9999px; }
+  .tp-strip { position: absolute; left: 0; right: 0; bottom: 0; display: flex; gap: 2cqw; align-items: center; padding: 3cqw 5cqw; font: 500 3.2cqw/1 'Montserrat', sans-serif; color: #0B3B45; }
+  .tp-strip i { margin-left: auto; font-style: normal; font-weight: 800; }
+
+  .tp-story { width: 100%; max-width: 250px; aspect-ratio: 9 / 16; border-radius: 6px; border: 6px solid var(--teal); }
+  .tp-story img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .tp-story-t { position: absolute; left: 0; right: 0; top: 8cqw; text-align: center; font: 400 26cqw/1 'Anton', sans-serif; color: #0B3B45; text-transform: uppercase; }
+  .tp-story-s { position: absolute; left: 0; right: 0; top: 34cqw; text-align: center; font: 400 15cqw/1 'Great Vibes', cursive; color: var(--teal); }
+  .tp-story-tag { position: absolute; right: 6cqw; top: 82cqw; text-align: right; font: 800 6cqw/1 'Montserrat', sans-serif; color: #fff; text-transform: uppercase; text-shadow: 0 1cqw 3cqw rgba(0,0,0,.4); }
+  .tp-story-tag b { font-size: 12cqw; color: var(--yel); }
+  .tp-story-cta { position: absolute; left: 8cqw; right: 8cqw; bottom: 8cqw; text-align: center; background: #fff; color: #0B3B45; font: 800 4.6cqw/1 'Montserrat', sans-serif; padding: 4cqw; border-radius: 9999px; }
+
+  .tp-promo { width: 100%; max-width: 420px; aspect-ratio: 1; border-radius: 6px; background: linear-gradient(170deg, #0E5AA7 0%, #1B8FD1 70%, #9AD9EA 100%); }
+  .tp-promo-t { position: absolute; left: 0; right: 0; top: 4cqw; text-align: center; font: 900 14cqw/1 'Montserrat', sans-serif; color: #fff; text-transform: uppercase; letter-spacing: -.02em; }
+  .tp-promo-bar { position: absolute; left: 10cqw; right: 10cqw; top: 22cqw; text-align: center; background: #0B1F4D; color: #fff; font: 800 3.6cqw/1 'Montserrat', sans-serif; text-transform: uppercase; padding: 2.4cqw; border-radius: 1.6cqw; }
+  .tp-polaroid { position: absolute; width: 40cqw; height: 34cqw; border: 2cqw solid #fff; border-bottom-width: 6cqw; background-size: 300% auto; box-shadow: 0 2cqw 5cqw rgba(0,0,0,.35); }
+  .tp-pol-1 { left: 6cqw; top: 36cqw; transform: rotate(-7deg); background-position: 0% 50%; }
+  .tp-pol-2 { left: 36cqw; top: 42cqw; transform: rotate(6deg); background-position: 100% 50%; }
+  .tp-promo-box { position: absolute; right: 4cqw; top: 40cqw; width: 26cqw; background: #E5392B; color: #fff; padding: 3cqw; font: 500 3.4cqw/1.25 'Montserrat', sans-serif; transform: rotate(3deg); box-shadow: 0 2cqw 4cqw rgba(0,0,0,.3); }
+  .tp-promo-box b { font-weight: 800; font-size: 4cqw; }
+  .tp-promo-cta { position: absolute; left: 0; right: 0; bottom: 0; display: flex; align-items: center; justify-content: space-between; background: #0B1F4D; color: #fff; padding: 3.4cqw 5cqw; font: 500 3.2cqw/1 'Montserrat', sans-serif; }
+  .tp-promo-cta b { background: #E5392B; padding: 2cqw 3.4cqw; font: 900 4cqw/1 'Montserrat', sans-serif; text-transform: uppercase; }
+  .tp-note { font-size: 13px; color: rgba(11,23,48,.5); }
+</style>

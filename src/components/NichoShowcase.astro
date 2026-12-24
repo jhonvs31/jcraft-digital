@@ -3,6 +3,8 @@
 // que arma el mensaje de WhatsApp. Cada marca es inventada y lo dice en pantalla; las fotos son de ejemplo hechas con IA.
 // La lógica va en public/assets/js/nicho-demo.js (la CSP no permite scripts en línea).
 import { u } from '../lib/url';
+import '@fontsource/instrument-serif/latin-400.css';
+import '@fontsource/instrument-serif/latin-400-italic.css';
 import '@fontsource/anton/latin-400.css';
 import '@fontsource/bagel-fat-one/latin-400.css';
 import '@fontsource/yellowtail/latin-400.css';
@@ -22,6 +24,7 @@ const img = (f: string) => u('assets/demo-nichos/' + f);
 const vars = `--bg:${s.c.bg};--ink:${s.c.ink};--ac:${s.c.accent};--soft:${s.c.soft};--on:${s.c.on}`;
 const fontClass = 'nd-f-' + s.font;
 const parts = s.title.split(/\*(.+?)\*/);
+const hasPosts = Astro.slots.has('posts'); // pestaña extra con plantillas propias del nicho (p. ej. turismo)
 ---
 <section class={`nd wrap py-20 sm:py-28 ${fontClass}`} id="ejemplo" data-nd style={vars}>
   <p class="eyebrow">Ejemplo</p>
@@ -29,14 +32,21 @@ const parts = s.title.split(/\*(.+?)\*/);
   <p class="mt-5 max-w-2xl text-lg text-navy/70">{s.intro} <b>{s.brand}</b> es una marca inventada para el ejemplo; con la tuya usamos tus fotos, tu logo y tus colores.</p>
 
   <div class="nd-tabs mt-10" role="tablist" aria-label="Partes del ejemplo">
-    <button role="tab" aria-selected="true" aria-controls={`${s.id}-car`} data-nd-tab>Carrusel</button>
+    {hasPosts && <button role="tab" aria-selected="true" aria-controls={`${s.id}-posts`} data-nd-tab>Posts</button>}
+    <button role="tab" aria-selected={hasPosts ? 'false' : 'true'} aria-controls={`${s.id}-car`} data-nd-tab tabindex={hasPosts ? '-1' : undefined}>Carrusel</button>
     <button role="tab" aria-selected="false" aria-controls={`${s.id}-ba`} data-nd-tab tabindex="-1">Antes y después</button>
     <button role="tab" aria-selected="false" aria-controls={`${s.id}-web`} data-nd-tab tabindex="-1">Página web</button>
     <button role="tab" aria-selected="false" aria-controls={`${s.id}-tool`} data-nd-tab tabindex="-1">{s.tool.tab}</button>
   </div>
 
   <!-- Carrusel panorámico: una sola foto atraviesa las tres primeras láminas -->
-  <div class="nd-panel" role="tabpanel" id={`${s.id}-car`}>
+  {hasPosts && (
+    <div class="nd-panel" role="tabpanel" id={`${s.id}-posts`}>
+      <slot name="posts" />
+    </div>
+  )}
+
+  <div class="nd-panel" role="tabpanel" id={`${s.id}-car`} hidden={hasPosts}>
     <div class="car" tabindex="0" aria-label="Carrusel de ejemplo, desliza para ver las láminas">
       {s.carousel.slides.map((sl, i) => (
         <div class="car-s" style={`background-image:url(${img(s.carousel.img)});background-position:${i * 50}% 50%`}>
