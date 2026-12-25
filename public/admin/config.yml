@@ -358,7 +358,7 @@ collections:
           - { name: web, label: Dominio (pie de página), widget: string }
           - { name: location, label: Ubicación, widget: string }
           - { name: hours, label: Horario, label_singular: línea, widget: list, field: { name: line, label: Línea, widget: string } }
-          - { name: agenda, label: Enlace de citas de Google Calendar, widget: string, required: false, hint: 'Pega aquí el enlace de tu página de citas de Google Calendar (empieza por https://calendar.app.google/ o https://calendar.google.com/calendar/appointments/). Vacío: /agendar muestra WhatsApp.' }
+          - { name: agenda, label: Enlace de citas de Google Calendar, widget: string, required: false, hint: 'Enlace largo de tu agenda de citas (https://calendar.google.com/calendar/appointments/schedules/…): se ve dentro de la página. El enlace corto (calendar.app.google) sale como botón. Vacío: /agendar ofrece WhatsApp.' }
 
       - name: precios
         label: Precios y planes
