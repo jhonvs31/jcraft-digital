@@ -21,7 +21,7 @@ const mobile = [...nav, { href: 'contacto.html', label: 'Contacto' }];
       </a>
       <nav aria-label="Principal" class="hdr-nav" data-hdr-nav>
         <span class="hdr-pill" aria-hidden="true" data-hdr-pill></span>
-        {nav.slice(1).map((l) => (
+        {mobile.slice(1).map((l) => (
           <a href={u(l.href)} aria-current={isActive(l.href) ? 'page' : undefined} class="hdr-link">{l.label}</a>
         ))}
       </nav>
@@ -30,8 +30,8 @@ const mobile = [...nav, { href: 'contacto.html', label: 'Contacto' }];
           <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2.5" /><path d="M8 11V7a4 4 0 0 1 8 0v4" /></svg>
           Portal
         </a>
-        <a href={u('contacto.html')} class="btn btn-primary hdr-cta !py-3" data-magnetic>
-          <span class="hdr-dot" aria-hidden="true"></span>Hablemos
+        <a href={u('agendar.html')} class="btn btn-primary hdr-cta !py-3" data-magnetic>
+          <span class="hdr-dot" aria-hidden="true"></span><span class="whitespace-nowrap">Agendar<span class="hidden xl:inline"> llamada</span></span>
           <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="hdr-arrow"><path d="M7 17 17 7M8 7h9v9" /></svg>
         </a>
       </div>
@@ -56,7 +56,8 @@ const mobile = [...nav, { href: 'contacto.html', label: 'Contacto' }];
       </a>
     ))}
     <div data-menu-link class="mt-10 flex flex-wrap gap-3">
-      <a href={wa('Hola! Quiero una consulta gratuita.')} target="_blank" rel="noopener" class="btn btn-primary">WhatsApp</a>
+      <a href={u('agendar.html')} class="btn btn-primary">Agendar llamada</a>
+      <a href={wa('Hola! Quiero una consulta gratuita.')} target="_blank" rel="noopener" class="btn btn-ghost">WhatsApp</a>
       <a href={contact.instagram} target="_blank" rel="noopener" class="btn btn-ghost">Instagram</a>
       <a href={u('portal/acceso.html')} class="btn btn-ghost"><span aria-hidden="true">🔒</span> Portal de clientes</a>
     </div>

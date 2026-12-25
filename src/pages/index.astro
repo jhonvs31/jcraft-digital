@@ -42,7 +42,7 @@ const latest = posts.filter((p) => !p.featured).slice(0, 3);
         <p class="hero-in mt-8 max-w-xl text-lg text-white/70 sm:text-xl" style="--d:350ms">{home.subtitulo}</p>
         <div class="hero-actions hero-in mt-10 flex flex-wrap gap-4" style="--d:480ms">
           <a href={u('contacto.html')} data-diag-open class="btn btn-primary" data-magnetic>Diagnóstico gratuito <span aria-hidden="true">→</span></a>
-          <a href="#proyectos" class="btn btn-ghost" data-magnetic>Ver proyectos reales</a>
+          <a href={u('agendar.html')} class="btn btn-ghost" data-magnetic>Agendar llamada de 30 min</a>
         </div>
         <a href={u('test.html')} data-quiz-open class="hero-in qz-hero-link group mt-6" style="--d:540ms"><span class="qz-hero-dot" aria-hidden="true">🧪</span><span><b>¿No sabes qué necesitas?</b> Haz el test gratis en 60 segundos</span><span class="transition-transform group-hover:translate-x-1" aria-hidden="true">→</span></a>
         <div data-home-consent></div>

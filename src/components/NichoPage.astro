@@ -41,6 +41,7 @@ const schema = [
         {n.altLine && <p class="hero-in mt-3 max-w-xl text-base text-navy/55 italic" style="--d:360ms" lang="en">{n.altLine}</p>}
         <div class="hero-in mt-8 flex flex-wrap gap-3" style="--d:420ms">
           <a class="btn btn-primary" href={wa(n.waText)} target="_blank" rel="noopener" data-magnetic>Hablemos por WhatsApp →</a>
+          <a class="btn btn-ghost" href={u('agendar.html')}>Agendar llamada de 30 min</a>
           <a class="btn btn-ghost" href={u('anuncios-gratis')}>Ver anuncios con mi marca, gratis</a>
         </div>
       </div>
@@ -102,5 +103,6 @@ const schema = [
     <Title text="Empecemos por una *conversación*" class="text-4xl sm:text-6xl" />
     <p class="mx-auto mt-5 max-w-xl text-lg text-navy/70">Te respondemos Jhon o Cata, no un robot. Cuéntanos qué vendes y te decimos por dónde empezar.</p>
     <a class="btn btn-primary mt-8" href={wa(n.waText)} target="_blank" rel="noopener">Escribir por WhatsApp →</a>
+    <a class="btn btn-ghost mt-8 sm:ml-3" href={u('agendar.html')}>Agendar llamada</a>
   </section>
 </Base>

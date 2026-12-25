@@ -11,6 +11,14 @@
       "destacado": true
     },
     {
+      "tipo": "pagina",
+      "icono": "📅",
+      "titulo": "Agenda una llamada de 30 min",
+      "subtitulo": "Gratis · por Google Meet",
+      "valor": "/agendar",
+      "destacado": false
+    },
+    {
       "tipo": "test",
       "icono": "🧪",
       "titulo": "Test: ¿qué necesita tu negocio?",
