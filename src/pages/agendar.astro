@@ -1,0 +1,48 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import { contact } from '../data/site';
+import { wa } from '../lib/url';
+// Acepta el enlace corto (calendar.app.google) o el largo de Google Calendar.
+const raw = ((contact as any).agenda || '').trim();
+const isGoogle = /^https:\/\/(calendar\.app\.google|calendar\.google\.com)\//.test(raw);
+const embed = raw.includes('calendar.google.com/calendar/appointments/')
+  ? raw + (raw.includes('?') ? '&' : '?') + 'gv=true'
+  : '';
+const steps = [
+  ['Elige un horario', 'Ves los espacios libres de 30 minutos en tu hora local.'],
+  ['Deja tus datos', 'Nombre y correo. Si quieres, cuéntanos de tu negocio.'],
+  ['Recibe el enlace de Meet', 'Te llega la invitación a tu correo y queda en tu calendario.'],
+];
+---
+<Base title="Agenda una llamada de 30 minutos | JCraft Digital" description="Reserva una videollamada gratuita de 30 minutos por Google Meet con JCraft Digital para hablar de tu negocio." page="agendar.html" crumbs={[{ name: 'Agendar llamada', page: 'agendar.html' }]}>
+  <PageHero crumb="Agendar llamada" title="Agenda una llamada *de 30 minutos*" text="Una videollamada gratuita por Google Meet para conocer tu negocio y decirte por dónde empezar. Sin compromiso." />
+
+  <section class="bg-deep pb-24">
+    <div class="wrap">
+      <ol class="grid gap-5 md:grid-cols-3" data-stagger>
+        {steps.map(([t, x], i) => (
+          <li data-reveal class="glass p-7"><span class="text-sm font-extrabold tracking-[.2em] text-cyan">0{i + 1}</span><h2 class="mt-3 text-2xl">{t}</h2><p class="mt-2 text-white/65">{x}</p></li>
+        ))}
+      </ol>
+
+      {embed ? (
+        <div class="glass mt-10 overflow-hidden p-2 sm:p-3" data-reveal>
+          <iframe src={embed} title="Reserva una llamada con JCraft Digital" loading="lazy" class="block h-[1100px] w-full rounded-2xl border-0 bg-white sm:h-[760px]"></iframe>
+        </div>
+      ) : isGoogle ? (
+        <div class="glass mt-10 p-10 text-center" data-reveal>
+          <h2 class="text-3xl">Elige tu horario</h2>
+          <p class="mx-auto mt-3 max-w-xl text-white/70">Se abre el calendario de Google en una pestaña nueva.</p>
+          <a href={raw} target="_blank" rel="noopener" class="btn btn-primary mt-8" data-magnetic data-track="agendar">Ver horarios disponibles →</a>
+        </div>
+      ) : (
+        <div class="glass mt-10 p-10 text-center" data-reveal>
+          <h2 class="text-3xl">Escríbenos y cuadramos la hora</h2>
+          <p class="mx-auto mt-3 max-w-xl text-white/70">Te proponemos un horario y te enviamos el enlace de Google Meet.</p>
+          <a href={wa('Hola! Quiero agendar una llamada de 30 minutos.')} target="_blank" rel="noopener" class="btn btn-primary mt-8" data-magnetic>Agendar por WhatsApp →</a>
+        </div>
+      )}
+    </div>
+  </section>
+</Base>

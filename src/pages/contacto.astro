@@ -10,13 +10,14 @@ const channels = [
   { href: wa('Hola! Quiero una consulta gratuita.'), icon: '💬', title: 'WhatsApp', text: 'Respuesta inmediata en horario laboral', cta: 'Chatear ahora', ext: true },
   { href: `mailto:${contact.email}`, icon: '📧', title: 'Correo electrónico', text: contact.email, cta: 'Enviar correo' },
   { href: contact.instagram, icon: '📸', title: 'Instagram', text: '@jcraftdigital', cta: 'Ver perfil', ext: true },
+  { href: u('agendar.html'), icon: '📅', title: 'Videollamada', text: '30 minutos por Google Meet, gratis', cta: 'Agendar llamada' },
 ];
 ---
 <Base title={seo.contacto.titulo} description={seo.contacto.descripcion} page="contacto.html" crumbs={[{ name: 'Contacto', page: 'contacto.html' }]}>
   <PageHero crumb="Contacto" title="Hablemos de *tu proyecto*" text="Primera consulta gratuita, sin compromiso. Cuéntanos qué necesitas y te respondemos en menos de 24 horas." />
 
   <section class="bg-deep pb-16">
-    <div class="wrap grid gap-5 md:grid-cols-3" data-stagger>
+    <div class="wrap grid gap-5 md:grid-cols-2 lg:grid-cols-4" data-stagger>
       {channels.map((c,i) => (
         <a href={c.href} target={c.ext ? '_blank' : undefined} rel={c.ext ? 'noopener' : undefined} data-reveal data-tilt class="glass group block p-8 transition hover:border-cyan/60">
           <HomeArt index={14+i} /><h2 class="mt-6 text-3xl">{c.title}</h2><p class="mt-2 text-white/65">{c.text}</p>
